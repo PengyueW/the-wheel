@@ -2,14 +2,15 @@
 // border engine can give each one a single owner instead of colouring part of it.
 //   node tools/islands.js <region> <folder with ne_10m_land.geojson>
 // Source: Natural Earth 1:10m (public domain), https://github.com/nvkelso/natural-earth-vector
-// Writes BASEMAP.islands = [{id?, r:[ring, ...]}]: first the islands named in data/islands.js
+// Writes BASEMAP.islands = [{id?, r:[ring, ...]}]: first the islands named in data/islands.js and data/islands/<region>.js
 // (every ring inside the island's box), then each unnamed island of 15 km² or more that the
 // coastline lacks. Islands divided between states, such as Honshu, stay in BASEMAP.land.
 const fs = require('fs'), path = require('path');
 const [region, folder] = process.argv.slice(2), root = path.join(__dirname, '..');
-global.window = {};
-for (const f of [`regions/${region}.js`, `data/basemap/${region}.js`, 'data/islands.js'])
-  (0, eval)(fs.readFileSync(path.join(root, f), 'utf8'));
+global.window = global;
+const run = f => (0, eval)(fs.readFileSync(path.join(root, f), 'utf8'));
+run(`regions/${region}.js`);
+window.REGION.scripts.filter(f => /^data\/(basemap|islands)/.test(f)).forEach(run);      // the same island lists as the map
 const { REGION, BASEMAP, ISLANDS } = window, { lon, lat } = REGION.view;
 
 const box = r => r.reduce((b, [x, y]) => [Math.min(b[0], x), Math.min(b[1], y), Math.max(b[2], x), Math.max(b[3], y)], [999, 999, -999, -999]);
@@ -56,9 +57,9 @@ const all = world.filter(o => o.a < 1e5 && within(o.b, view));
 const out = [], used = new Set();
 for (const [id, isl] of Object.entries(ISLANDS)) {
   // pt: islets too small for the outline file, drawn as small rings around the given points
-  const rings = isl.pt ? isl.pt.map(([x, y]) => ({ a: 0, r: Array.from({ length: 12 }, (_, k) => [x + DOT * Math.cos(k * Math.PI / 6) / Math.cos(y * Math.PI / 180), y + DOT * Math.sin(k * Math.PI / 6)]) }))
+  const rings = isl.pt ? isl.pt.filter(p => within([...p, ...p], view)).map(([x, y]) => ({ a: 0, r: Array.from({ length: 12 }, (_, k) => [x + DOT * Math.cos(k * Math.PI / 6) / Math.cos(y * Math.PI / 180), y + DOT * Math.sin(k * Math.PI / 6)]) }))
     // cut: only this part of the island; a box may also reach past the edge of the map
-    : world.filter(o => o.a >= 1 && within(o.b, isl.box)).map(o => { used.add(o); return { a: o.a, r: clip(clip(o.r, view), isl.cut || view) }; }).filter(o => o.r.length > 2);
+    : world.filter(o => o.a >= 1 && (isl.cut || !used.has(o)) && within(o.b, isl.box)).map(o => { used.add(o); return { a: o.a, r: clip(clip(o.r, view), isl.cut || view) }; }).filter(o => o.r.length > 2);
   if (!rings.length) { if (isl.box && within(isl.box, view)) throw Error('no outline for ' + id); continue; }
   out.push({ id, r: rings.map(o => simplify(o.r, o.a > 1e4 ? 0.01 : 0.004)) });
 }
