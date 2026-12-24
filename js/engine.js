@@ -415,7 +415,7 @@ function renderPanel(force){
       var reignYrs=elapsed(e.rf,state.t);
       var reignTxt=reignYrs<1?T('r.day',{n:Math.max(1,Math.ceil(reignYrs*365))}):T('r.year',{n:Math.ceil(reignYrs)});
       // 名讳、庙号、谥号、年号, 有则写
-      var called=[['name',e.n],['temple',e.tm],['posthumous',e.sh]].filter(function(x){ return x[1]; })
+      var called=[['name',e.n!==e.t&&e.n],['temple',e.tm],['posthumous',e.sh]].filter(function(x){ return x[1]; })
         .map(function(x){ return T('r.'+x[0],{x:esc(D(x[1],who))}); }).join(' · ');
       return '<div class="emp">'+
         '<div class="eav">'+avatarSVG(e,r.p.c)+'</div>'+
@@ -705,8 +705,11 @@ function init(){
   drawTimeline();
   var q=new URLSearchParams(location.search), h=parseFloat(q.get('t')||location.hash.slice(1));
   setT(isFinite(h)?h:R.start);   // 可用 ?t=年份 或 #年份 直达; ?s=政权id 打开其详情
-  var p=POLITIES.find(function(x){ return x.id===q.get('s')&&state.t>=x.f&&state.t<x.t; });
-  if(p) openCard(p);
+  function show(){
+    var p=POLITIES.find(function(x){ return x.id===q.get('s')&&state.t>=x.f&&state.t<x.t; });
+    if(p) openCard(p);
+  }
+  if(window.WORLD&&q.get('s')) WORLD.need(state.t,show); else show();      // 分时期载入的地图要等数据到齐
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
 else init();
