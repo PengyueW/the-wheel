@@ -104,11 +104,11 @@
 [540,"Zafar",44.4,14.21,"kingdom-of-axum","Aksumite conquest of 525, Abraha"],
 [590,"Sanaa",44.2,15.35,"sasanian-empire","Persian conquest about 570"],
 [580,"Hira",44.48,31.98,"lakhmid-kingdom","al-Nu'man III"],
-[600,"Dara",40.95,37.18,"eastern-roman-empire","returned by Khosrow II in 591"],
+[600,"Dara",40.95,37.18,"byzantine-empire","returned by Khosrow II in 591"],
 [615,"Damascus",36.3,33.51,"sasanian-empire","taken in 613"],
 [618,"Jerusalem",35.23,31.78,"sasanian-empire","taken in 614"],
 [624,"Alexandria",29.9,31.2,"sasanian-empire","619-629"],
-[631,"Alexandria",29.9,31.2,"eastern-roman-empire","returned in 629"],
+[631,"Alexandria",29.9,31.2,"byzantine-empire","returned in 629"],
 [631,"Medina",39.6,24.47,"medina-state","Muhammad since 622"],
 [500,"Mecca",39.83,21.42,"-","no state ruled Mecca"],
 [-3000,"Mecca region",42,23,"-","no known state"]

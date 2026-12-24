@@ -5,6 +5,7 @@
 // This file: everything that begins before 632. Later states are in mideast-2.js.
 window.STATES=window.STATES||[];
 (function(){
+var FIRST=STATES.length;
 var A=function(o){ if(o.cut) (o.frames||[]).forEach(function(f){ f.cut=o.cut.concat(f.cut||[]); }); STATES.push(o); };   // cut also per frame: a later file may set its own
 // Building blocks: districts that meet along the same lines, so that neighbours share a border and a conquest moves whole
 // districts. Drawn by hand around the ancient cities and along rivers and ranges; [lon, lat].
@@ -712,6 +713,7 @@ A({id:'kingdom-of-osroene',n:'Kingdom of Osroene',abbr:'Osroene',c:'#309c73',f:-
 
 // ---------- the Sasanian Empire and late antiquity ----------
 G.sasan='media nwiran zamua susa anshan carmania kavir drangiana gedrosia hyrcania parthia margiana areia babylonia tigris assur hatra suhu';
+var CHALCEDON=[[[28.95,41.12],[29.4,41.12],[29.45,40.82],[28.95,40.82]]];   // Persian camp across from Constantinople
 var NISIBIS=[[[41.12,37.3],[42.1,37.25],[42.3,36.9],[41.5,36.8],[41.1,36.95]]];   // the strip between Dara and the Tigris
 A({id:'sasanian-empire',n:'Sasanian Empire (Persia)',abbr:'Sasanians',c:'#3d5e05',cut:['indo-sasanian-empire','indo-scythians','tujue','xitujue','turk-shahis','dabuyid-dynasty','palmyrene-empire','kingdom-of-adiabene','kingdom-of-gordyene','caucasian-albania','caucasian-iberia','lakhmid-kingdom','hatra','characene','elymais','atropatene','kushan-empire','western-kushans','eastern-kushans','kidarites','hephthalites','medina-state','rashidun-caliphate','gerrha'],f:224.3,t:651.7,cap:'Istakhr, then Ctesiphon',fdr:'Ardashir I, a local king of Persis',lr:'Yazdegerd III was killed near Merv in 651 while fleeing from the Arab armies',note:'The last Persian empire before Islam and the great rival of Rome for 400 years. Zoroastrianism was its state religion, but it had many Christians and Jews. Chess and Indian science reached the West through it.',srcs:[126],
  frames:[F(224.3,226.5,'C',[126],'anshan carmania susa sealand isfahan ecbatana luristan rhagae','Ardashir I after his victory over Artabanus IV'),F(226.5,240.9,'C',[126],'sasan -hatra -urmia','Ctesiphon was taken in 226'),
@@ -727,8 +729,10 @@ A({id:'sasanian-empire',n:'Sasanian Empire (Persia)',abbr:'Sasanians',c:'#3d5e05
   F(591.8,604,'B',[25,126],'sasan gerrha magan urmia syunik yemen -najran arachosia','Khosrow II gave most of Armenia and part of Iberia to the emperor Maurice',{ps:NISIBIS}),
   F(604,611,'B',[25,126],'sasan gerrha turabdin magan shubria van ararat syunik kartli yemen -najran arachosia amida','War with Rome: Dara fell in 604'),
   F(611,614,'B',[25,126],'sasan gerrha turabdin khabur mari harran adini magan shubria van ararat syunik kartli yemen -najran arachosia amida sophene erzurum syria','Antioch and Damascus were taken between 611 and 613'),
-  F(614,619,'B',[25,126],'sasan gerrha turabdin khabur mari harran adini magan shubria van ararat syunik kartli yemen -najran arachosia amida sophene erzurum syria phoenicia canaan transjordan','Jerusalem was taken in 614'),
-  F(619,628.3,'B',[25,126],'sasan gerrha turabdin khabur mari harran adini magan shubria van ararat syunik kartli yemen -najran arachosia amida sophene syria phoenicia canaan transjordan egypt deserts','Alexandria was taken in 619'),
+  F(614,616,'B',[25,126],'sasan gerrha turabdin khabur mari harran adini magan shubria van ararat syunik kartli yemen -najran arachosia amida sophene erzurum syria phoenicia canaan transjordan','Jerusalem was taken in 614'),
+  F(616,619,'B',[25,126],'sasan gerrha turabdin khabur mari harran adini magan shubria van ararat syunik kartli yemen -najran arachosia amida sophene erzurum syria phoenicia canaan transjordan','Jerusalem was taken in 614. Stripes: from 616 Persian troops camped at Chalcedon, across from Constantinople',{ov:1,ps:CHALCEDON}),
+  F(619,626.7,'B',[25,126],'sasan gerrha turabdin khabur mari harran adini magan shubria van ararat syunik kartli yemen -najran arachosia amida sophene syria phoenicia canaan transjordan egypt deserts','Alexandria was taken in 619. Stripes: the Persian camp at Chalcedon',{ov:1,ps:CHALCEDON}),
+  F(626.7,628.3,'B',[25,126],'sasan gerrha turabdin khabur mari harran adini magan shubria van ararat syunik kartli yemen -najran arachosia amida sophene syria phoenicia canaan transjordan egypt deserts','The siege of Constantinople had failed in 626'),
   F(628.3,632.4,'C',[126],'sasan gerrha magan van ararat syunik','Peace with Heraclius; the conquered lands were cleared by 629 to 630'),
   F(632.4,636.9,'B',[25,126],'sasan -sealand ararat syunik',{ps:NISIBIS}),F(636.9,642.3,'C',[126],'media nwiran zamua susa anshan carmania kavir drangiana hyrcania parthia margiana areia','Lost Iraq after the battle of al-Qadisiyya'),
   F(642.3,651.7,'C',[126],'anshan carmania kavir drangiana hyrcania parthia margiana areia','After the battle of Nahavand, 642; Fars and Khorasan fell one after the other',{ps:NISIBIS})]});
@@ -790,9 +794,22 @@ A({id:'protectorate-of-the-western-regions',n:'Protectorate of the Western Regio
 // ---------- states of other maps: only who yields where both claim land ----------
 A({id:'roman-republic',cut:['kingdom-of-pontus','kingdom-of-armenia','nabataeans','ptolemaic-kingdom','kingdom-of-cappadocia','judea']});
 A({id:'roman-empire',cut:['palmyrene-empire','parthian-empire','sasanian-empire','hatra','kingdom-of-armenia','kingdom-of-adiabene','kingdom-of-gordyene','kingdom-of-osroene','kingdom-of-commagene','kingdom-of-cappadocia','kingdom-of-pontus','atropatene','nabataeans','judea','emesa','himyarite-kingdom','kingdom-of-axum']});
-A({id:'eastern-roman-empire',cut:['sasanian-empire','ghassanids','medina-state']});
 A({id:'byzantine-empire',cut:['ghassanids']});
 A({id:'hunnic-empire',cut:['sasanian-empire','kingdom-of-armenia','caucasian-albania','caucasian-iberia']});
 A({id:'yuezhi',cut:['dayuan','wusun']});
 A({id:'kingdom-of-kush',cut:['twenty-fifth-dynasty-of-egypt','twenty-sixth-dynasty-of-egypt']});
+// Grades. The outlines above are drawn by hand from towns, rivers, ranges and old provinces; the articles named give names and dates, not lines.
+// So they count as D, except where Cliopatria's shape of the same state agrees by 65% or more (area in common by area of both; measured in
+// December 2026): these are C, with Cliopatria as the source. Between 50 and 65% a shape keeps the grade of the one before it, so that a
+// state does not turn pale and back from one date to the next. Listed: the years in which the C shapes begin.
+var AGREE={
+'achaemenid-empire':[-538.2,-330.25], 'himyarite-kingdom':[-110,100,275], 'hittites':[-1316], 'kingdom-of-armenia':[252,298,387],
+'kingdom-of-axum':[525.5], 'lower-egypt':[-2130], 'lydia':[-560], 'macedonian-empire':[-320], 'parthian-empire':[-95,-83,-63,116.2,117.65,165,197],
+'ptolemaic-kingdom':[-276,-205,-200], 'sasanian-empire':[240.9,484,628.3,636.9,642.3], 'seleucid-empire':[-261],
+'twenty-sixth-dynasty-of-egypt':[-656,-609,-605,-570,-545]};
+STATES.slice(FIRST).forEach(function(s){ (s.frames||[]).forEach(function(f){
+  if(f.g!=='C'||f.srcs.indexOf(25)>=0) return;
+  if((AGREE[s.id]||[]).indexOf(f.f)>=0) f.srcs=[25].concat(f.srcs);
+  else { f.g='D'; f.note=f.note||'Drawn by hand from towns, rivers and ranges. Compared with Cliopatria; no source at hand shows this line'; }
+}); });
 })();
