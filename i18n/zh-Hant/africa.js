@@ -1231,6 +1231,8 @@ I18N.add({names:{
 "Core and tributary chiefs; Cliopatria puts it near the coast":"核心區與納貢首領; Cliopatria將其置於海岸附近",
 "Under Rechila and Rechiar":"雷希拉與雷希亞爾時期",
 "Meknes was taken in 1244, Fez in 1248":"1244年奪取梅克內斯, 1248年奪取非斯",
+"Fez, Taza, Rabat, Salé and Meknes taken by 1248; the Almohads kept Marrakesh and the south":"至1248年已奪取非斯、塔扎、拉巴特、薩累與梅克內斯; 穆瓦希德王朝仍據有馬拉喀什與南部",
+"With Sijilmasa from 1255. Marrakesh fell in September 1269":"1255年起佔有西吉爾馬薩。馬拉喀什於1269年9月陷落",
 "With Timbuktu, which kept some freedom of its own":"含廷巴克圖, 該城保有一定的自主",
 "The islands are recorded one by one":"各島分別記錄",
 "United under Andrianampoinimerina, who took Antananarivo about 1793":"由安德里亞納姆波伊尼麥利納統一, 約1793年奪取塔那那利佛",

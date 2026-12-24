@@ -1231,6 +1231,8 @@ I18N.add({names:{
 "Core and tributary chiefs; Cliopatria puts it near the coast":"Kernland und tributpflichtige Fürsten; Cliopatria verortet es nahe der Küste",
 "Under Rechila and Rechiar":"Unter Rechila und Rechiar",
 "Meknes was taken in 1244, Fez in 1248":"Meknès wurde 1244 eingenommen, Fès 1248",
+"Fez, Taza, Rabat, Salé and Meknes taken by 1248; the Almohads kept Marrakesh and the south":"Fès, Taza, Rabat, Salé und Meknès bis 1248 eingenommen; die Almohaden behielten Marrakesch und den Süden",
+"With Sijilmasa from 1255. Marrakesh fell in September 1269":"Mit Sidschilmasa ab 1255. Marrakesch fiel im September 1269",
 "With Timbuktu, which kept some freedom of its own":"Mit Timbuktu, das eine gewisse Eigenständigkeit behielt",
 "The islands are recorded one by one":"Die Inseln sind einzeln erfasst",
 "United under Andrianampoinimerina, who took Antananarivo about 1793":"Geeint unter Andrianampoinimerina, der um 1793 Antananarivo einnahm",
