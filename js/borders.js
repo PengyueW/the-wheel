@@ -697,7 +697,7 @@ function refineItems(items, cellsOnly){
     if(!best) return;
     it.lab=[best[0],best[1]]; it.labA=best[2]; it.labR=Math.sqrt(best[2])/1.7;
   });
-  items.forEach(function(it){ it.dot=!it.fr.ov&&it.lab&&it.land<DOT&&!it.isles.length; });
+  items.forEach(function(it){ var l=it.lab; it.dot=!it.fr.ov&&l&&l[0]>0&&l[0]<W&&l[1]>0&&l[1]<H&&it.land<DOT&&!it.isles.length; });
   // 13. 拉锯/占领重叠区 (帧数据 ov:1 标记) → 斜纹层。每格记下占主与压在其上的各覆盖层,
   //     格上各方相同且相连者为一片 (条宽随片的大小而定), 三方交叠处即以三色条纹表示
   var over={}, groups={};
