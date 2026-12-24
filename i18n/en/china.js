@@ -2871,7 +2871,7 @@ I18N.add({names:{
 "名生·寺池":"Myō, Teraike",
 "三户":"Sannohe",
 "大浦→堀越":"Ōura → Horikoshi",
-"檜山→凑":"Hiyama → Minato",
+"桧山→凑":"Hiyama → Minato",
 "横手":"Yokote",
 "尾浦":"Oura",
 "山形":"Yamagata",
