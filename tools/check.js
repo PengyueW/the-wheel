@@ -1,13 +1,14 @@
 // Data check, to run after every data change. Exits 1 if anything is found.
-//   node tools/check.js          counts, and the first lines of each group
-//   node tools/check.js --all    every finding
+//   node tools/check.js [region]          counts, and the first lines of each group (region: china if left out)
+//   node tools/check.js [region] --all    every finding
 // Facts live in tools/facts/<region>.json: who held a place, an island or a throne on a date.
 // Dates are on the number line used by the data: mid-210 BCE is -209.5. "-" means no state.
 // "qing/taiping": both are there; "qing/taiping!": those two and nobody else.
 const fs = require('fs'), path = require('path');
 const { load, spread } = require('./load');
-const { REGION, BASEMAP, ISLANDS, POLITIES, EMPERORS, SOURCES, engine, dates, at } = load();
-const facts = JSON.parse(fs.readFileSync(path.join(__dirname, 'facts', REGION.id + '.json'), 'utf8'));
+const data = load(), { REGION, BASEMAP, ISLANDS, POLITIES, EMPERORS, SOURCES, engine, dates, at } = data;
+const factFile = path.join(__dirname, 'facts', REGION.id + '.json');
+const facts = { places: [], islands: [], rulers: [], ...(fs.existsSync(factFile) && JSON.parse(fs.readFileSync(factFile, 'utf8'))) };
 const { nx, lat: lat0, cell } = REGION.grid;
 const OVERLAP = 20000;   // km²: hand-drawn neighbours always overlap a little, report only more than this
 const EDGE = 0.05;       // years: smaller gaps and overlaps in time are rounding
@@ -57,6 +58,7 @@ function holders([t, place, x, y]) {
   const moments = dates.slice(1).map((d, i) => (dates[i] + d) / 2), asked = [...facts.places, ...facts.islands];
   const out = await spread([...moments.map(t => ['m', t]), ...asked.map(f => ['f', f])], ([k, v]) => k === 'm' ? moment(v) : holders(v));
 
+  const china = REGION.id === 'china';
   // shapes, dates, texts
   for (const p of POLITIES) {
     const bare = p.frames.filter(f => !f.g || !f.srcs);
@@ -66,16 +68,21 @@ function holders([t, place, x, y]) {
       const next = fs[i] ? fs[i].f : p.t, gap = next - f.t;
       if (Math.abs(gap) > EDGE) add('Gaps or overlaps in a state\'s dates', `${p.id}: ${gap > 0 ? 'no shape' : 'two shapes'} ${year(Math.min(f.t, next))} to ${year(Math.max(f.t, next))}`);
     });
-    for (const k of ['n', 'abbr', 'c', 'cap', 'fdr', 'lr', 'note']) if (!p[k]) add('Missing texts', `${p.id}: ${k}`);
-    if (!(p.pop || []).length) add('Missing texts', `${p.id}: pop`);
+    // the other maps give a full card only to states that lasted 50 years, and population only where a source has it
+    const card = china || p.t - p.f >= 50 ? ['cap', 'fdr', 'lr', 'note'] : [];
+    for (const k of ['n', 'abbr', 'c', ...card]) if (!p[k]) add('Missing texts', `${p.id}: ${k}`);
+    if (china && !(p.pop || []).length) add('Missing texts', `${p.id}: pop`);
     for (const id of [p, ...p.frames].flatMap(o => o.srcs || [])) if (!known.has(id)) add('Unknown sources', `${p.id}: ${id}`);
   }
   if (new Set(POLITIES.map(p => p.id)).size < POLITIES.length) add('Gaps or overlaps in a state\'s dates', 'two states share an id');
 
   // islands
-  for (const [id, isl] of Object.entries(ISLANDS)) isl.held.forEach((h, i) => {
+  // (the table is shared by all maps: elsewhere than china, an island counts only if it lies in the view, a holder only if it is on the map)
+  const { lon, lat } = REGION.view;
+  const inView = ({ box, pt }) => { const [w, s, e, n] = box || [...pt[0], ...pt[0]]; return w < lon[1] && e > lon[0] && s < lat[1] && n > lat[0]; };
+  for (const [id, isl] of Object.entries(ISLANDS)) if (inView(isl)) isl.held.forEach((h, i) => {
     const p = byId[h.y], say = s => add('Islands', `${id}, ${h.y} ${year(h.f)} to ${year(h.t)}: ${s}`);
-    if (!p) return say('no such state');
+    if (!p) return china && say('no such state');
     if (h.f < p.f - EDGE || h.t > p.t + EDGE) say(`outside the state's dates (${year(p.f)} to ${year(p.t)})`);
     if (!h.g || !(h.srcs || []).length) say('no grade or source');
     for (const s of h.srcs || []) if (!known.has(s)) say('unknown source ' + s);
@@ -120,6 +127,13 @@ function holders([t, place, x, y]) {
     const r = EMPERORS.filter(e => [].concat(e.y).includes(y) && t >= e.rf && t < e.rt).map(e => e.n);
     if (r.some(v => v.includes(n))) right++;
     else add('Wrong facts', `ruler of ${y}, ${year(t)}: should be ${n}, map shows ${r.join('/') || 'nobody'} (${why})`);
+  }
+
+  // translations: one line per language; the texts themselves come from tools/texts.js
+  const { gaps, LANGS } = require('./texts');
+  for (const lang of LANGS) {
+    const { states, texts, keys } = gaps(data, lang), n = Object.values(texts).flat().length;
+    if (states.length || n || keys.length) add('Missing translations', `${lang}: ${states.length} state names, ${n} texts` + (keys.length ? `, interface: ${keys.join(' ')}` : ''));
   }
 
   const all = process.argv.includes('--all'), total = asked.length + facts.rulers.length;

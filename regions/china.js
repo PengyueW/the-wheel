@@ -1,6 +1,10 @@
 // 地图分区设置: 中国 (含东亚周边)。每张地图一个这样的文件, 引擎 (js/borders.js, js/engine.js) 不含任何分区专属内容。
 window.REGION = {
   id: 'china',
+  // 本图所需数据, 依次载入 (map.html 与 tools/load.js 共用)
+  scripts: ['data/basemap/china.js','data/islands.js','data/sources.js','data/units/japan.js','data/units/modern.js','data/units/districts.js',
+    'data/polities_pre.js','data/polities_mid.js','data/polities_late.js','data/polities_kr.js','data/polities_jp.js','data/polities_ext.js','data/polities_modern.js',
+    'data/emperors1.js','data/emperors2.js','data/emperors_jp.js'],
   time: [-8000, 2026.5],                                  // 时间轴范围 (负数为公元前, 无公元0年)
   start: 1005,                                            // 默认时刻: 澶渊之盟之年 —— 宋辽夏并立, 画面最丰富
   view: {lon:[68,148], lat:[6,56], proj:'equirect', lat0:32},   // proj: equirect(以 lat0 为标准纬线) 或 mercator

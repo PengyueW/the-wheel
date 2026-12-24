@@ -1,0 +1,50 @@
+// Textos de la interfaz: español (claves y notas: véase zh-Hans)
+I18N.add({ui:{
+locale:'es',
+'title.china':'Cinco mil años de China', 'title.mideast':'Oriente Medio', 'title.europe':'Europa', 'title.india':'India y el Sudeste Asiático', 'title.africa':'África', 'title.latam':'América Latina',
+pageTitle:'{title} · Fronteras históricas en el tiempo', tagline:'Fronteras históricas en el tiempo · de {from} a hoy',
+'btn.help':'Leyenda y ayuda', 'btn.sources':'Fuentes', language:'Idioma', loading:'Cargando…', close:'Cerrar',
+year:'{n}', yearCE:'{n} d. C.', yearBCE:'{n} a. C.', tick:'{n}', tickBCE:'{n} a. C.',
+ym:'{m} de {y}', ymd:'{md} de {y}', ymdRange:'{md} de {y}', range:'{a} – {b}', present:'hoy',
+days:{one:'{n} día',other:'{n} días'}, months:{one:'{n} mes',other:'{n} meses'}, years:{one:'{n} año',other:'{n} años'},
+lasted:'duración: {d}',
+'tip.click':'Haga clic para ver los detalles', andOthers:'{name} y otros',
+'card.cap':'Capital', 'card.fdr':'Fundador', 'card.lr':'Final', 'card.pop':'Población', 'card.note':'Resumen',
+'card.basis':'Base de la frontera mostrada', 'card.isles':'Islas poseídas o reclamadas en esta fecha', 'card.srcs':'Fuentes principales de esta ficha', 'card.all':'Todas las fuentes y notas sobre la precisión →',
+grade:'Nivel {g}', stop:'. ', contested:'en disputa',
+'grade.A':'tratado, deslinde o frontera oficial', 'grade.B':'coinciden dos o más fuentes independientes', 'grade.C':'una sola fuente', 'grade.D':'deducido de yacimientos o textos',
+'tab.emp':'Soberanos', 'tab.dyn':'Estados', fold:'Plegar o desplegar',
+noRulers:'Ningún soberano registrado en esta fecha<br><small>(prehistoria, época actual o Estado aún sin datos)</small>', noStates:'Ningún Estado registrado en esta fecha',
+'r.name':'Nombre personal {x}', 'r.temple':'nombre de templo {x}', 'r.posthumous':'nombre póstumo {x}', 'r.era':'Era <b>{x}</b> (año {n})',
+'r.day':'día {n} del reinado', 'r.year':'año {n} del reinado',
+'r.age':{one:'edad: <b>{n} año</b>',other:'edad: <b>{n} años</b>'}, 'r.noBirth':'año de nacimiento desconocido',
+'r.prev':'← {x}', 'r.next':'{x} →', 'r.first':'← primer soberano', 'r.last':'último soberano →',
+elapsed:'desde hace {d}', left:'queda el {n} % de su duración',
+'tl.play':'Reproducir o pausar (barra espaciadora)', 'tl.speed':'Velocidad de reproducción', 'tl.slow':'Lenta', 'tl.normal':'Normal', 'tl.fast':'Rápida',
+'tl.in':'Ampliar', 'tl.inTip':'Ampliar la línea del tiempo en torno a la fecha actual', 'tl.out':'Reducir', 'tl.outTip':'Volver un nivel atrás', 'tl.all':'Todo', 'tl.allTip':'Mostrar toda la línea del tiempo',
+'tl.hint':'«Ampliar» estrecha la línea del tiempo en torno a la fecha mostrada, paso a paso, hasta llegar a días sueltos',
+'src.title':'Fuentes y precisión', 'src.notes':'⚠ Notas sobre la precisión y los criterios', 'src.list':'Principales obras y conjuntos de datos',
+'help.title':'Leyenda y controles',
+help:[
+['Mapa',[
+  '<b>Áreas de color</b>: los territorios de todos los Estados que existían en el mismo momento, en colores contrastados y con su nombre corto en el centro.',
+  '<b>Áreas rayadas <span class="stripe-demo"></span></b>: tierras que dos o más Estados se disputaban u ocupaban, rayadas con sus colores. También se rayan las tierras e islas cuya soberanía se disputa hoy; el mapa solo indica quién las reclama y quién las administra, sin tomar partido.',
+  '<b>Líneas</b>: continua, según un tratado, un deslinde o al menos dos fuentes independientes; fina, una sola fuente; discontinua y pálida, deducida de yacimientos o textos. La ficha de cada Estado da el nivel y la fuente de cada frontera.',
+  '<b>Puntos</b>: Estados demasiado pequeños para dibujarlos, o pequeños arrecifes representados a mayor tamaño del real.',
+  '<b>Pase el cursor</b> por un área para ver el principio y el fin del Estado; <b>haga clic</b> para ver los detalles (capital, fundador, población, final, fuentes).',
+  'La rueda amplía el mapa y al arrastrar se desplaza; en pantallas táctiles, use dos dedos. Cuando los nombres chocan solo se muestra el mayor; amplíe para ver los demás.']],
+['Línea del tiempo',[
+  'Haga clic o arrastre en la línea del tiempo para cambiar la fecha; las flechas <b>◀ ▶</b> avanzan a pasos pequeños; la barra espaciadora reproduce y pausa.',
+  '<b>＋ Ampliar / － Reducir / Todo</b>: estrecha o ensancha la línea del tiempo en torno a la fecha mostrada, hasta días sueltos. Puede detenerse, por ejemplo, en el 9 de febrero de 1234, el día en que cayó Caizhou y el último emperador Jin murió a las pocas horas de subir al trono.']],
+['Panel flotante',[
+  '<b>Soberanos</b>: todos los que reinan en esta fecha, con nombre personal, nombres de templo y póstumo, era y año de la era cuando los hay, fechas de vida, edad, predecesor y sucesor. La insignia redonda se genera a partir del nombre; no es un retrato.',
+  '<b>Estados</b>: todos los Estados de esta fecha. La barra muestra qué parte de su duración ha pasado y cuánta queda (en los que aún existen, solo el tiempo transcurrido). Haga clic para ver los detalles.',
+  'El panel se mueve arrastrando su barra de título; «—» lo pliega.']],
+['Sobre los datos',[
+  {china:'Las fronteras están simplificadas a partir de obras como el <i>Atlas histórico de China</i> (Tan Qixiang) y son ilustrativas; véase «Fuentes».'},
+  'El programa <b>ajusta las fronteras a la costa real</b>, <b>une las fronteras vecinas</b> y las suaviza. Las superposiciones que se conservan a propósito, donde se combatía, siguen rayadas.',
+  '<b>Las islas</b> tienen su propia cronología de posesión, con fuentes, separada de las fronteras continentales; las islas pequeñas cercanas a la costa siguen al continente de enfrente. El gris indica que entonces no gobernaba allí ningún Estado, o que ese Estado aún no está en el mapa.',
+  {china:'<b>De 1840 a 1951</b> las fronteras cambian en las fechas en que las ciudades cambiaron de manos, en unos trescientos distritos; al caer una ciudad, todo su distrito cambia de color. Los señores de la guerra de 1916 a 1928 tienen colores propios, aunque todos pertenecían nominalmente a la República de China.'},
+  {china:'Desde mayo de 1951 las fronteras son las actuales; Taiwán, Penghu, Kinmen y Matsu aparecen rayadas con los colores de la República Popular China y de las autoridades de Taipéi.'},
+  {china:'<b>El Japón del período Sengoku</b> se dibuja por provincias enteras, cada una asignada a la casa más fuerte del momento.'}]]]
+}});

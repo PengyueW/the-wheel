@@ -1,10 +1,11 @@
 // Regression check: runs the border engine without a browser at every moment the map changes
-// and compares each state's drawn outline, islands and label position with tools/reference.json.
-//   node tools/snapshot.js          compare, list every difference
-//   node tools/snapshot.js --save   accept the current output as the new reference
+// and compares each state's drawn outline, islands and label position with the region's reference file:
+// tools/reference.json for china, tools/reference/<region>.json for the others.
+//   node tools/snapshot.js [region]          compare, list every difference
+//   node tools/snapshot.js [region] --save   accept the current output as the new reference
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
-const { load, spread } = require('./load'), { dates, at, engine } = load();
-const ref = path.join(__dirname, 'reference.json');
+const { load, spread } = require('./load'), { REGION, dates, at, engine } = load();
+const ref = path.join(__dirname, REGION.id === 'china' ? 'reference.json' : `reference/${REGION.id}.json`);
 const hash = s => crypto.createHash('md5').update(s).digest('hex').slice(0, 8);
 
 (async () => {
@@ -22,6 +23,7 @@ const hash = s => crypto.createHash('md5').update(s).digest('hex').slice(0, 8);
   moments.forEach((m, i) => { if (Object.keys(results[i]).length) now[m.join('..')] = results[i]; });
 
   if (process.argv.includes('--save')) {
+    fs.mkdirSync(path.dirname(ref), { recursive: true });
     fs.writeFileSync(ref, JSON.stringify(now).replace(/\},/g, '},\n') + '\n');
     return console.log('saved', Object.keys(now).length, 'moments');
   }

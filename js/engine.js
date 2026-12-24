@@ -1,12 +1,13 @@
 /* ============================================================
    历史疆域时间地图 —— 界面引擎
-   (无依赖, 纯 SVG/DOM; 数据见 data/*.js, 分区设置见 regions/*.js, 疆界算法见 borders.js)
+   (无依赖, 纯 SVG/DOM; 数据见 data/*.js, 分区设置见 regions/*.js, 疆界算法见 borders.js, 文字见 i18n.js)
    ============================================================ */
 (function(){
 'use strict';
 
 /* ---------- 时间工具 ---------- */
-var R=window.REGION, B=Borders(R,BASEMAP,ISLANDS);
+var R=window.REGION, B=Borders(R,BASEMAP,window.ISLANDS||{});
+var T=I18N.t, D=I18N.d, N=I18N.name, fmtY=I18N.year;     // 界面文字、数据文字、政权名、年份
 var T0=R.time[0], T1=R.time[1];          // 时间轴范围
 var W=B.W, H=B.H, PX=B.PX, PY=B.PY, pathOf=B.pathOf;
 function activeList(t){ return B.activeAt(POLITIES,t); }
@@ -20,7 +21,6 @@ function ymd(t){
   var m=0; while(m<11 && doy>=MCUM[m+1]) m++;
   return {y:y, m:m+1, d:doy-MCUM[m]+1};
 }
-function fmtY(y){ return y<0 ? '前'+(-y)+'年' : (y||1)+'年'; }
 // 公元前1年之后就是公元1年: 数轴上的 [0,1) 不存在。跨越它的时长要减一年,
 // 时间轴走进这一段时按行进方向跳到另一侧。
 function elapsed(a,b){ return b-a-(a<0&&b>=1?1:0); }
@@ -29,21 +29,19 @@ function fmtDate(t, span){
   var o=ymd(t);
   if(span===undefined) span=1e9;
   if(span>2.2) return fmtY(o.y);
-  if(span>0.45) return fmtY(o.y)+' '+o.m+'月';
-  return fmtY(o.y)+' '+o.m+'月'+o.d+'日';
+  return I18N.date(o.y,o.m,span>0.45?0:o.d);
 }
 // 起讫止于时间轴末端者今日仍存, 写"至今", 不当作在该年终结
 function extant(p){ return p.t>=T1; }
 function fmtRange(a,b){
-  if(b>=T1) return fmtY(yearOf(a))+' — 至今';
-  if(b-a<1.5){ var A=ymd(a),B=ymd(b); return fmtY(A.y)+A.m+'月'+A.d+'日 — '+fmtY(B.y)+B.m+'月'+B.d+'日'; }
-  return fmtY(yearOf(a))+' — '+fmtY(yearOf(b));
+  function day(t){ var o=ymd(t); return b<T1&&b-a<1.5?I18N.date(o.y,o.m,o.d,'tight'):fmtY(o.y); }
+  return T('range',{a:day(a), b:b>=T1?T('present'):day(b)});
 }
 function durText(a,b){
   var n=elapsed(a,b);
-  if(n<0.02) return Math.max(1,Math.round(n*365))+'天';
-  if(n<1) return Math.round(n*12)+'个月';
-  return Math.round(n)+'年';
+  if(n<0.02) return T('days',{n:Math.max(1,Math.round(n*365))});
+  if(n<1) return T('months',{n:Math.round(n*12)});
+  return T('years',{n:Math.round(n)});
 }
 
 /* ---------- 状态 ---------- */
@@ -98,35 +96,49 @@ function buildMap(){
 
 /* ---------- 地图平移缩放 ---------- */
 function applyVB(){ svg.setAttribute('viewBox',state.vb.join(' ')); layoutLabels(); }
+// 屏幕上一像素合多少地图单位 (整图居中显示, 宽高取较紧的一边)
+function perPx(){
+  var r=svg.getBoundingClientRect();
+  return Math.max(state.vb[2]/r.width,state.vb[3]/r.height);
+}
+// 以屏幕上某点为不动点缩放, f>1 为缩小
+function zoomAt(x,y,f){
+  var r=svg.getBoundingClientRect(), v=state.vb, u=perPx();
+  var mx=v[0]+v[2]/2+(x-r.left-r.width/2)*u, my=v[1]+v[3]/2+(y-r.top-r.height/2)*u;
+  var w=Math.min(Math.max(v[2]*f,140),2600), g=w/v[2];
+  state.vb=[mx-(mx-v[0])*g, my-(my-v[1])*g, w, w*H/W];
+  applyVB();
+}
 function initPanZoom(wrap){
-  var dragging=false,moved=false,px=0,py=0;
+  var down={}, moved=false, far=0;                 // 按住的各指 (鼠标算一指): 一指平移, 两指缩放
+  function centre(){
+    var p=Object.keys(down).map(function(k){ return down[k]; }), q=p[1]||p[0];
+    return {x:(p[0].x+q.x)/2, y:(p[0].y+q.y)/2, d:Math.hypot(p[0].x-q.x,p[0].y-q.y)};
+  }
   wrap.addEventListener('pointerdown',function(e){
-    if(e.target.closest('.panel,.card,.modal'))return;
-    dragging=true;moved=false;px=e.clientX;py=e.clientY;
+    if(!Object.keys(down).length){ moved=false; far=0; }
+    down[e.pointerId]={x:e.clientX,y:e.clientY};
   });
   window.addEventListener('pointermove',function(e){
-    if(!dragging)return;
-    var dx=e.clientX-px, dy=e.clientY-py;
-    if(Math.abs(dx)+Math.abs(dy)>4)moved=true;
-    if(moved){
-      var r=wrap.getBoundingClientRect();
-      var k=state.vb[2]/r.width;
-      state.vb[0]-=dx*k; state.vb[1]-=dy*k; applyVB();
-      px=e.clientX;py=e.clientY;
-    }
+    if(!down[e.pointerId]) return;
+    var a=centre(); down[e.pointerId]={x:e.clientX,y:e.clientY};
+    var b=centre(), u=perPx();
+    far+=Math.abs(b.x-a.x)+Math.abs(b.y-a.y)+Math.abs(b.d-a.d);
+    if(far>4) moved=true;
+    if(!moved) return;
+    state.vb[0]-=(b.x-a.x)*u; state.vb[1]-=(b.y-a.y)*u;
+    if(a.d&&b.d) zoomAt(b.x,b.y,a.d/b.d); else applyVB();
   });
-  window.addEventListener('pointerup',function(){ dragging=false; setTimeout(function(){moved=false;},0); });
+  function up(e){ delete down[e.pointerId]; setTimeout(function(){ if(!Object.keys(down).length) moved=false; },0); }
+  window.addEventListener('pointerup',up);
+  window.addEventListener('pointercancel',up);
   wrap.addEventListener('wheel',function(e){
     e.preventDefault();
-    var r=wrap.getBoundingClientRect();
-    var mx=state.vb[0]+(e.clientX-r.left)/r.width*state.vb[2];
-    var my=state.vb[1]+(e.clientY-r.top)/r.height*state.vb[3];
-    var f=e.deltaY>0?1.18:1/1.18;
-    var w=Math.min(Math.max(state.vb[2]*f,140),2600), h=w*H/W;
-    state.vb=[mx-(mx-state.vb[0])*w/state.vb[2], my-(my-state.vb[1])*h/state.vb[3], w, h];
-    applyVB();
+    zoomAt(e.clientX,e.clientY,e.deltaY>0?1.18:1/1.18);
   },{passive:false});
   wrap._movedRef=function(){return moved;};
+  var r=wrap.getBoundingClientRect();
+  if(r.width<r.height) zoomAt(r.width/2,r.height/2,0.5);       // 竖屏: 先放大到中部, 免得整图缩成一条
 }
 
 /* ---------- 政权 活跃/边框 ---------- */
@@ -182,18 +194,51 @@ function renderMap(){
   // 标签: 落在疆域"最深处"(见 refineItems 第12步), 大者在前; 字号与避让见 layoutLabels
   labels=items.filter(function(it){ return it.lab; }).sort(function(a,b){ return (b.labA||0)-(a.labA||0); }).map(function(it){
     var L={it:it, t:el('text',{x:it.lab[0],'class':'plabel'},gLabel), sub:el('text',{x:it.lab[0],'class':'plabel sub'},gLabel)};
-    L.t.textContent=it.p.abbr; L.sub.textContent=it.p.n;
+    var name=N(it.p,1); L.sub.textContent=N(it.p);
+    L.full=L.sub.textContent!==name;
+    L.lines=[[name]].concat(twoLines(name)); L.room=1e9;
+    if(!CJK.test(name)){ var s=chord(it); L.room=s[1]-s[0]; L.t.setAttribute('x',L.x=(s[0]+s[1])/2); L.sub.setAttribute('x',L.x); }
+    else L.x=it.lab[0];
     return L;
   });
   layoutLabels();
   return act;
 }
-// 字号受面积与内切半径约束, 在屏幕上不小于10、不大于46; 与更大的标签相碰者隐去, 国号先于全称, 放大地图后再现
+// 文字宽度 (以字号为单位)。汉字按整字计, 其余文字实测
+var CJK=/[\u3400-\u9fff]/, ruler=document.createElement('canvas').getContext('2d'), widths={};
+function em(s){
+  if(CJK.test(s)) return s.length;
+  if(!widths[s]){
+    ruler.font='700 100px '+getComputedStyle(document.body).fontFamily;
+    widths[s]=ruler.measureText(s).width/100;
+  }
+  return widths[s];
+}
+// 长名在最居中的空格处分为两行
+function twoLines(s){
+  var cut=-1;
+  if(s.length>8&&!CJK.test(s)) for(var i=1;i<s.length-1;i++) if(s[i]===' '&&(cut<0||Math.abs(i-s.length/2)<Math.abs(cut-s.length/2))) cut=i;
+  return cut<0?[]:[[s.slice(0,cut),s.slice(cut+1)]];
+}
+// 过标签落点的水平线在该国境内的左右两端
+function chord(it){
+  var x=it.lab[0], y=it.lab[1], l=x-it.labR, r=x+it.labR, xs=[];
+  it.rings.forEach(function(g){
+    for(var i=0,j=g.length-1;i<g.length;j=i++){
+      var ay=PY(g[j][1]), by=PY(g[i][1]);
+      if((ay>y)!==(by>y)) xs.push(PX(g[j][0])+(y-ay)/(by-ay)*(PX(g[i][0])-PX(g[j][0])));
+    }
+  });
+  xs.sort(function(a,b){ return a-b; });
+  for(var i=0;i+1<xs.length;i+=2) if(xs[i]<=x&&xs[i+1]>=x) return [xs[i],xs[i+1]];
+  return [l,r];
+}
+// 字号受面积、内切半径与名称宽度约束, 在屏幕上不小于10、不大于46 (字母文字30); 与更大的标签相碰者隐去, 国号先于全称, 放大地图后再现
 var labels=[];
 function layoutLabels(){
-  var k=state.vb[2]/W, placed=[];
-  function put(node,x,y,fs,gap){
-    var w=node.textContent.length*(fs+gap*k)/2, h=fs*0.55;
+  var k=Math.max(state.vb[2]/W,perPx()), placed=[];
+  function put(node,lines,x,y,fs,gap){
+    var w=Math.max.apply(0,lines.map(function(s){ return em(s)*fs+(CJK.test(s)?s.length*gap*k:0); }))/2, h=fs*0.55*lines.length;
     var hit=placed.some(function(b){ return Math.abs(b.x-x)<b.w+w&&Math.abs(b.y-y)<b.h+h; });
     node.setAttribute('visibility',hit?'hidden':'visible'); node.setAttribute('y',y); node.setAttribute('font-size',fs);
     if(!hit) placed.push({x:x,y:y,w:w,h:h});
@@ -201,59 +246,66 @@ function layoutLabels(){
   }
   gLabel.style.setProperty('--k',k);
   labels.forEach(function(L){
-    var it=L.it, fs=Math.max(10*k,Math.min(46*k,Math.sqrt(it.labA||0)/3.2,(it.labR||0)*1.7));
-    L.fs=put(L.t,it.lab[0],it.lab[1]-(it.dot?9*k:0),fs,1)?fs:0;
+    var it=L.it, best=0, lines;
+    L.lines.forEach(function(ls){                                              // 一行或两行, 取字大者
+      var wide=Math.max.apply(0,ls.map(em));
+      var fs=Math.min((CJK.test(ls[0])?46:30)*k,Math.sqrt(it.labA||0)/3.2,(it.labR||0)*1.7/(ls.length>1?1.3:1),wide>1?L.room*0.85/wide:1e9);
+      if(!lines||fs>best*1.05){ best=fs; lines=ls; }
+    });
+    best=Math.max(10*k,best);
+    if(L.now!==lines){
+      L.now=lines; L.t.textContent='';
+      lines.forEach(function(s,i){ el('tspan',lines.length>1?{x:L.x,dy:i?'1.1em':'-.55em'}:{},L.t).textContent=s; });
+    }
+    L.fs=put(L.t,lines,L.x,it.lab[1]-(it.dot?9*k:0),best,1)?best:0;
   });
   labels.forEach(function(L){                                                  // 全称后排, 不挤掉别国的国号
-    var it=L.it, fs=L.fs;
-    if(fs<=17*k||it.p.n===it.p.abbr) L.sub.setAttribute('visibility','hidden');
-    else put(L.sub,it.lab[0],it.lab[1]+fs*0.78,Math.max(9*k,fs*0.3),2);
+    var it=L.it, fs=L.fs, s=L.sub.textContent, size=Math.max(9*k,fs*0.3);
+    if(fs<=17*k||!L.full||em(s)*size>L.room) L.sub.setAttribute('visibility','hidden');
+    else put(L.sub,[s],L.x,it.lab[1]+fs*(0.23+0.55*L.now.length),size,2);
   });
 }
 
 /* ---------- 提示框 ---------- */
-function lifeText(p){ return fmtRange(p.f,p.t)+(extant(p)?'':' · 存续'+durText(p.f,p.t)); }
+function lifeText(p){ return fmtRange(p.f,p.t)+(extant(p)?'':' · '+T('lasted',{d:durText(p.f,p.t)})); }
 function showTip(p,e){
-  tooltip.innerHTML='<b>'+esc(p.n)+'</b><span>'+lifeText(p)+'</span><i>点击查看详情</i>';
+  tooltip.innerHTML='<b>'+esc(N(p))+'</b><span>'+lifeText(p)+'</span><i>'+T('tip.click')+'</i>';
   tooltip.style.display='block'; moveTip(e);
 }
 function moveTip(e){ tooltip.style.left=(e.clientX+14)+'px'; tooltip.style.top=(e.clientY+14)+'px'; }
 function hideTip(){ tooltip.style.display='none'; }
 
 /* ---------- 政权详情卡 ---------- */
-var GRADES={A:'条约、勘界或官方边界', B:'两种以上独立来源相符', C:'单一来源', D:'据遗址或文献推测'};
+// 色标: 汉字简称写在格内, 其他语言的简称放不下, 只留颜色 (名称就在旁边)
+function chip(p){ var s=N(p,1); return '<span class="chip" style="background:'+p.c+'">'+(CJK.test(s)&&s.length<3?esc(s):'')+'</span>'; }
 function openCard(p){
   state.sel=p.id;
   var fr=B.frameAt(p,state.t);
   var c=document.getElementById('card');
   var pop=(p.pop||[]).map(function(x){
-    return '<tr><td>'+fmtY(x[0])+'</td><td>'+esc(x[1])+'</td></tr>';
+    return '<tr><td>'+fmtY(x[0])+'</td><td>'+esc(D(x[1]))+'</td></tr>';
   }).join('');
   var isl=B.islesOf(p.id,state.t);
   var ids=isl.reduce(function(a,o){ return a.concat(o.h.srcs); },(p.srcs||[]).concat(fr&&fr.srcs||[]));
   var srcs=ids.filter(function(id,i){ return ids.indexOf(id)===i; }).map(function(id){
     var s=SOURCES.find(function(s){return s.id===id;});
-    return s?'<li>'+esc(s.zh)+'</li>':'';
+    return s?'<li>'+esc(D(s.zh))+'</li>':'';
   }).join('');
+  function h3(k){ return '<h3>'+T('card.'+k)+'</h3>'; }
   c.innerHTML=
     '<div class="card-head" style="border-color:'+p.c+'">'+
-      '<span class="chip" style="background:'+p.c+'">'+esc(p.abbr)+'</span>'+
-      '<div><h2>'+esc(p.n)+'</h2><p>'+lifeText(p)+'</p></div>'+
+      chip(p)+'<div><h2>'+esc(N(p))+'</h2><p>'+lifeText(p)+'</p></div>'+
       '<button class="x" id="cardx">✕</button></div>'+
     '<div class="card-body">'+
-      '<dl>'+
-      '<dt>都城</dt><dd>'+esc(p.cap||'—')+'</dd>'+
-      '<dt>开创</dt><dd>'+esc(p.fdr||'—')+'</dd>'+
-      '<dt>结局</dt><dd>'+esc(p.lr||'—')+'</dd>'+
-      '</dl>'+
-      (pop?'<h3>人口</h3><table class="pop">'+pop+'</table>':'')+
-      (p.note?'<h3>概述</h3><p class="note">'+esc(p.note)+'</p>':'')+
-      (fr&&fr.g?'<h3>此刻疆界的依据</h3><p class="note">'+fr.g+' 级 · '+GRADES[fr.g]+(fr.note?'。'+esc(fr.note):'')+'</p>':'')+
-      (isl.length?'<h3>此刻据有或主张的岛屿</h3><ul class="srcs">'+isl.map(function(o){
-        return '<li><b>'+esc(o.n)+'</b> '+fmtRange(o.h.f,o.h.t)+' · '+o.h.g+' 级'+(o.h.ov?' · 争夺或争议中':'')+(o.h.note?'<br>'+esc(o.h.note):'')+'</li>';
+      '<dl>'+['cap','fdr','lr'].map(function(k){ return '<dt>'+T('card.'+k)+'</dt><dd>'+esc(D(p[k])||'—')+'</dd>'; }).join('')+'</dl>'+
+      (pop?h3('pop')+'<table class="pop">'+pop+'</table>':'')+
+      (p.note?h3('note')+'<p class="note">'+esc(D(p.note))+'</p>':'')+
+      (fr&&fr.g?h3('basis')+'<p class="note">'+T('grade',{g:fr.g})+' · '+T('grade.'+fr.g)+(fr.note?T('stop')+esc(D(fr.note)):'')+'</p>':'')+
+      (isl.length?h3('isles')+'<ul class="srcs">'+isl.map(function(o){
+        return '<li><b>'+esc(D(o.n))+'</b> '+fmtRange(o.h.f,o.h.t)+' · '+T('grade',{g:o.h.g})+(o.h.ov?' · '+T('contested'):'')+(o.h.note?'<br>'+esc(D(o.h.note)):'')+'</li>';
       }).join('')+'</ul>':'')+
-      (srcs?'<h3>本条主要来源</h3><ul class="srcs">'+srcs+'</ul>':'')+
-      '<button class="linkbtn" onclick="document.getElementById(\'srcbtn\').click()">查看全部来源与精度说明 →</button>'+
+      (srcs?h3('srcs')+'<ul class="srcs">'+srcs+'</ul>':'')+
+      '<button class="linkbtn" onclick="document.getElementById(\'srcbtn\').click()">'+T('card.all')+'</button>'+
     '</div>';
   c.style.display='flex';
   document.getElementById('cardx').onclick=closeCard;
@@ -265,17 +317,17 @@ var panelTab='emp';
 function buildPanel(){
   var p=document.getElementById('panel');
   p.innerHTML='<div class="phead" id="phead"><span class="grip">⣿</span>'+
-    '<div class="tabs"><button id="tab-emp" class="on">帝王</button><button id="tab-dyn">政权</button></div>'+
-    '<button class="mini" id="pfold">—</button></div>'+
+    '<div class="tabs"><button id="tab-emp" class="on">'+T('tab.emp')+'</button><button id="tab-dyn">'+T('tab.dyn')+'</button></div>'+
+    '<button class="mini" id="pfold" title="'+T('fold')+'">—</button></div>'+
     '<div class="pbody" id="pbody"></div>';
   document.getElementById('tab-emp').onclick=function(){setTab('emp');};
   document.getElementById('tab-dyn').onclick=function(){setTab('dyn');};
-  var folded=false;
-  document.getElementById('pfold').onclick=function(){
-    folded=!folded;
-    document.getElementById('pbody').style.display=folded?'none':'block';
-    this.textContent=folded?'+':'—';
+  var fold=document.getElementById('pfold');
+  fold.onclick=function(){
+    var shut=p.classList.toggle('folded');
+    fold.textContent=shut?'+':'—';
   };
+  if(window.innerWidth<=600) fold.onclick();      // 手机上先收起, 让出地图
   // 拖动
   var head=document.getElementById('phead'), sx=0,sy=0,ox=0,oy=0,drag=false;
   head.addEventListener('pointerdown',function(e){
@@ -305,13 +357,13 @@ function eraAt(emp,t){
   return cur;
 }
 function avatarSVG(emp,color){
-  var ch=emp.n.replace(/[·(].*$/,''); ch=ch.charAt(ch.length-1);
+  var ch=D(emp.n||emp.t,lineOf(emp)).replace(/[·(].*$/,''); ch=ch.charAt(CJK.test(ch)?ch.length-1:0);      // 汉字取末字, 其他取首字母
   return '<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="'+color+'"/>'+
     '<circle cx="22" cy="22" r="20" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.6"/>'+
     '<text x="22" y="29" text-anchor="middle" font-size="20" fill="#fff" font-family="Songti SC,STSong,serif" font-weight="700">'+esc(ch)+'</text></svg>';
 }
 // 君主世系: 同一政权内可有数系 (天皇、将军), 以 ln 区分
-function lineOf(e){ return e.ln||e.y; }
+function lineOf(e){ return e.ln||[].concat(e.y)[0]; }
 var lastPanelKey='';
 function renderPanel(force){
   var act=activeList(state.t);
@@ -326,40 +378,42 @@ function renderPanel(force){
     });
     var key='e'+rows.map(function(r){return r.i;}).join(',')+'~'+Math.round(state.t*12);
     if(!force && key===lastPanelKey)return; lastPanelKey=key;
-    if(!rows.length){ body.innerHTML='<p class="empty">此刻无在位君主记录<br><small>(史前时代、现代或数据未及之政权)</small></p>'; return; }
+    if(!rows.length){ body.innerHTML='<p class="empty">'+T('noRulers')+'</p>'; return; }
     body.innerHTML=rows.map(function(r){
       var e=r.e, era=eraAt(e,state.t);
       var pred=null,succ=null;
       for(var i=r.i-1;i>=0;i--) if(lineOf(EMPERORS[i])===lineOf(e)){pred=EMPERORS[i];break;}
       for(var j=r.i+1;j<EMPERORS.length;j++) if(lineOf(EMPERORS[j])===lineOf(e)){succ=EMPERORS[j];break;}
-      var age=e.b!=null?('<b>'+Math.max(0,Math.floor(elapsed(e.b,state.t)))+'岁</b>'):'生年不详';
-      var life=(e.b!=null?fmtY(yearOf(e.b)):'?')+' — '+(e.d!=null?fmtY(yearOf(e.d)):'?');
+      var who=lineOf(e), age=e.b!=null?T('r.age',{n:Math.max(0,Math.floor(elapsed(e.b,state.t)))}):T('r.noBirth');
+      var life=T('range',{a:e.b!=null?fmtY(yearOf(e.b)):'?', b:e.d!=null?fmtY(yearOf(e.d)):'?'});
       var reignYrs=elapsed(e.rf,state.t);
-      var reignTxt=reignYrs<1?('在位第'+Math.max(1,Math.ceil(reignYrs*365))+'天'):('在位第'+Math.ceil(reignYrs)+'年');
+      var reignTxt=reignYrs<1?T('r.day',{n:Math.max(1,Math.ceil(reignYrs*365))}):T('r.year',{n:Math.ceil(reignYrs)});
+      // 名讳、庙号、谥号、年号, 有则写
+      var called=[['name',e.n],['temple',e.tm],['posthumous',e.sh]].filter(function(x){ return x[1]; })
+        .map(function(x){ return T('r.'+x[0],{x:esc(D(x[1],who))}); }).join(' · ');
       return '<div class="emp">'+
         '<div class="eav">'+avatarSVG(e,r.p.c)+'</div>'+
         '<div class="einfo">'+
-          '<div class="el1"><b>'+esc(e.t)+'</b><span class="dyntag" style="background:'+r.p.c+'">'+esc(r.p.abbr)+'</span></div>'+
-          '<div class="el2">名讳 '+esc(e.n)+(e.tm?' · 庙号'+esc(e.tm):'')+(e.sh?' · 谥'+esc(e.sh):'')+'</div>'+
-          '<div class="el2">'+(era?'年号 <b>'+esc(era[0])+'</b>('+(Math.floor(elapsed(yearOf(era[1]),state.t))+1)+'年) · ':'')+reignTxt+'</div>'+
-          '<div class="el2">'+life+' · 现年'+age+'</div>'+
-          '<div class="el3">'+(pred?'← '+esc(pred.t):'← 开国')+' &nbsp; '+(succ?esc(succ.t)+' →':'末代 →')+'</div>'+
-          (e.note?'<div class="enote">'+esc(e.note)+'</div>':'')+
+          '<div class="el1"><b>'+esc(D(e.t,who))+'</b><span class="dyntag" style="background:'+r.p.c+'">'+esc(N(r.p,1))+'</span></div>'+
+          (called?'<div class="el2">'+called+'</div>':'')+
+          '<div class="el2">'+(era?T('r.era',{x:esc(D(era[0],who)),n:Math.floor(elapsed(yearOf(era[1]),state.t))+1})+' · ':'')+reignTxt+'</div>'+
+          '<div class="el2">'+life+' · '+age+'</div>'+
+          '<div class="el3">'+(pred?T('r.prev',{x:esc(D(pred.t,who))}):T('r.first'))+' &nbsp; '+(succ?T('r.next',{x:esc(D(succ.t,who))}):T('r.last'))+'</div>'+
+          (e.note?'<div class="enote">'+esc(D(e.note))+'</div>':'')+
         '</div></div>';
     }).join('');
   } else {
     var key2='d'+act.map(function(a){return a.p.id;}).join(',')+'~'+Math.round(state.t*4);
     if(!force && key2===lastPanelKey)return; lastPanelKey=key2;
-    if(!act.length){ body.innerHTML='<p class="empty">此刻无政权记录</p>'; return; }
+    if(!act.length){ body.innerHTML='<p class="empty">'+T('noStates')+'</p>'; return; }
     body.innerHTML=act.map(function(a){
       var p=a.p;
       // 今日仍存的国家没有终点, 不画进度条, 也不写国祚所余
       var pct=((state.t-p.f)/(p.t-p.f)*100).toFixed(1);
       return '<div class="dyn-row" data-id="'+p.id+'">'+
-        '<span class="chip" style="background:'+p.c+'">'+esc(p.abbr)+'</span>'+
-        '<div class="dinfo"><div class="dl1"><b>'+esc(p.n)+'</b><span>'+fmtY(yearOf(p.f))+' — '+(extant(p)?'至今':fmtY(yearOf(p.t)))+'</span></div>'+
-        (extant(p)?'':'<div class="lifebar"><div class="lifefill" style="width:'+pct+'%;background:'+p.c+'"></div><div class="lifedot" style="left:'+pct+'%"></div></div>')+
-        '<div class="dl2">已历'+durText(p.f,state.t)+(extant(p)?'':' · 国祚余'+Math.round(100-pct)+'%')+'</div></div></div>';
+        chip(p)+'<div class="dinfo"><div class="dl1"><b>'+esc(N(p))+'</b><span>'+T('range',{a:fmtY(yearOf(p.f)),b:extant(p)?T('present'):fmtY(yearOf(p.t))})+'</span></div>'+
+        (extant(p)?'':'<div class="lifebar"><div class="lifefill" style="width:'+pct+'%;background:'+p.c+'"></div><div class="lifedot" style="inset-inline-start:'+pct+'%"></div></div>')+
+        '<div class="dl2">'+T('elapsed',{d:durText(p.f,state.t)})+(extant(p)?'':' · '+T('left',{n:Math.round(100-pct)}))+'</div></div></div>';
     }).join('');
     Array.prototype.forEach.call(body.querySelectorAll('.dyn-row'),function(row){
       row.onclick=function(){
@@ -406,7 +460,7 @@ function drawTimeline(){
   var dpr=window.devicePixelRatio||1;
   tlCanvas.width=r.width*dpr; tlCanvas.height=54*dpr;
   tlCanvas.style.width=r.width+'px'; tlCanvas.style.height='54px';
-  var ctx=tlCanvas.getContext('2d'); ctx.scale(dpr,dpr);
+  var ctx=tlCanvas.getContext('2d'); ctx.scale(dpr,dpr); ctx.direction=document.documentElement.dir;
   ctx.clearRect(0,0,r.width,54);
   var span=state.hi-state.lo;
   // 时期底色带 (全览时)
@@ -414,7 +468,8 @@ function drawTimeline(){
     R.eras.forEach(function(b){
       var x0=valToPos(b[0])*r.width, x1=valToPos(b[1])*r.width;
       ctx.fillStyle=b[2]; ctx.fillRect(x0,26,x1-x0,14);
-      if(x1-x0>34){ ctx.fillStyle='rgba(255,240,210,.75)'; ctx.font='10px sans-serif'; ctx.textAlign='center'; ctx.fillText(b[3],(x0+x1)/2,36.5); }
+      ctx.fillStyle='rgba(255,240,210,.75)'; ctx.font='10px sans-serif'; ctx.textAlign='center';
+      if(x1-x0>Math.max(34,ctx.measureText(D(b[3])).width+4)) ctx.fillText(D(b[3]),(x0+x1)/2,36.5);
     });
   } else {
     ctx.fillStyle='rgba(160,140,90,.18)'; ctx.fillRect(0,26,r.width,14);
@@ -424,17 +479,19 @@ function drawTimeline(){
   var v0=Math.ceil(state.lo/step)*step;
   ctx.strokeStyle='rgba(220,200,150,.5)'; ctx.fillStyle='rgba(235,220,180,.9)';
   ctx.font='10px sans-serif'; ctx.textAlign='center';
-  var lastX=-100;
+  var lastX=-100, lastW=0;
   for(var v=v0;v<=state.hi+1e-9;v+=step){
     if(step<=1 && v>-1e-9 && v<1-1e-6) continue;      // 无公元0年
     var x=valToPos(v)*r.width;
     ctx.beginPath(); ctx.moveTo(x,18); ctx.lineTo(x,26); ctx.stroke();
     if(x-lastX>42){
-      var lab;
-      if(step>=1) lab=(v<0?'前'+Math.round(-v):Math.round(v)||1);
-      else if(step>=1/12-1e-9){ var o=ymd(v+1e-6); lab=o.m+'月'; if(o.m===1)lab=fmtY(o.y); }
-      else { var o2=ymd(v+1e-6); lab=o2.m+'/'+o2.d; }
-      ctx.fillText(String(lab),x,14); lastX=x;
+      var lab, wide;
+      if(step>=1) lab=T(v<0?'tickBCE':'tick',{n:Math.round(Math.abs(v))||1});
+      else if(step>=1/12-1e-9){ var o=ymd(v+1e-6); lab=o.m===1?fmtY(o.y):I18N.date(o.y,o.m,0,'tick'); }
+      else { var o2=ymd(v+1e-6); lab=I18N.date(o2.y,o2.m,o2.d,'tick'); }
+      wide=ctx.measureText(lab).width;
+      if(I18N.lang!=='zh-Hans') x=Math.min(r.width-wide/2,Math.max(wide/2,x));      // 两端的字不出界 (简体中文字短, 保持原有刻度)
+      if(x-lastX>(wide+lastW)/2+3){ ctx.fillText(lab,x,14); lastX=x; lastW=wide; }
     }
   }
   // 缩放窗口指示与按钮状态
@@ -444,17 +501,27 @@ function drawTimeline(){
   document.getElementById('tl-out').disabled=isFull();
   document.getElementById('tl-reset').disabled=isFull();
   positionThumb();
-  updateHeader();
+  updateHeader(!window.WORLD||WORLD.ready(state.t));
 }
 function positionThumb(){
   var r=tlWrap.getBoundingClientRect();
   tlThumb.style.left=(valToPos(state.t)*r.width)+'px';
 }
-function setT(t,skipMap){
+function setT(t){
   state.t=skipYear0(Math.min(T1-0.0001,Math.max(T0,t)),state.t);
   positionThumb();
-  updateHeader();
-  if(!skipMap){ renderMap(); renderPanel(); }
+  refresh();
+}
+// 按当前时刻重绘。分时期载入数据的分区 (js/world.js), 数据未到时保留上一幅图, 到后再绘
+function refresh(){
+  var ready=!window.WORLD||WORLD.ready(state.t);
+  document.getElementById('loading').hidden=ready;
+  updateHeader(ready);
+  if(!ready){
+    WORLD.need(state.t,function(){ if(WORLD.ready(state.t)){ lastKey=lastPanelKey=''; refresh(); } });
+    return;
+  }
+  renderMap(); renderPanel();
   // 若详情卡的政权已消亡则关闭
   if(state.sel){
     var p=POLITIES.find(function(x){return x.id===state.sel;});
@@ -513,7 +580,7 @@ function initTimeline(){
   document.getElementById('tl-out').onclick=zoomOutOnce;
   window.addEventListener('resize',drawTimeline);
   window.addEventListener('keydown',function(e){
-    if(e.target.tagName==='INPUT')return;
+    if(/INPUT|SELECT/.test(e.target.tagName))return;
     var span=state.hi-state.lo;
     if(e.key==='ArrowLeft'){ setT(state.t-span/400); e.preventDefault(); }
     if(e.key==='ArrowRight'){ setT(state.t+span/400); e.preventDefault(); }
@@ -544,39 +611,63 @@ function tick(ts){
 }
 
 /* ---------- 顶栏 ---------- */
-function updateHeader(){
+function updateHeader(ready){
   var span=state.hi-state.lo;
   document.getElementById('bigdate').textContent=fmtDate(state.t,span);
+  if(!ready) return;
   var act=activeList(state.t);
-  var main=act.filter(function(a){return a.p.tp==='c';}).map(function(a){return a.p.n;});
+  var main=act.filter(function(a){return a.p.tp==='c';}).map(function(a){return N(a.p);});
   var era=document.getElementById('eraline');
-  era.textContent = main.length? main.join(' · ') : (act.length?act[0].p.n+' 等':'—');
+  var age=window.WORLD&&R.eras.filter(function(e){ return state.t>=e[0]&&state.t<e[1]; })[0];      // 没有"中原主线"的分区写时期名
+  era.textContent = age? D(age[3]) : main.length? main.join(' · ') : (act.length?T('andOthers',{name:N(act[0].p)}):'—');
 }
 
-/* ---------- 来源弹窗 ---------- */
-function buildSources(){
-  var m=document.getElementById('modal');
-  var list=SOURCES.map(function(s){
-    return '<li><b>'+esc(s.zh)+'</b><p>'+esc(s.detail)+'</p>'+(s.url?'<a href="'+s.url+'" target="_blank" rel="noopener">'+esc(s.url)+'</a>':'')+'</li>';
-  }).join('');
-  var notes=SOURCE_NOTES.map(function(n){return '<li>'+esc(n)+'</li>';}).join('');
-  m.innerHTML='<div class="mbox"><div class="mhead"><h2>数据来源与精度说明</h2><button class="x" id="mx">✕</button></div>'+
-    '<div class="mbody"><h3>⚠ 精度与取舍说明</h3><ul class="notes">'+notes+'</ul>'+
-    '<h3>主要文献与数据集</h3><ul class="srclist">'+list+'</ul></div></div>';
-  m.querySelector('#mx').onclick=function(){m.style.display='none';};
-  m.addEventListener('click',function(e){ if(e.target===m)m.style.display='none'; });
-  document.getElementById('srcbtn').onclick=function(){ m.style.display='flex'; };
-  var h=document.getElementById('helpmodal');
-  h.querySelector('#hx').onclick=function(){h.style.display='none';};
-  h.addEventListener('click',function(e){ if(e.target===h)h.style.display='none'; });
-  document.getElementById('helpbtn').onclick=function(){ h.style.display='flex'; };
+/* ---------- 弹窗: 来源、帮助 ---------- */
+function dialog(id,btn,title,fill){
+  var m=document.getElementById(id);
+  function shut(){ m.style.display='none'; }
+  document.getElementById(btn).onclick=function(){
+    m.innerHTML='<div class="mbox"><div class="mhead"><h2>'+T(title)+'</h2><button class="x" title="'+T('close')+'">✕</button></div><div class="mbody">'+fill()+'</div></div>';
+    m.querySelector('.x').onclick=shut;
+    m.style.display='flex';
+  };
+  m.addEventListener('click',function(e){ if(e.target===m)shut(); });
+}
+function buildDialogs(){
+  dialog('modal','srcbtn','src.title',function(){
+    var notes=R.notes||(R.id==='china'?SOURCE_NOTES:[]);      // 精度说明: 各分区写在自己的设置里, 中国图的在 data/sources.js
+    return (notes.length?'<h3>'+T('src.notes')+'</h3><ul class="notes">'+notes.map(function(n){ return '<li>'+esc(D(n))+'</li>'; }).join('')+'</ul>':'')+
+      '<h3>'+T('src.list')+'</h3><ul class="srclist">'+SOURCES.map(function(s){
+        return '<li><b>'+esc(D(s.zh))+'</b><p>'+esc(D(s.detail))+'</p>'+(s.url?'<a dir="ltr" href="'+s.url+'" target="_blank" rel="noopener">'+esc(s.url)+'</a>':'')+'</li>';
+      }).join('')+'</ul>';
+  });
+  dialog('helpmodal','helpbtn','help.title',function(){
+    return T('help').map(function(part){
+      return '<h3>'+part[0]+'</h3><ul class="hlist">'+part[1].map(function(s){ return typeof s==='string'?s:s[R.id]; }).filter(Boolean)
+        .map(function(s){ return '<li>'+s+'</li>'; }).join('')+'</ul>';
+    }).join('');
+  });
+}
+// 页面骨架上的文字, 以及语言选单
+function fillPage(){
+  var each=function(q,fn){ Array.prototype.forEach.call(document.querySelectorAll(q),fn); };
+  each('[data-t]',function(e){ e.textContent=T(e.dataset.t); });
+  each('[data-tip]',function(e){ e.title=T(e.dataset.tip); e.setAttribute('aria-label',e.title); });
+  var title=T('title.'+R.id), from=T(T0<0?'tickBCE':'tick',{n:Math.abs(T0)});
+  document.title=T('pageTitle',{title:title});
+  document.querySelector('#brand b').textContent=title;
+  document.querySelector('#brand span').textContent=T('tagline',{from:from});
+  var sel=document.getElementById('lang');
+  for(var l in I18N.langs) sel.add(new Option(I18N.langs[l],l,false,l===I18N.lang));
+  sel.onchange=function(){ I18N.change(sel.value,{r:R.id, t:+state.t.toFixed(5), s:state.sel}); };
 }
 
 /* ---------- 启动 ---------- */
 function init(){
+  fillPage();
   buildMap();
   buildPanel();
-  buildSources();
+  buildDialogs();
   initTimeline();
   document.getElementById('playbtn').onclick=togglePlay;
   document.getElementById('speed').onchange=function(){ state.speed=parseFloat(this.value); };
@@ -584,9 +675,10 @@ function init(){
     if(!e.target.classList.contains('polity')) closeCard();
   });
   drawTimeline();
-  var h=parseFloat((location.hash||'').replace(/^#/,''));
-  setT(isFinite(h)?h:R.start);   // 可用 #年份 直达
-  renderPanel(true);
+  var q=new URLSearchParams(location.search), h=parseFloat(q.get('t')||location.hash.slice(1));
+  setT(isFinite(h)?h:R.start);   // 可用 ?t=年份 或 #年份 直达; ?s=政权id 打开其详情
+  var p=POLITIES.find(function(x){ return x.id===q.get('s')&&state.t>=x.f&&state.t<x.t; });
+  if(p) openCard(p);
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
 else init();
