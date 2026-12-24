@@ -1,6 +1,7 @@
 // Map settings: Europe: Iceland to the Urals, with the Mediterranean and the North African coast
 window.REGION = {
   id: 'europe',
+  status: 'preparation',                                  // shown on the home screen; take this line out when the map is finished
   time: [-7000, 2026.5],                                  // range of the timeline (negative: BCE; there is no year 0)
   start: 1200,                                            // opens here: the Holy Roman Empire, the Angevins, Byzantium, Almohads and the principalities of Rus
   view: {lon:[-25,65], lat:[27,72], proj:'mercator'},

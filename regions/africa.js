@@ -1,6 +1,7 @@
 // Map settings: Africa, with Arabia and the Mediterranean shore
 window.REGION = {
   id: 'africa',
+  status: 'preparation',                                  // shown on the home screen; take this line out when the map is finished
   time: [-7500, 2026.5],                                  // range of the timeline (negative: BCE; there is no year 0)
   start: 1850,                                            // opens here: the last decades before the colonial partition
   view: {lon:[-26,60], lat:[-36,38], proj:'equirect', lat0:0},

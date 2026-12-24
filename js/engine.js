@@ -89,14 +89,40 @@ function buildMap(){
   gPolity=layer({id:'gpolity'});
   gStripe=layer({});
   gBorder=layer({id:'gborder','class':'noptr'});
+  // 图幅边框: 框外盖住, 陆地在图边的直切口便是图框的边
+  var edge='M0 0H'+W+'V'+H+'H0Z';
+  el('path',{d:'M-9999-9999H9999V9999H-9999Z'+edge,'class':'margin'},svg);
+  ['shade','rim','neat'].forEach(function(c){ el('path',{d:edge,'class':'noptr '+c},svg); });
   gLabel=el('g',{'class':'noptr'},svg);
   tooltip=div('tooltip',document.body); tooltip.style.display='none';
   initPanZoom(wrap);
 }
 
 /* ---------- 地图平移缩放 ---------- */
-function applyVB(){ svg.setAttribute('viewBox',state.vb.join(' ')); layoutLabels(); }
-// 屏幕上一像素合多少地图单位 (整图居中显示, 宽高取较紧的一边)
+var fit=1, touched=false;                        // fit: 整图恰好放进空处时, 屏幕上一像素合多少地图单位; touched: 看图者已自行平移缩放
+// 顶栏与时间轴之间的空处
+function gap(){
+  var a=document.getElementById('topbar').getBoundingClientRect().bottom, b=document.getElementById('timeline').getBoundingClientRect().top;
+  return {h:Math.max(80,b-a-16), mid:(a+b)/2};
+}
+function applyVB(){
+  // 空处的中心总落在图上: 任何一角都能拖出遮挡, 图又不会拖丢
+  var v=state.vb, u=perPx(), dy=v[3]/2+(gap().mid-svg.getBoundingClientRect().height/2)*u;
+  v[0]=Math.min(W,Math.max(0,v[0]+v[2]/2))-v[2]/2;
+  v[1]=Math.min(H,Math.max(0,v[1]+dy))-dy;
+  svg.setAttribute('viewBox',v.join(' ')); layoutLabels();
+}
+// 初始画面: 整图放进空处, 左侧浮窗旁有余地则让开它。竖屏放大到至多两倍, 免得整图缩成一条
+function fitView(){
+  var r=svg.getBoundingClientRect(), g=gap(), wide=W/(r.width-16), tall=H/g.h;
+  fit=Math.max(wide,tall);
+  var u=r.width<r.height?Math.max(wide/2,tall):fit;
+  var side=r.width>900?document.getElementById('panel').offsetWidth+14:0;
+  var shift=Math.max(0,r.width/2-14-Math.max(r.width-side-28,W/u)/2)*(document.documentElement.dir==='rtl'?-1:1);
+  state.vb=[W/2-(r.width/2+shift)*u, H/2-g.mid*u, r.width*u, r.height*u];
+  applyVB();
+}
+// 屏幕上一像素合多少地图单位 (窗口改变大小后宽高取较紧的一边)
 function perPx(){
   var r=svg.getBoundingClientRect();
   return Math.max(state.vb[2]/r.width,state.vb[3]/r.height);
@@ -105,9 +131,9 @@ function perPx(){
 function zoomAt(x,y,f){
   var r=svg.getBoundingClientRect(), v=state.vb, u=perPx();
   var mx=v[0]+v[2]/2+(x-r.left-r.width/2)*u, my=v[1]+v[3]/2+(y-r.top-r.height/2)*u;
-  var w=Math.min(Math.max(v[2]*f,140),2600), g=w/v[2];
-  state.vb=[mx-(mx-v[0])*g, my-(my-v[1])*g, w, w*H/W];
-  applyVB();
+  var g=Math.min(Math.max(u*f,fit/10),fit*1.3)/u;
+  state.vb=[mx-(mx-v[0])*g, my-(my-v[1])*g, v[2]*g, v[3]*g];
+  touched=true; applyVB();
 }
 function initPanZoom(wrap){
   var down={}, moved=false, far=0;                 // 按住的各指 (鼠标算一指): 一指平移, 两指缩放
@@ -126,7 +152,7 @@ function initPanZoom(wrap){
     far+=Math.abs(b.x-a.x)+Math.abs(b.y-a.y)+Math.abs(b.d-a.d);
     if(far>4) moved=true;
     if(!moved) return;
-    state.vb[0]-=(b.x-a.x)*u; state.vb[1]-=(b.y-a.y)*u;
+    state.vb[0]-=(b.x-a.x)*u; state.vb[1]-=(b.y-a.y)*u; touched=true;
     if(a.d&&b.d) zoomAt(b.x,b.y,a.d/b.d); else applyVB();
   });
   function up(e){ delete down[e.pointerId]; setTimeout(function(){ if(!Object.keys(down).length) moved=false; },0); }
@@ -137,8 +163,6 @@ function initPanZoom(wrap){
     zoomAt(e.clientX,e.clientY,e.deltaY>0?1.18:1/1.18);
   },{passive:false});
   wrap._movedRef=function(){return moved;};
-  var r=wrap.getBoundingClientRect();
-  if(r.width<r.height) zoomAt(r.width/2,r.height/2,0.5);       // 竖屏: 先放大到中部, 免得整图缩成一条
 }
 
 /* ---------- 政权 活跃/边框 ---------- */
@@ -236,11 +260,13 @@ function chord(it){
 // 字号受面积、内切半径与名称宽度约束, 在屏幕上不小于10、不大于46 (字母文字30); 与更大的标签相碰者隐去, 国号先于全称, 放大地图后再现
 var labels=[];
 function layoutLabels(){
-  var k=Math.max(state.vb[2]/W,perPx()), placed=[];
+  var k=perPx()*Math.max(1,1/fit), placed=[];            // 大屏上字随图放大
   function put(node,lines,x,y,fs,gap){
     var w=Math.max.apply(0,lines.map(function(s){ return em(s)*fs+(CJK.test(s)?s.length*gap*k:0); }))/2, h=fs*0.55*lines.length;
+    var dx=Math.min(W-w-3*k,Math.max(w+3*k,x))-x, dy=Math.min(H-h,Math.max(h,y))-y;      // 图边的字挪进图框
+    x+=dx; y+=dy; node.setAttribute('transform','translate('+dx+' '+dy+')');
     var hit=placed.some(function(b){ return Math.abs(b.x-x)<b.w+w&&Math.abs(b.y-y)<b.h+h; });
-    node.setAttribute('visibility',hit?'hidden':'visible'); node.setAttribute('y',y); node.setAttribute('font-size',fs);
+    node.setAttribute('visibility',hit?'hidden':'visible'); node.setAttribute('y',y-dy); node.setAttribute('font-size',fs);
     if(!hit) placed.push({x:x,y:y,w:w,h:h});
     return !hit;
   }
@@ -490,7 +516,7 @@ function drawTimeline(){
       else if(step>=1/12-1e-9){ var o=ymd(v+1e-6); lab=o.m===1?fmtY(o.y):I18N.date(o.y,o.m,0,'tick'); }
       else { var o2=ymd(v+1e-6); lab=I18N.date(o2.y,o2.m,o2.d,'tick'); }
       wide=ctx.measureText(lab).width;
-      if(I18N.lang!=='zh-Hans') x=Math.min(r.width-wide/2,Math.max(wide/2,x));      // 两端的字不出界 (简体中文字短, 保持原有刻度)
+      x=Math.min(r.width-wide/2,Math.max(wide/2,x));                                // 两端的字不出界
       if(x-lastX>(wide+lastW)/2+3){ ctx.fillText(lab,x,14); lastX=x; lastW=wide; }
     }
   }
@@ -578,7 +604,7 @@ function initTimeline(){
   document.getElementById('tl-in').onclick=function(){ zoomTimeline(state.t); };
   document.getElementById('tl-reset').onclick=resetZoom;
   document.getElementById('tl-out').onclick=zoomOutOnce;
-  window.addEventListener('resize',drawTimeline);
+  window.addEventListener('resize',function(){ if(!touched) fitView(); drawTimeline(); });
   window.addEventListener('keydown',function(e){
     if(/INPUT|SELECT/.test(e.target.tagName))return;
     var span=state.hi-state.lo;
@@ -657,6 +683,7 @@ function fillPage(){
   document.title=T('pageTitle',{title:title});
   document.querySelector('#brand b').textContent=title;
   document.querySelector('#brand span').textContent=T('tagline',{from:from});
+  document.getElementById('home').href='index.html?lang='+I18N.lang;
   var sel=document.getElementById('lang');
   for(var l in I18N.langs) sel.add(new Option(I18N.langs[l],l,false,l===I18N.lang));
   sel.onchange=function(){ I18N.change(sel.value,{r:R.id, t:+state.t.toFixed(5), s:state.sel}); };
@@ -667,6 +694,7 @@ function init(){
   fillPage();
   buildMap();
   buildPanel();
+  fitView();
   buildDialogs();
   initTimeline();
   document.getElementById('playbtn').onclick=togglePlay;

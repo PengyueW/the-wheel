@@ -1,6 +1,7 @@
 // Map settings: Latin America: northern Mexico to Cape Horn
 window.REGION = {
   id: 'latam',
+  status: 'preparation',                                  // shown on the home screen; take this line out when the map is finished
   time: [-3500, 2026.5],                                  // range of the timeline (negative: BCE; there is no year 0)
   start: 1840,                                            // opens here: the young republics, with Texas, Los Altos and the Rio Grande
   view: {lon:[-118,-34], lat:[-56,33], proj:'mercator'},

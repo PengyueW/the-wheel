@@ -1,6 +1,7 @@
 // Map settings: Middle East: Greece to the Indus, Sudan to the Caspian
 window.REGION = {
   id: 'mideast',
+  status: 'preparation',                                  // shown on the home screen; take this line out when the map is finished
   time: [-9500, 2026.5],                                  // range of the timeline (negative: BCE; there is no year 0)
   start: 1160,                                            // opens here: crusader states, Zengids and Seljuks, with Byzantium and the last Fatimids
   view: {lon:[19,75], lat:[8,47], proj:'equirect', lat0:30},

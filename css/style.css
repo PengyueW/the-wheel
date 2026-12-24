@@ -51,6 +51,8 @@ button { font-family:inherit; cursor:pointer; }
 }
 select.tbtn { padding:7px 8px; }
 .tbtn i { display:none; font-style:normal; }
+#home { display:flex; align-items:center; gap:7px; text-decoration:none; white-space:nowrap; }
+#home b { font-size:17px; line-height:1; color:var(--gold); }
 #loading { font-size:12px; color:var(--gold); animation:pulse 1s infinite alternate; }
 @keyframes pulse { to { opacity:.35; } }
 .tbtn:hover { border-color:var(--gold); color:var(--gold); }
@@ -81,6 +83,12 @@ circle.polity { pointer-events:all; r:calc(3.2px*var(--k)); stroke-width:calc(.8
 .polity-border.gD { stroke-dasharray:4 3; }
 .polity.gD { fill-opacity:.5; stroke-opacity:0; }
 .noptr { pointer-events:none; }
+/* 图幅边框: 框外的底色、框内的淡影、内外两道线 */
+.margin { fill:#0d141a; fill-rule:evenodd; }
+.shade, .rim, .neat { fill:none; }
+.shade { stroke:#0d141a; stroke-opacity:.45; stroke-width:12; }
+.rim  { stroke:#c9a227; stroke-opacity:.16; stroke-width:7px; vector-effect:non-scaling-stroke; }
+.neat { stroke:#c9a227; stroke-opacity:.6; stroke-width:1px; vector-effect:non-scaling-stroke; }
 .plabel {
   fill:#fff; stroke:rgba(0,0,0,.75); stroke-width:calc(2.6px*var(--k)); paint-order:stroke;
   font-family:var(--font); font-weight:700;
@@ -290,6 +298,7 @@ circle.polity { pointer-events:all; r:calc(3.2px*var(--k)); stroke-width:calc(.8
   #brand b { font-size:15px; letter-spacing:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   #topbar .spacer { display:none; }
   .tbtn span { display:none; }
+  #home { justify-content:center; }
   .tbtn i { display:inline; }
   .tbtn { min-width:36px; height:34px; padding:0 8px; }
   select.tbtn { max-width:110px; padding:0 4px; }

@@ -1,6 +1,7 @@
 // Map settings: India and South-East Asia: the Indus to New Guinea
 window.REGION = {
   id: 'india',
+  status: 'preparation',                                  // shown on the home screen; take this line out when the map is finished
   time: [-7000, 2026.5],                                  // range of the timeline (negative: BCE; there is no year 0)
   start: 1550,                                            // opens here: the Suris in Delhi, the Deccan sultanates, Vijayanagara, Toungoo Burma and Ayutthaya
   view: {lon:[60,141], lat:[-11,38], proj:'equirect', lat0:15},
