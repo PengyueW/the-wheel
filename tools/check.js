@@ -3,6 +3,7 @@
 //   node tools/check.js --all    every finding
 // Facts live in tools/facts/<region>.json: who held a place, an island or a throne on a date.
 // Dates are on the number line used by the data: mid-210 BCE is -209.5. "-" means no state.
+// "qing/taiping": both are there; "qing/taiping!": those two and nobody else.
 const fs = require('fs'), path = require('path');
 const { load, spread } = require('./load');
 const { REGION, BASEMAP, ISLANDS, POLITIES, EMPERORS, SOURCES, engine, dates, at } = load();
@@ -43,14 +44,13 @@ function moment(t) {
 }
 // ---- who holds a place (allowing one grid cell, about 15 km) or an island
 function holders([t, place, x, y]) {
-  const { items, stripes } = at(t), who = new Set();
+  const { items } = at(t), who = new Set();
   if (typeof y !== 'number') {
     items.forEach(it => it.isles.forEach(s => s.id === place && who.add(it.p.id)));
-    stripes.forEach(s => s.isle && s.isle.id === place && [s.a, s.b].forEach(k => who.add(items[k].p.id)));
-    return { here: [...who], near: [...who] };
+    return { here: [...who], near: [[...who]] };
   }
   const c = engine.cellAt(x, y), on = k => items.filter(it => it.fin[k] || (it.fr.ov && it.mask[k])).map(it => it.p.id);
-  return { here: on(c), near: [-1, 0, 1].flatMap(dy => [-1, 0, 1].flatMap(dx => on(c + dy * nx + dx))) };
+  return { here: on(c), near: [-1, 0, 1].flatMap(dy => [-1, 0, 1].map(dx => on(c + dy * nx + dx))) };
 }
 
 (async () => {
@@ -97,24 +97,27 @@ function holders([t, place, x, y]) {
   // rulers
   const last = {};
   for (const e of EMPERORS) {
-    const p = byId[e.y], say = s => add('Rulers', `${e.y} ${e.t} (${year(e.rf)} to ${year(e.rt)}): ${s}`);
-    if (!p) { say('no such state'); continue; }
-    if (e.rf < p.f - 1 || e.rt > p.t + 1) say(`outside the state's dates (${year(p.f)} to ${year(p.t)})`);
-    if (last[e.y] && e.rf < last[e.y].rt - EDGE) say('overlaps ' + last[e.y].t);
-    last[e.y] = e;
+    // y may list several states and ln name a line of its own (Japan's emperors); pre: a founder from before
+    // the state's first shape; ov: set up as a rival while the last ruler still reigned
+    const ys = [].concat(e.y), ps = ys.map(y => byId[y]), line = e.ln || e.y, say = s => add('Rulers', `${ys[0]} ${e.t} (${year(e.rf)} to ${year(e.rt)}): ${s}`);
+    if (ps.includes(undefined)) { say('no such state: ' + ys.filter(y => !byId[y])); continue; }
+    const f = Math.min(...ps.map(p => p.f)), t = Math.max(...ps.map(p => p.t));
+    if (!e.pre && (e.rf < f - 1 || e.rt > t + 1)) say(`outside the state's dates (${year(f)} to ${year(t)})`);
+    if (last[line] && !e.ov && e.rf < last[line].rt - EDGE) say('overlaps ' + last[line].t);
+    last[line] = e;
   }
 
   // facts
   let right = 0;
   asked.forEach((f, i) => {
-    const isle = typeof f[3] !== 'number', want = f[isle ? 2 : 4], why = f[isle ? 3 : 5], { here, near } = out[moments.length + i];
+    const isle = typeof f[3] !== 'number', exact = f[isle ? 2 : 4].endsWith('!'), want = f[isle ? 2 : 4].replace('!', ''), why = f[isle ? 3 : 5], { here, near } = out[moments.length + i];
     const lost = want.split('/').filter(w => w !== '-' && !byId[w]);
     if (lost.length) return add('States missing from the map', `${lost}: ${f[1]}, ${year(f[0])} (${why})`);
-    if (want === '-' ? !here.length : want.split('/').every(w => near.includes(w))) right++;
+    if (want === '-' ? !here.length : exact ? near.some(l => l.sort().join('/') === want.split('/').sort().join('/')) : want.split('/').every(w => near.flat().includes(w))) right++;
     else add('Wrong facts', `${f[1]}, ${year(f[0])}: should be ${want}, map shows ${[...new Set(here)].join('/') || 'nobody'} (${why})`);
   });
   for (const [t, y, n, why] of facts.rulers) {
-    const r = EMPERORS.filter(e => e.y === y && t >= e.rf && t < e.rt).map(e => e.n);
+    const r = EMPERORS.filter(e => [].concat(e.y).includes(y) && t >= e.rf && t < e.rt).map(e => e.n);
     if (r.some(v => v.includes(n))) right++;
     else add('Wrong facts', `ruler of ${y}, ${year(t)}: should be ${n}, map shows ${r.join('/') || 'nobody'} (${why})`);
   }

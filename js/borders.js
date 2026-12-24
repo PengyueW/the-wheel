@@ -396,7 +396,17 @@ function refineItems(items){
       for(var x=0,y=r.length-1;x<r.length;y=x++) a+=r[y][0]*r[x][1]-r[x][0]*r[y][1];
     });
     it.area=Math.abs(a/2);
-    it.fmax=it.p.tp==='p'?FILLP:FILLD;
+    it.fmax=it.p.fill?GU(it.p.fill):it.p.tp==='p'?FILLP:FILLD;
+  });
+  // 1b. 礼让: 帧或政权标有 cut:[id…] 者, 与所列政权重叠处归对方 (先取原始范围, 与次序无关)
+  var full=items.map(function(it){ return it.mask; });
+  items.forEach(function(it){
+    var to=(it.p.cut||[]).concat(it.fr.cut||[]);
+    items.forEach(function(o,ix){
+      if(to.indexOf(o.p.id)<0) return;
+      if(full.indexOf(it.mask)>=0) it.mask=new Uint8Array(it.mask);
+      it.cells=it.cells.filter(function(cc){ if(full[ix][cc]) it.mask[cc]=0; return !full[ix][cc]; });
+    });
   });
   // 2. 归属判定: 拉锯覆盖层最先画, 其余按面积从大到小 —— 后画的小国保住重叠区
   var owner=new Int16Array(N); owner.fill(-1);
@@ -541,7 +551,7 @@ function refineItems(items){
       if(reassign[l3]>=0) finCells[reassign[l3]].push(mc);   // 接收国的清单同步跟上
     }
   }
-  // 岛屿归属。两方争夺者先归其一, 再加条纹
+  // 岛屿归属。多方争夺者各方都记一笔 (供标注与详情), 再以各方颜色的条纹盖住
   var stripes=[];
   items.forEach(function(it){ it.isles=[]; });
   isles.forEach(function(s){
@@ -551,8 +561,8 @@ function refineItems(items){
       if(own2[s.near]>=0) who.push(own2[s.near]);
       items.forEach(function(it,ix){ if(it.fr.ov&&it.mask[s.near]&&who.indexOf(ix)<0) who.push(ix); });
     }
-    if(who.length) items[who[0]].isles.push(s);
-    if(who.length>1) stripes.push({a:Math.min(who[0],who[1]),b:Math.max(who[0],who[1]),isle:s});
+    who.forEach(function(ix){ items[ix].isles.push(s); });
+    if(who.length>1) stripes.push({a:who[0],b:who[1],all:who,isle:s});
   });
   // 9. 近岸外扩两格 (最终被陆地剪裁, 仅保证覆盖到真实海岸线/近岸小岛)
   for(var round=0;round<2;round++){
@@ -589,21 +599,29 @@ function refineItems(items){
   for(c=0;c<N;c++) if(own2[c]>=0) items[own2[c]].fin[c]=1;
   items.forEach(function(it){
     var rings=traceSmooth(it.fin);
+    if(!rings.length&&it.fr.ov) rings=traceSmooth(it.mask);      // 覆盖层不占格, 按其范围描边 (合并各单元的内部界线)
     it.rings=rings.length?rings
       :it.raw.map(function(r){ return r.map(function(p){ return [p[0],p[1]]; }); });
   });
+  // 每格上看得见谁的标注: 覆盖层自己的独占地不足其范围一成者 (占领区、起事区), 条纹处归它, 被压的一方标在别处
+  var solo=new Int32Array(n), seen=own2.slice();
+  for(c=0;c<N;c++) if(own2[c]>=0&&landMask[c]) solo[own2[c]]++;
+  items.map(function(it,ix){ return ix; })
+    .filter(function(ix){ return items[ix].fr.ov&&solo[ix]<items[ix].cells.filter(function(cc){ return landMask[cc]; }).length/10; })
+    .sort(function(x,y){ return items[y].cells.length-items[x].cells.length; })
+    .forEach(function(ix){ items[ix].cells.forEach(function(cc){ seen[cc]=ix; }); });
   // 12. 标注锚点: 取各国"最深处"(到异属格距离最大的格)。形心在凹形或环形疆域中
   //     可能落到国外、或紧挨邻国而与邻国国号叠字; 最深处必在国内且离边界最远,
   //     其内切半径同时用来限制字号, 免得窄长疆域顶出一个撑破边界的大字。
   var idist=new Uint16Array(N), ibuckets=[], iseeds=[];
   idist.fill(0);
   for(c=0;c<N;c++){
-    if(own2[c]<0) continue;
+    if(seen[c]<0) continue;
     var dx0=c%GNX, dy0=(c-dx0)/GNX, bnd=false;
     for(k=0;k<8&&!bnd;k++){
       var px2=dx0+KX[k], py2=dy0+KY[k];
       if(px2<0||py2<0||px2>=GNX||py2>=GNY){ bnd=true; break; }
-      if(own2[py2*GNX+px2]!==own2[c]) bnd=true;
+      if(seen[py2*GNX+px2]!==seen[c]) bnd=true;
     }
     if(bnd){ idist[c]=0; iseeds.push(c); } else idist[c]=0xFFFF;
   }
@@ -617,7 +635,7 @@ function refineItems(items){
         var jx=ix0+KX[k], jy=iy0+KY[k];
         if(jx<0||jy<0||jx>=GNX||jy>=GNY) continue;
         var jc=jy*GNX+jx;
-        if(own2[jc]<0) continue;
+        if(seen[jc]<0) continue;
         var jv=idd+KC[k];
         if(jv<idist[jc]){ idist[jc]=jv; (ibuckets[jv]||(ibuckets[jv]=[])).push(jc); }
       }
@@ -625,10 +643,10 @@ function refineItems(items){
   }
   items.forEach(function(it){ it.lab=null; it.labA=0; it.land=0; });
   for(c=0;c<N;c++){
-    var lo2=own2[c]; if(lo2<0) continue;
-    var itm=items[lo2], row=(c-c%GNX)/GNX;
+    if(own2[c]>=0&&landMask[c]) items[own2[c]].land++;
+    if(seen[c]<0) continue;
+    var itm=items[seen[c]], row=(c-c%GNX)/GNX;
     itm.labA+=CELL*SX*(PY(GLAT0+row*CELL)-PY(GLAT0+(row+1)*CELL));
-    if(landMask[c]) itm.land++;
     if(!itm.lab||idist[c]>itm.labD){
       itm.labD=idist[c];
       itm.lab=[PX(GLON0+(c%GNX+0.5)*CELL), PY(GLAT0+((c-c%GNX)/GNX+0.5)*CELL)];
@@ -637,7 +655,10 @@ function refineItems(items){
   items.forEach(function(it){
     if(it.lab){ it.labR=it.labD/10*CELL*SX; return; }
     var big=it.isles.reduce(function(m,s){ return !m||s.area>m.area?s:m; },null);   // 只有岛屿的政权
-    if(big){ it.lab=big.lab; it.labA=big.area; it.labR=big.labR; return; }
+    if(big){                                                              // 同岛两国 (如荷、西据台) 上下错开
+      var up=items.filter(function(o){ return o.big===big; }).length;
+      it.big=big; it.lab=[big.lab[0],big.lab[1]+up*Math.max(11,big.labR)]; it.labA=big.area; it.labR=big.labR; return;
+    }
     // ov 覆盖层在归属判定中把格子全让给了他国, 无"最深处"可取 —— 退回原多边形形心
     var best=null;
     it.raw.forEach(function(r){
@@ -654,22 +675,31 @@ function refineItems(items){
     it.lab=[best[0],best[1]]; it.labA=best[2]; it.labR=Math.sqrt(best[2])/1.7;
   });
   items.forEach(function(it){ it.dot=!it.fr.ov&&it.lab&&it.land<DOT&&!it.isles.length; });
-  // 13. 拉锯/占领重叠区 (帧数据 ov:1 标记) → 斜纹层
-  for(i=0;i<n;i++)for(j=i+1;j<n;j++){
-    if(!(items[i].fr.ov||items[j].fr.ov)) continue;
-    var pm=null, num=0;
-    var small=items[i].cells.length<items[j].cells.length?items[i]:items[j];
-    var other=small===items[i]?items[j]:items[i];
-    for(var sq=0;sq<small.cells.length;sq++){
-      c=small.cells[sq];
-      if(!other.mask[c]) continue;
-      var oo=own2[c];
-      if(!landMask[c]||oo===i||oo===j){ if(!pm)pm=new Uint8Array(N); pm[c]=1; num++; }
-    }
-    if(num>MINCELL){
+  // 13. 拉锯/占领重叠区 (帧数据 ov:1 标记) → 斜纹层。每格记下占主与压在其上的各覆盖层,
+  //     格上各方相同且相连者为一片 (条宽随片的大小而定), 三方交叠处即以三色条纹表示
+  var over={}, groups={};
+  items.forEach(function(it,ix){
+    if(it.fr.ov) it.cells.forEach(function(cc){ (over[cc]||(over[cc]=[])).push(ix); });
+  });
+  for(var oc in over){
+    var who=over[oc], top=own2[oc];
+    // 海上格子只供剪裁, 归属外扩未及处以原始范围为准
+    if(top<0) for(i=0;i<n&&top<0;i++) if(!items[i].fr.ov&&items[i].mask[oc]) top=i;
+    if(top>=0&&who.indexOf(top)<0) who.push(top);
+    if(who.length<2) continue;
+    who.sort(function(x,y){ return x-y; });
+    (groups[who]||(groups[who]={who:who,cells:[]})).cells.push(+oc);
+  }
+  for(var gk in groups){
+    var gr=groups[gk], pm=new Uint8Array(N), parts;
+    gr.cells.forEach(function(cc){ pm[cc]=1; });
+    parts=componentsOf(gr.cells,pm,lab).map(function(){ return []; });
+    gr.cells.forEach(function(cc){ parts[lab[cc]].push(cc); });
+    parts.forEach(function(part){
+      pm.fill(0); part.forEach(function(cc){ pm[cc]=1; });
       var rr=traceSmooth(pm);
-      if(rr.length) stripes.push({a:i,b:j,rings:rr});
-    }
+      if(rr.length) stripes.push({a:gr.who[0],b:gr.who[1],all:gr.who,rings:rr,area:part.length*Math.pow(CELL*SX,2)});
+    });
   }
   return stripes;
 }
@@ -680,12 +710,19 @@ function frameAt(p,t){
   for(var i=0;i<fs.length;i++) if(t>=fs[i].f && t<fs[i].t) return fs[i];
   return null;
 }
+// 帧的多边形: ps 直接列点; u 引用 data/units 中的地域单元 (如日本令制国), 相邻单元共用格线, 合并无缝
+function ringsOf(fr){
+  return (fr.u||[]).reduce(function(a,k){
+    if(!window.UNITS||!window.UNITS[k]) throw Error('no unit '+k);
+    return a.concat(window.UNITS[k]);
+  },fr.ps||[]);
+}
 function activeAt(polities,t){
   var out=[];
   polities.forEach(function(p){
     if(t>=p.f && t<p.t){
       var fr=frameAt(p,t);
-      if(fr) out.push({p:p, fr:fr, raw:fr.ps, isl:islesOf(p.id,t)});
+      if(fr) out.push({p:p, fr:fr, raw:ringsOf(fr), isl:islesOf(p.id,t)});
     }
   });
   // 中原主线排前 (条纹绘制顺序: 先大后小)
@@ -698,6 +735,6 @@ function activeAt(polities,t){
 
 buildLandGrid();
 buildIsles();
-return {W:W, H:H, PX:PX, PY:PY, pathOf:pathOf, refineItems:refineItems, frameAt:frameAt, activeAt:activeAt, islesOf:islesOf,
+return {W:W, H:H, PX:PX, PY:PY, pathOf:pathOf, refineItems:refineItems, frameAt:frameAt, activeAt:activeAt, islesOf:islesOf, traceMask:traceMask,
   cellAt:function(lon,lat){ return Math.floor((lat-GLAT0)/CELL)*GNX+Math.floor((lon-GLON0)/CELL); }, isLand:function(c){ return !!landMask[c]; }};
 };

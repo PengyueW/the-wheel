@@ -40,20 +40,31 @@ function simplify(r, tol) {
     .map(p => p.map(v => +v.toFixed(3)));
 }
 
-const all = JSON.parse(fs.readFileSync(path.join(folder, 'ne_10m_land.geojson'), 'utf8')).features
+const DOT = 0.11, view = [lon[0], lat[0], lon[1], lat[1]];   // DOT: radius of an islet's ring, degrees of latitude
+const overlaps = (b, c) => b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1];
+// Sutherland-Hodgman: cuts a ring to a box
+const clip = (r, b) => [[0, b[0], 1], [1, b[1], 1], [0, b[2], -1], [1, b[3], -1]].reduce((q, [k, v, s]) => q.flatMap((p, i) => {
+  const a = q[(i || q.length) - 1], ia = s * (a[k] - v) >= 0, ib = s * (p[k] - v) >= 0, t = (v - a[k]) / (p[k] - a[k]);
+  return [...(ia !== ib ? [[a[0] + t * (p[0] - a[0]), a[1] + t * (p[1] - a[1])]] : []), ...(ib ? [p] : [])];
+}), r);
+
+const world = JSON.parse(fs.readFileSync(path.join(folder, 'ne_10m_land.geojson'), 'utf8')).features
   .flatMap(f => f.geometry.type === 'Polygon' ? [f.geometry.coordinates[0]] : f.geometry.coordinates.map(p => p[0]))
   .map(r => r.slice(0, -1)).map(r => ({ r, b: box(r), a: km2(r) }))
-  .filter(o => o.a < 1e5 && within(o.b, [lon[0], lat[0], lon[1], lat[1]]));
+  .filter(o => overlaps(o.b, view));
+const all = world.filter(o => o.a < 1e5 && within(o.b, view));
 const out = [], used = new Set();
 for (const [id, isl] of Object.entries(ISLANDS)) {
-  const rings = all.filter(o => o.a >= 1 && within(o.b, isl.box));
-  if (!rings.length) { if (within(isl.box, [lon[0], lat[0], lon[1], lat[1]])) throw Error('no outline for ' + id); continue; }
-  rings.forEach(o => used.add(o));
+  // pt: islets too small for the outline file, drawn as small rings around the given points
+  const rings = isl.pt ? isl.pt.map(([x, y]) => ({ a: 0, r: Array.from({ length: 12 }, (_, k) => [x + DOT * Math.cos(k * Math.PI / 6) / Math.cos(y * Math.PI / 180), y + DOT * Math.sin(k * Math.PI / 6)]) }))
+    // cut: only this part of the island; a box may also reach past the edge of the map
+    : world.filter(o => o.a >= 1 && within(o.b, isl.box)).map(o => { used.add(o); return { a: o.a, r: clip(clip(o.r, view), isl.cut || view) }; }).filter(o => o.r.length > 2);
+  if (!rings.length) { if (isl.box && within(isl.box, view)) throw Error('no outline for ' + id); continue; }
   out.push({ id, r: rings.map(o => simplify(o.r, o.a > 1e4 ? 0.01 : 0.004)) });
 }
 // drop the coarse outlines of the named islands, then add what the coastline is missing
 const mid = b => [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2];
-const land = BASEMAP.land.filter(r => !Object.values(ISLANDS).some(i => within(box(r), i.box.map((v, k) => v + (k < 2 ? -0.1 : 0.1)))));
+const land = BASEMAP.land.filter(r => !Object.values(ISLANDS).some(i => i.box && within(box(r), i.box.map((v, k) => v + (k < 2 ? -0.1 : 0.1)))));
 for (const o of all)
   if (!used.has(o) && o.a >= 15 && !land.some(r => inside(mid(o.b), r) || o.r.filter(p => inside(p, r)).length > o.r.length * 0.3))
     out.push({ r: [simplify(o.r, 0.004)] });

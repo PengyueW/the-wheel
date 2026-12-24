@@ -32,7 +32,10 @@ function fmtDate(t, span){
   if(span>0.45) return fmtY(o.y)+' '+o.m+'月';
   return fmtY(o.y)+' '+o.m+'月'+o.d+'日';
 }
+// 起讫止于时间轴末端者今日仍存, 写"至今", 不当作在该年终结
+function extant(p){ return p.t>=T1; }
 function fmtRange(a,b){
+  if(b>=T1) return fmtY(yearOf(a))+' — 至今';
   if(b-a<1.5){ var A=ymd(a),B=ymd(b); return fmtY(A.y)+A.m+'月'+A.d+'日 — '+fmtY(B.y)+B.m+'月'+B.d+'日'; }
   return fmtY(yearOf(a))+' — '+fmtY(yearOf(b));
 }
@@ -94,7 +97,7 @@ function buildMap(){
 }
 
 /* ---------- 地图平移缩放 ---------- */
-function applyVB(){ svg.setAttribute('viewBox',state.vb.join(' ')); }
+function applyVB(){ svg.setAttribute('viewBox',state.vb.join(' ')); layoutLabels(); }
 function initPanZoom(wrap){
   var dragging=false,moved=false,px=0,py=0;
   wrap.addEventListener('pointerdown',function(e){
@@ -148,7 +151,7 @@ function renderMap(){
   items.forEach(function(it){
     var g=it.fr.g?' g'+it.fr.g:'';
     var shapes=[];
-    if(it.dot) shapes.push(el('circle',{cx:it.lab[0],cy:it.lab[1],r:3.2,fill:it.p.c,stroke:'#0a0804','stroke-width':0.8,'class':'polity'},gLabel));
+    if(it.dot) shapes.push(el('circle',{cx:it.lab[0],cy:it.lab[1],fill:it.p.c,stroke:'#0a0804','class':'polity'},gLabel));
     else if(it.d){
       shapes.push(el('path',{d:it.d,fill:it.p.c,stroke:it.p.c,'stroke-width':1.1,'stroke-linejoin':'round','class':'polity'+g},gPolity.land));
       el('path',{d:it.d,'class':'polity-border'+g},gBorder.land);
@@ -166,32 +169,52 @@ function renderMap(){
   });
   // 拉锯/占领重叠区条纹 (仅数据 ov:1 标记的政权参与)
   stripes.forEach(function(s){
-    var A=items[s.a], B=items[s.b];
-    var pid='pat_'+A.p.id+'_'+B.p.id;
+    var who=(s.all||[s.a,s.b]).map(function(ix){ return items[ix].p; });
+    var w=Math.max(0.5,Math.min(7,Math.sqrt(s.isle?s.isle.area:s.area)/2/who.length));      // 条宽: 小岛、小片上也要看得见各方颜色
+    w=+w.toFixed(1);
+    var pid='pat_'+who.map(function(p){ return p.id; }).join('_')+'_'+w*10;
     if(!document.getElementById(pid)){
-    var pat=el('pattern',{id:pid,'class':'dyn',width:14,height:14,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},defs);
-    el('rect',{x:0,y:0,width:7,height:14,fill:A.p.c},pat);
-    el('rect',{x:7,y:0,width:7,height:14,fill:B.p.c},pat);
+      var pat=el('pattern',{id:pid,'class':'dyn',width:w*who.length,height:w*who.length,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},defs);
+      who.forEach(function(p,k){ el('rect',{x:w*k,y:0,width:w,height:w*who.length,fill:p.c},pat); });
     }
     el('path',{d:s.isle?s.isle.d:pathOf(s.rings),fill:'url(#'+pid+')','fill-opacity':0.96,'class':'noptr'},s.isle?gStripe.isle:gStripe.land);
   });
-  // 标签: 落在疆域"最深处"(见 refineItems 第12步), 字号同时受面积与内切半径约束
-  items.forEach(function(it){
-    if(!it.lab) return;
-    var fs=Math.max(10,Math.min(46,Math.sqrt(it.labA)/3.2,it.labR*1.7));
-    var t=el('text',{x:it.lab[0],y:it.lab[1]-(it.dot?9:0),'class':'plabel','font-size':fs},gLabel);
-    t.textContent=it.p.abbr;
-    if(fs>17 && it.p.n!==it.p.abbr){
-      var t2=el('text',{x:it.lab[0],y:it.lab[1]+fs*0.78,'class':'plabel sub','font-size':Math.max(9,fs*0.3)},gLabel);
-      t2.textContent=it.p.n;
-    }
+  // 标签: 落在疆域"最深处"(见 refineItems 第12步), 大者在前; 字号与避让见 layoutLabels
+  labels=items.filter(function(it){ return it.lab; }).sort(function(a,b){ return (b.labA||0)-(a.labA||0); }).map(function(it){
+    var L={it:it, t:el('text',{x:it.lab[0],'class':'plabel'},gLabel), sub:el('text',{x:it.lab[0],'class':'plabel sub'},gLabel)};
+    L.t.textContent=it.p.abbr; L.sub.textContent=it.p.n;
+    return L;
   });
+  layoutLabels();
   return act;
+}
+// 字号受面积与内切半径约束, 在屏幕上不小于10、不大于46; 与更大的标签相碰者隐去, 国号先于全称, 放大地图后再现
+var labels=[];
+function layoutLabels(){
+  var k=state.vb[2]/W, placed=[];
+  function put(node,x,y,fs,gap){
+    var w=node.textContent.length*(fs+gap*k)/2, h=fs*0.55;
+    var hit=placed.some(function(b){ return Math.abs(b.x-x)<b.w+w&&Math.abs(b.y-y)<b.h+h; });
+    node.setAttribute('visibility',hit?'hidden':'visible'); node.setAttribute('y',y); node.setAttribute('font-size',fs);
+    if(!hit) placed.push({x:x,y:y,w:w,h:h});
+    return !hit;
+  }
+  gLabel.style.setProperty('--k',k);
+  labels.forEach(function(L){
+    var it=L.it, fs=Math.max(10*k,Math.min(46*k,Math.sqrt(it.labA||0)/3.2,(it.labR||0)*1.7));
+    L.fs=put(L.t,it.lab[0],it.lab[1]-(it.dot?9*k:0),fs,1)?fs:0;
+  });
+  labels.forEach(function(L){                                                  // 全称后排, 不挤掉别国的国号
+    var it=L.it, fs=L.fs;
+    if(fs<=17*k||it.p.n===it.p.abbr) L.sub.setAttribute('visibility','hidden');
+    else put(L.sub,it.lab[0],it.lab[1]+fs*0.78,Math.max(9*k,fs*0.3),2);
+  });
 }
 
 /* ---------- 提示框 ---------- */
+function lifeText(p){ return fmtRange(p.f,p.t)+(extant(p)?'':' · 存续'+durText(p.f,p.t)); }
 function showTip(p,e){
-  tooltip.innerHTML='<b>'+esc(p.n)+'</b><span>'+fmtRange(p.f,p.t)+' · 存续'+durText(p.f,p.t)+'</span><i>点击查看详情</i>';
+  tooltip.innerHTML='<b>'+esc(p.n)+'</b><span>'+lifeText(p)+'</span><i>点击查看详情</i>';
   tooltip.style.display='block'; moveTip(e);
 }
 function moveTip(e){ tooltip.style.left=(e.clientX+14)+'px'; tooltip.style.top=(e.clientY+14)+'px'; }
@@ -215,7 +238,7 @@ function openCard(p){
   c.innerHTML=
     '<div class="card-head" style="border-color:'+p.c+'">'+
       '<span class="chip" style="background:'+p.c+'">'+esc(p.abbr)+'</span>'+
-      '<div><h2>'+esc(p.n)+'</h2><p>'+fmtRange(p.f,p.t)+' · 存续'+durText(p.f,p.t)+'</p></div>'+
+      '<div><h2>'+esc(p.n)+'</h2><p>'+lifeText(p)+'</p></div>'+
       '<button class="x" id="cardx">✕</button></div>'+
     '<div class="card-body">'+
       '<dl>'+
@@ -226,8 +249,8 @@ function openCard(p){
       (pop?'<h3>人口</h3><table class="pop">'+pop+'</table>':'')+
       (p.note?'<h3>概述</h3><p class="note">'+esc(p.note)+'</p>':'')+
       (fr&&fr.g?'<h3>此刻疆界的依据</h3><p class="note">'+fr.g+' 级 · '+GRADES[fr.g]+(fr.note?'。'+esc(fr.note):'')+'</p>':'')+
-      (isl.length?'<h3>此刻据有的岛屿</h3><ul class="srcs">'+isl.map(function(o){
-        return '<li><b>'+esc(o.n)+'</b> '+fmtRange(o.h.f,o.h.t)+' · '+o.h.g+' 级'+(o.h.ov?' · 争夺中':'')+(o.h.note?'<br>'+esc(o.h.note):'')+'</li>';
+      (isl.length?'<h3>此刻据有或主张的岛屿</h3><ul class="srcs">'+isl.map(function(o){
+        return '<li><b>'+esc(o.n)+'</b> '+fmtRange(o.h.f,o.h.t)+' · '+o.h.g+' 级'+(o.h.ov?' · 争夺或争议中':'')+(o.h.note?'<br>'+esc(o.h.note):'')+'</li>';
       }).join('')+'</ul>':'')+
       (srcs?'<h3>本条主要来源</h3><ul class="srcs">'+srcs+'</ul>':'')+
       '<button class="linkbtn" onclick="document.getElementById(\'srcbtn\').click()">查看全部来源与精度说明 →</button>'+
@@ -287,6 +310,8 @@ function avatarSVG(emp,color){
     '<circle cx="22" cy="22" r="20" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.6"/>'+
     '<text x="22" y="29" text-anchor="middle" font-size="20" fill="#fff" font-family="Songti SC,STSong,serif" font-weight="700">'+esc(ch)+'</text></svg>';
 }
+// 君主世系: 同一政权内可有数系 (天皇、将军), 以 ln 区分
+function lineOf(e){ return e.ln||e.y; }
 var lastPanelKey='';
 function renderPanel(force){
   var act=activeList(state.t);
@@ -295,7 +320,9 @@ function renderPanel(force){
     var ids={}; act.forEach(function(a){ids[a.p.id]=a.p;});
     var rows=[];
     EMPERORS.forEach(function(emp,idx){
-      if(state.t>=emp.rf && state.t<emp.rt && ids[emp.y]) rows.push({e:emp,i:idx,p:ids[emp.y]});
+      if(!(state.t>=emp.rf && state.t<emp.rt)) return;
+      var home=[].concat(emp.y).filter(function(y){ return ids[y]; })[0];     // 天皇历经数个政权, y 为数组
+      if(home) rows.push({e:emp,i:idx,p:ids[home]});
     });
     var key='e'+rows.map(function(r){return r.i;}).join(',')+'~'+Math.round(state.t*12);
     if(!force && key===lastPanelKey)return; lastPanelKey=key;
@@ -303,8 +330,8 @@ function renderPanel(force){
     body.innerHTML=rows.map(function(r){
       var e=r.e, era=eraAt(e,state.t);
       var pred=null,succ=null;
-      for(var i=r.i-1;i>=0;i--) if(EMPERORS[i].y===e.y){pred=EMPERORS[i];break;}
-      for(var j=r.i+1;j<EMPERORS.length;j++) if(EMPERORS[j].y===e.y){succ=EMPERORS[j];break;}
+      for(var i=r.i-1;i>=0;i--) if(lineOf(EMPERORS[i])===lineOf(e)){pred=EMPERORS[i];break;}
+      for(var j=r.i+1;j<EMPERORS.length;j++) if(lineOf(EMPERORS[j])===lineOf(e)){succ=EMPERORS[j];break;}
       var age=e.b!=null?('<b>'+Math.max(0,Math.floor(elapsed(e.b,state.t)))+'岁</b>'):'生年不详';
       var life=(e.b!=null?fmtY(yearOf(e.b)):'?')+' — '+(e.d!=null?fmtY(yearOf(e.d)):'?');
       var reignYrs=elapsed(e.rf,state.t);
@@ -326,13 +353,13 @@ function renderPanel(force){
     if(!act.length){ body.innerHTML='<p class="empty">此刻无政权记录</p>'; return; }
     body.innerHTML=act.map(function(a){
       var p=a.p;
-      var frac=Math.min(1,Math.max(0,(state.t-p.f)/(p.t-p.f)));
-      var leftPct=Math.round((1-frac)*100);
+      // 今日仍存的国家没有终点, 不画进度条, 也不写国祚所余
+      var pct=((state.t-p.f)/(p.t-p.f)*100).toFixed(1);
       return '<div class="dyn-row" data-id="'+p.id+'">'+
         '<span class="chip" style="background:'+p.c+'">'+esc(p.abbr)+'</span>'+
-        '<div class="dinfo"><div class="dl1"><b>'+esc(p.n)+'</b><span>'+fmtY(yearOf(p.f))+' — '+fmtY(yearOf(p.t))+'</span></div>'+
-        '<div class="lifebar"><div class="lifefill" style="width:'+(frac*100).toFixed(1)+'%;background:'+p.c+'"></div><div class="lifedot" style="left:'+(frac*100).toFixed(1)+'%"></div></div>'+
-        '<div class="dl2">已历'+durText(p.f,state.t)+' · 国祚余'+leftPct+'%</div></div></div>';
+        '<div class="dinfo"><div class="dl1"><b>'+esc(p.n)+'</b><span>'+fmtY(yearOf(p.f))+' — '+(extant(p)?'至今':fmtY(yearOf(p.t)))+'</span></div>'+
+        (extant(p)?'':'<div class="lifebar"><div class="lifefill" style="width:'+pct+'%;background:'+p.c+'"></div><div class="lifedot" style="left:'+pct+'%"></div></div>')+
+        '<div class="dl2">已历'+durText(p.f,state.t)+(extant(p)?'':' · 国祚余'+Math.round(100-pct)+'%')+'</div></div></div>';
     }).join('');
     Array.prototype.forEach.call(body.querySelectorAll('.dyn-row'),function(row){
       row.onclick=function(){
