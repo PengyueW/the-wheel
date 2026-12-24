@@ -69,6 +69,7 @@ I.d=function(s,who){
   if(s==null) return '';
   if(text[who+'|'+s]!==undefined) return text[who+'|'+s];
   if(text[s]!==undefined) return text[s];
+  if(s.indexOf('\n')>0) return s.split('\n').map(function(x){ return I.d(x,who).replace(/[.。]$/,''); }).join(I.t('stop'));   // 两处文件各写一句的说明
   var m=I.dated(s);
   return m&&text[m.rest]!==undefined ? I.date(m.y,m.m,m.d)+': '+text[m.rest] : s;
 };

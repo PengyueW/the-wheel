@@ -83,12 +83,13 @@ function merge(b,s){
     parts.forEach(function(p){ if(p[1]>p[0]) frames.push({f:p[0],t:p[1],g:fr.g,srcs:fr.srcs,ps:fr.ps}); });
   });
   frames.sort(function(x,y){ return x.f-y.f; });
-  // plus: land that another file adds to the state's shape from e.f to e.t (Spain to the Umayyads); it must not overlap that shape
+  // plus: land that another file adds to the state's shape from e.f to e.t (Spain to the Umayyads); it must not overlap that shape;
+  // its note becomes a second sentence, its keep:1 (small detached pieces stay) holds for the whole state in these years
   (s.plus||[]).forEach(function(e){
     e=known(s.id,e); if(!here(s.id,e)) return;
     frames=frames.reduce(function(a,fr){
       return a.concat([[fr.f,Math.min(fr.t,e.f)],[Math.max(fr.f,e.f),Math.min(fr.t,e.t)],[Math.max(fr.f,e.t),fr.t]].map(function(p,i){
-        return Object.assign({},fr,{f:p[0],t:p[1]},i===1&&{u:(fr.u||[]).concat(e.u||[]),ps:(fr.ps||[]).concat(e.ps||[]),note:[fr.note,e.note].filter(Boolean).join(' ')});
+        return Object.assign({},fr,{f:p[0],t:p[1]},i===1&&{u:(fr.u||[]).concat(e.u||[]),ps:(fr.ps||[]).concat(e.ps||[]),note:[fr.note,e.note].filter(Boolean).join('\n')},i===1&&e.keep&&{keep:1});
       }).filter(function(x){ return x.t>x.f; }));
     },[]);
   });

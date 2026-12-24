@@ -36,7 +36,7 @@ function texts({ REGION, ISLANDS, POLITIES, EMPERORS, SOURCES }) {
     (e.e || []).forEach(x => add('eraName', x[0]));
   }
   for (const p of POLITIES) { add('capital', p.cap); add('founder', p.fdr); add('ending', p.lr); (p.pop || []).forEach(x => add('population', x[1])); add('stateNote', p.note); }
-  POLITIES.forEach(p => p.frames.forEach(f => add('borderNote', f.note)));
+  POLITIES.forEach(p => p.frames.forEach(f => (f.note || '').split('\n').forEach(x => add('borderNote', x))));
   EMPERORS.forEach(e => add('rulerNote', e.note));
   // only islands whose holders are on this map are ever named on it
   const ids = new Set(POLITIES.map(p => p.id));
