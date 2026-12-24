@@ -108,7 +108,7 @@ A({y:'qistate',n:'田地',t:'齐湣王',b:null,d:-284,rf:-300,rt:-284,note:'一�
 A({y:'qistate',n:'田建',t:'齐王建',b:null,d:-221,rf:-264,rt:-221,note:'不战而降秦, 饿死松柏之间'});
 A({pre:1,y:'jinstate',n:'姬虞',t:'唐叔虞',b:null,d:null,rf:-1042,rt:-1010,note:'桐叶封弟'});
 A({y:'jinstate',n:'姬重耳',t:'晋文公',b:-697,d:-628,rf:-636,rt:-628,note:'流亡十九年; 城濮之战称霸'});
-A({y:'jinstate',n:'姬据',t:'晋悼公',b:-586,d:-558,rf:-573,rt:-558,note:'八年之中九合诸侯'});
+A({y:'jinstate',n:'姬周',t:'晋悼公',b:-586,d:-558,rf:-573,rt:-558,note:'八年之中九合诸侯'});
 A({y:'jinstate',n:'姬俱酒',t:'晋静公',b:null,d:null,rf:-377,rt:-376,note:'三家分晋, 废为庶人'});
 A({pre:1,y:'lustate',n:'姬伯禽',t:'鲁公伯禽',b:null,d:null,rf:-1042,rt:-998,note:'周公长子就封'});
 A({y:'lustate',n:'姬同',t:'鲁庄公',b:-706,d:-662,rf:-693,rt:-662,note:'长勺之战(曹刿论战)'});
