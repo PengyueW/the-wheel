@@ -29,15 +29,16 @@ const rasterIslands = BASEMAP.land.filter(r => r.length < 400).map(r => {
 }).filter(i => i.cells.length > 5);
 
 // ---- at every moment the map changes: overlaps not marked contested, part-coloured islands
-function moment(t) {
-  const { items } = at(t), overlaps = [], cut = [], alike = [];
+function moment(t, i) {
+  const { items } = at(t, i % 10 > 0), overlaps = [], cut = [], alike = [], sum = {};      // outlines too at every tenth moment, so that a fault there shows up
   for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
     const [a, b] = [items[i], items[j]];
     if (a.p.c === b.p.c) alike.push([a.p.id, b.p.id].sort().join(' + '));
-    if (a.fr.ov || b.fr.ov) continue;
-    const km2 = a.cells.reduce((s, c) => s + (b.mask[c] && engine.isLand(c) ? cellKm2(c) : 0), 0);
-    if (km2 > OVERLAP) overlaps.push([[a.p.id, b.p.id].sort().join(' + '), Math.round(km2)]);
   }
+  const by = {}, first = new Map();                       // cells claimed by two or more states
+  items.forEach((it, i) => it.fr.ov || it.cells.forEach(c => first.has(c) ? (by[c] = by[c] || [first.get(c)]).push(i) : first.set(c, i)));
+  for (const c in by) if (engine.isLand(+c)) by[c].forEach((i, n) => by[c].slice(n + 1).forEach(j => { sum[i + ' ' + j] = (sum[i + ' ' + j] || 0) + cellKm2(+c); }));
+  for (const k in sum) if (sum[k] > OVERLAP) overlaps.push([k.split(' ').map(i => items[i].p.id).sort().join(' + '), Math.round(sum[k])]);
   for (const isl of rasterIslands) {
     const share = isl.cells.filter(c => items.some(it => it.fin[c])).length / isl.cells.length;
     if (share > 0.02 && share < 0.98) cut.push([isl.at, Math.round(share * 100)]);
@@ -46,7 +47,7 @@ function moment(t) {
 }
 // ---- who holds a place (allowing one grid cell, about 15 km) or an island
 function holders([t, place, x, y]) {
-  const { items } = at(t), who = new Set();
+  const { items } = at(t, true), who = new Set();
   if (typeof y !== 'number') {
     items.forEach(it => it.isles.forEach(s => s.id === place && who.add(it.p.id)));
     return { here: [...who], near: [[...who]] };
@@ -57,7 +58,7 @@ function holders([t, place, x, y]) {
 
 (async () => {
   const moments = dates.slice(1).map((d, i) => (dates[i] + d) / 2), asked = [...facts.places, ...facts.islands];
-  const out = await spread([...moments.map(t => ['m', t]), ...asked.map(f => ['f', f])], ([k, v]) => k === 'm' ? moment(v) : holders(v));
+  const out = await spread([...moments.map((t, i) => ['m', t, i]), ...asked.map(f => ['f', f])], ([k, v, i]) => k === 'm' ? moment(v, i) : holders(v));
 
   const china = REGION.id === 'china';
   // shapes, dates, texts

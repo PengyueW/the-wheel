@@ -19,7 +19,8 @@ exports.load = () => {
   // every moment anything on the map changes
   const dates = [...new Set([...POLITIES.flatMap(p => p.frames), ...Object.values(ISLANDS).flatMap(i => i.held)]
     .flatMap(f => [f.f, f.t]))].sort((a, b) => a - b);
-  const at = t => { const items = engine.activeAt(POLITIES, t); return { items, stripes: items.length ? engine.refineItems(items) : [] }; };
+  // cellsOnly: who holds which grid cell, without outlines and labels (quicker)
+  const at = (t, cellsOnly) => { const items = engine.activeAt(POLITIES, t); return { items, stripes: items.length ? engine.refineItems(items, cellsOnly) : [] }; };
   return { root, REGION, BASEMAP, ISLANDS, POLITIES, EMPERORS, SOURCES, engine, dates, at };
 };
 

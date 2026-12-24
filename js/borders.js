@@ -72,9 +72,16 @@ var coastSea=null;        // 距陆地两格以内的海格 (近岸外扩只需�
 
 // 扫描线栅格化: 对每一格行求多边形交点, 中心落入区间的格子回调
 function scanRings(rings, mark){
-  for(var gy=0;gy<GNY;gy++){
+  var span=rings.map(function(r){                      // 每环的纬度范围: 只扫它碰得到的行
+    var lo=1e9, hi=-1e9;
+    for(var i=0;i<r.length;i++){ if(r[i][1]<lo) lo=r[i][1]; if(r[i][1]>hi) hi=r[i][1]; }
+    return [lo,hi];
+  });
+  var lo=Math.min.apply(0,span.map(function(s){return s[0];})), hi=Math.max.apply(0,span.map(function(s){return s[1];}));
+  for(var gy=Math.max(0,Math.floor((lo-GLAT0)/CELL)-1), top=Math.min(GNY-1,Math.ceil((hi-GLAT0)/CELL)+1);gy<=top;gy++){
     var lat=GLAT0+(gy+0.5)*CELL, xs=[];
     for(var ri=0;ri<rings.length;ri++){
+      if(lat<span[ri][0]||lat>span[ri][1]) continue;
       var r=rings[ri];
       for(var i=0,j=r.length-1;i<r.length;j=i++){
         if((r[i][1]>lat)!==(r[j][1]>lat))
@@ -219,7 +226,9 @@ function traceMask(mask){
   var W1=GNX+1, DX=[1,0,-1,0], DY=[0,1,0,-1];
   var out={}, key;
   function add(cx,cy,d){ var k=cy*W1+cx; if(out[k]) out[k].push(d); else out[k]=[d]; }
-  for(var y=0;y<GNY;y++){
+  var c0=mask.indexOf(1), c1=mask.lastIndexOf(1);      // 只扫有格子的行
+  if(c0<0) return [];
+  for(var y=Math.floor(c0/GNX);y<=Math.floor(c1/GNX);y++){
     var row=y*GNX;
     for(var x=0;x<GNX;x++){
       if(!mask[row+x]) continue;
@@ -382,7 +391,8 @@ function componentsOf(cells,mask,lab){
   return sizes;
 }
 
-function refineItems(items){
+// cellsOnly: 只要格子归属 (tools/check.js), 不描边、不定标注
+function refineItems(items, cellsOnly){
   var N=GNX*GNY, n=items.length, i, j, c, k;
   // 1. 栅格化 + 面积/填充参数
   items.forEach(function(it){
@@ -597,6 +607,7 @@ function refineItems(items){
   // 11. 每国描迹 + 平滑
   items.forEach(function(it){ it.fin=new Uint8Array(N); });
   for(c=0;c<N;c++) if(own2[c]>=0) items[own2[c]].fin[c]=1;
+  if(cellsOnly) return stripes;
   items.forEach(function(it){
     var rings=traceSmooth(it.fin);
     if(!rings.length&&it.fr.ov) rings=traceSmooth(it.mask);      // 覆盖层不占格, 按其范围描边 (合并各单元的内部界线)
@@ -642,11 +653,13 @@ function refineItems(items){
     }
   }
   items.forEach(function(it){ it.lab=null; it.labA=0; it.land=0; });
+  var cellA=[];                                                          // 各行一格的投影面积
+  for(j=0;j<GNY;j++) cellA.push(CELL*SX*(PY(GLAT0+j*CELL)-PY(GLAT0+(j+1)*CELL)));
   for(c=0;c<N;c++){
     if(own2[c]>=0&&landMask[c]) items[own2[c]].land++;
     if(seen[c]<0) continue;
     var itm=items[seen[c]], row=(c-c%GNX)/GNX;
-    itm.labA+=CELL*SX*(PY(GLAT0+row*CELL)-PY(GLAT0+(row+1)*CELL));
+    itm.labA+=cellA[row];
     if(!itm.lab||idist[c]>itm.labD){
       itm.labD=idist[c];
       itm.lab=[PX(GLON0+(c%GNX+0.5)*CELL), PY(GLAT0+((c-c%GNX)/GNX+0.5)*CELL)];
