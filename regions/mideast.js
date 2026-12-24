@@ -8,7 +8,7 @@ window.REGION = {
   grid: {cell:0.12, lon:18.28, lat:7.28, nx:479, ny:337},     // cell in degrees, south-west corner, columns, rows: six cells past the view on every side
   // tight seams, the borders are sourced: gaps up to about 0.4° are closed, detached pieces under about 1,400 km² join
   // their neighbour, islands of one or two cells stay
-  seam: {fill:0.4, fillPre:0.4, close:0.2, minPiece:9, minIsle:1},
+  seam: {fill:0.4, fillPre:0.4, close:0.2, minPiece:9, minIsle:1, striped:1},
   // the full timeline's scale: [year, position 0-1]
   anchors: [[-9500,0],[-3400,0.07],[-2000,0.17],[-1200,0.26],[-550,0.35],[-323,0.42],[224,0.51],[632,0.59],[1258,0.71],[1517,0.78],[1800,0.86],[1920,0.92],[2026.5,1]],
   // [from, to, colour, name]
