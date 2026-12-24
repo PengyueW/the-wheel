@@ -4,6 +4,7 @@
 // Fields and frames as in data/polities_*.js. Dates: negative = BCE. A shape drawn around sites and finds is grade D.
 window.STATES=window.STATES||[];
 (function(){
+var FIRST=STATES.length;
 if(REGION.id!=='latam') return;      // the empires are drawn here for the Americas only; the other maps keep the generated shapes
 var W='English Wikipedia articles (intro and dates) and general reference knowledge of the sites; no survey or treaty border exists';
 function A(o){ STATES.push(o); }
@@ -807,4 +808,13 @@ var mine={}; STATES.forEach(function(s){ mine[s.id]=1; });
 WORLD_INDEX.states.forEach(function(b){
   if(!mine[b.id]&&b.b[0]<-34&&b.b[2]>-118&&b.b[1]<33&&b.b[3]>-56) A({id:b.id,drop:1});
 });
+// Grades. Outlines drawn by hand (ps) rest on towns, rivers and texts, not on a source that shows the line. So they count as D, except where
+// Cliopatria's shape of the same state agrees by 65% or more (area in common by area of both; measured in December 2026): these are C,
+// with Cliopatria as the source. Listed: the years in which such frames begin.
+var AGREE={'chimu-empire':[1375]};
+STATES.slice(FIRST).forEach(function(s){ (s.frames||[]).forEach(function(f){
+  if(f.g!=='C'||!(f.ps||[]).length||(f.u||[]).length||f.srcs.indexOf(25)>=0) return;
+  if((AGREE[s.id]||[]).indexOf(f.f)>=0) f.srcs=[25].concat(f.srcs);
+  else { f.g='D'; f.note=f.note||'Drawn by hand from towns, rivers and ranges. Compared with Cliopatria; no source at hand shows this line'; }
+}); });
 })();

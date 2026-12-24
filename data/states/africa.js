@@ -7,6 +7,7 @@
 window.STATES=window.STATES||[];
 window.UNITS=window.UNITS||{};
 (function(){
+var FIRST=STATES.length;
 var OUTLINES={
 tang:[[-450,3518,4,-10,-12,-12,-21,-9,-34,-10,-6,-5,-16,0,-16,10,-12,0,-15,11,-33,8,-14,-1,23,50,9,28,33,4,20,10,15,-34,18,-16,30,-18]],
 rif:[[-382,3521,1,-28,20,-9,-1,-20,11,-5,24,18,28,-6,3,-10,-8,-1,-3,-10,-12,-10,12,-25,-13,-13,10,-24,-24,6,-16,7,-30,-27,-5,-12,-22,5,0,14,-14,21,-27,-2,-12,14,-12,5,-9,10,-16,10,-19,2,-26,-3,-7,9,29,21,1,14,6,5,34,10,21,9,12,12,-4,10,12,-3,42,10]],
@@ -1352,4 +1353,13 @@ yields("taifa-of-silves",["almoravid-dynasty"]);
 yields("taifa-of-tejada",["almoravid-dynasty"]);
 yields("umayyad-caliphate",["altava", "aures-kingdom", "barghawata-conference", "emirate-of-nekor", "fihrids", "garamantes"]);
 yields("united-states-of-america",["liberia-colony", "republic-of-maryland"]);
+// Grades. Outlines drawn by hand (ps) rest on towns, rivers and texts, not on a source that shows the line. So they count as D, except where
+// Cliopatria's shape of the same state agrees by 65% or more (area in common by area of both; measured in December 2026): these are C,
+// with Cliopatria as the source. Listed: the years in which such frames begin.
+var AGREE={'kingdom-of-kongo':[1665.825]};
+STATES.slice(FIRST).forEach(function(s){ (s.frames||[]).forEach(function(f){
+  if(f.g!=='C'||!(f.ps||[]).length||(f.u||[]).length||f.srcs.indexOf(25)>=0) return;
+  if((AGREE[s.id]||[]).indexOf(f.f)>=0) f.srcs=[25].concat(f.srcs);
+  else { f.g='D'; f.note=f.note||'Drawn by hand from towns, rivers and ranges. Compared with Cliopatria; no source at hand shows this line'; }
+}); });
 })();
