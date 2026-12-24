@@ -403,7 +403,7 @@ function refineItems(items){
   items.forEach(function(it){
     var to=(it.p.cut||[]).concat(it.fr.cut||[]);
     items.forEach(function(o,ix){
-      if(to.indexOf(o.p.id)<0) return;
+      if(to.indexOf(o.p.id)<0||(R.seam.striped&&o.fr.ov)) return;      // seam.striped: 不让与 ov 帧 (它不占地, 仍叠成条纹)
       if(full.indexOf(it.mask)>=0) it.mask=new Uint8Array(it.mask);
       it.cells=it.cells.filter(function(cc){ if(full[ix][cc]) it.mask[cc]=0; return !full[ix][cc]; });
     });
@@ -454,7 +454,7 @@ function refineItems(items){
         if(!visited[tc]){ visited[tc]=1; cells.push(tc); stack.push(tc); }
       }
     }
-    if(opened||!adjOwn) continue;
+    if(opened||!adjOwn||cells.length>(R.seam.pocket||1e9)) continue;     // seam.pocket: 大于此格数的空白不划归四邻 (不设则一律划归)
     for(i=0;i<cells.length;i++){
       var pc=cells[i], po=no[pc];
       if(po<0){                                        // 超出最近国场: 取边界多数
