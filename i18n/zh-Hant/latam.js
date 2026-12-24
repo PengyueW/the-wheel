@@ -2039,7 +2039,7 @@ I18N.add({names:{
 "Died in the struggle over the succession in Azcapotzalco, perhaps murdered.":"死於阿斯卡波察爾科的繼承之爭, 可能是被謀殺。",
 "Ruler since 1427. With Nezahualcoyotl of Texcoco he beat Azcapotzalco in 1428 and founded the alliance.":"1427年起在位。1428年與特斯科科的內薩瓦爾科約特爾擊敗阿斯卡波察爾科, 建立聯盟。",
 "Took the war beyond the valley, to the Gulf coast and Oaxaca. Built the aqueduct from Chapultepec.":"將戰爭推進到谷地之外, 直至墨西哥灣沿岸和瓦哈卡。從查普爾特佩克修建引水渠。",
-"Annexed Tlatelolco in 1473 and was badly beaten by the Tarascans about 1478.":"1473年吞併特拉特洛爾科, 約1478年大敗於塔拉斯科人。",
+"Annexed Tlatelolco in 1473 and was badly beaten by the Tarascans about 1479.":"1473年吞併特拉特洛爾科, 約1479年大敗於塔拉斯科人。",
 "Few conquests; perhaps poisoned.":"征服不多; 可能被毒死。",
 "The greatest conqueror; his armies reached the border of today's Guatemala. Completed the Great Temple in 1487.":"最偉大的征服者; 其軍隊到達今危地馬拉邊界。1487年建成大神廟。",
 "Received Cortés in November 1519, became his prisoner and died in the rising of June 1520.":"1519年11月接待科爾特斯, 成為其囚徒, 死於1520年6月的起義中。",

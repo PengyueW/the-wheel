@@ -10,7 +10,7 @@ EMPERORS.push(
 // aztec-triple-alliance
   {y:"aztec-triple-alliance",n:"Itzcoatl",t:"Itzcoatl",b:1380,d:1440,rf:1428,rt:1440,note:"Ruler since 1427. With Nezahualcoyotl of Texcoco he beat Azcapotzalco in 1428 and founded the alliance."},
   {y:"aztec-triple-alliance",n:"Moctezuma I",t:"Moctezuma I",b:1398,d:1469,rf:1440,rt:1469,note:"Took the war beyond the valley, to the Gulf coast and Oaxaca. Built the aqueduct from Chapultepec."},
-  {y:"aztec-triple-alliance",n:"Axayacatl",t:"Axayacatl",b:1449,d:1481,rf:1469,rt:1481,note:"Annexed Tlatelolco in 1473 and was badly beaten by the Tarascans about 1478."},
+  {y:"aztec-triple-alliance",n:"Axayacatl",t:"Axayacatl",b:1449,d:1481,rf:1469,rt:1481,note:"Annexed Tlatelolco in 1473 and was badly beaten by the Tarascans about 1479."},
   {y:"aztec-triple-alliance",n:"Tizoc",t:"Tizoc",rf:1481,rt:1486,note:"Few conquests; perhaps poisoned."},
   {y:"aztec-triple-alliance",n:"Ahuitzotl",t:"Ahuitzotl",b:1450,d:1502.6685,rf:1486,rt:1502,note:"The greatest conqueror; his armies reached the border of today's Guatemala. Completed the Great Temple in 1487."},
   {y:"aztec-triple-alliance",n:"Moctezuma II",t:"Moctezuma II",rf:1502,rt:1520.4932,note:"Received Cortés in November 1519, became his prisoner and died in the rising of June 1520."},
