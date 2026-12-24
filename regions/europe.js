@@ -1,0 +1,18 @@
+// Map settings: Europe: Iceland to the Urals, with the Mediterranean and the North African coast
+window.REGION = {
+  id: 'europe',
+  time: [-7000, 2026.5],                                  // range of the timeline (negative: BCE; there is no year 0)
+  start: 1200,                                            // opens here: the Holy Roman Empire, the Angevins, Byzantium, Almohads and the principalities of Rus
+  view: {lon:[-25,65], lat:[27,72], proj:'mercator'},
+  grid: {cell:0.15, lon:-25.9, lat:26.1, nx:612, ny:312},     // cell in degrees, south-west corner, columns, rows: six cells past the view on every side
+  // tight seams, the borders are sourced: gaps up to about 0.4° are closed, detached pieces under about 1,400 km² join
+  // their neighbour, islands of one or two cells stay
+  seam: {fill:0.4, fillPre:0.4, close:0.2, minPiece:8, minIsle:1},
+  // the full timeline's scale: [year, position 0-1]
+  anchors: [[-7000,0],[-3000,0.07],[-1000,0.14],[-500,0.2],[-31,0.29],[476,0.38],[800,0.45],[1100,0.53],[1453,0.63],[1648,0.71],[1789,0.78],[1914,0.88],[1945,0.94],[2026.5,1]],
+  // [from, to, colour, name]
+  eras: [[-7000,-3000,'#3a3427','Stone Age'],[-3000,-1000,'#4a3b22','Bronze Age'],[-1000,-500,'#3d3040','Iron Age'],[-500,-31,'#31404d','Greece and Rome'],[-31,476,'#4d4327','Roman Empire'],[476,1000,'#4d2b2b','Early Middle Ages'],[1000,1453,'#2b3d4d','High and Late Middle Ages'],[1453,1789,'#4a3f20','Early modern'],[1789,1914,'#28405c','Age of revolutions'],[1914,1945.4,'#5c2a2a','World wars'],[1945.4,2026.5,'#3a3427','Today']],
+  scripts: ['data/basemap/europe.js','data/islands.js','data/sources.js','data/world/index.js','js/world.js',
+    'data/states/europe.js','data/states/mideast.js','data/states/africa.js',
+    'data/rulers/europe.js','data/rulers/mideast.js','data/rulers/africa.js']
+};
