@@ -31,8 +31,18 @@ function touches(rings){
   var all=sum(function(r){ return r; });
   return all>0&&sum(clip)>=Math.min(0.02,all/2);
 }
+// outlines (window.UNITS) that belong to a part of the world this map does not load are left out of the shape
+var lost=[];
+function known(id,fr){
+  var u=(fr.u||[]).filter(function(k){ return window.UNITS&&UNITS[k]; });
+  if(u.length===(fr.u||[]).length) return fr;
+  fr=Object.assign({},fr,{u:u,cutoff:1});
+  if((u.length||fr.ps)&&here(id,fr)) lost.push(id+' '+fr.f);        // partly on this map: tools/check.js reports it
+  return fr;
+}
 // a hand-made shape may consist of units (data/units/), or be empty when the state holds only islands of data/islands.js
 function here(id,fr){
+  if(fr.cutoff&&!fr.u.length&&!fr.ps) return false;
   var rings=(fr.u||[]).reduce(function(a,k){ return a.concat(window.UNITS[k]); },fr.ps||[]);
   return rings.length?touches(rings):Object.keys(window.ISLANDS||{}).some(function(k){
     var i=ISLANDS[k], b=i.box||(i.pt?[i.pt[0][0],i.pt[0][1],i.pt[0][0],i.pt[0][1]]:null);
@@ -59,7 +69,7 @@ function add(era,list){
 // one state: b its generated entry, s its hand-made one (either may be missing)
 function merge(b,s){
   s=s||{};
-  var own=(s.frames||[]).filter(function(fr){ return here(s.id,fr); }), all=(s.frames||[]).concat(b||[]);
+  var own=(s.frames||[]).map(function(fr){ return known(s.id,fr); }).filter(function(fr){ return here(s.id,fr); }), all=(s.frames||[]).concat(b||[]);
   var f=s.f!==undefined?s.f:Math.min.apply(0,all.map(function(x){ return x.f; }));
   var t=s.t!==undefined?s.t:Math.max.apply(0,all.map(function(x){ return x.t; }));
   var frames=own.slice();
@@ -85,6 +95,7 @@ function layer(){
   return m;
 }
 function build(){
+  lost.length=0;
   var hand=layer(), known={}, out=[];
   WORLD_INDEX.states.forEach(function(b){
     known[b.id]=1;
@@ -133,5 +144,5 @@ function all(root){
   WORLD_INDEX.eras.forEach(function(e){ if(!loaded[e.n]) (0,eval)(fs.readFileSync(path.join(root,'data/world',e.n+'.js'),'utf8')); });
   build(); built=true;
 }
-return {add:add, ready:ready, need:need, all:all};
+return {add:add, ready:ready, need:need, all:all, lost:lost};
 })();

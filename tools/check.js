@@ -77,6 +77,8 @@ function holders([t, place, x, y]) {
   }
   if (new Set(POLITIES.map(p => p.id)).size < POLITIES.length) add('Gaps or overlaps in a state\'s dates', 'two states share an id');
 
+  if (window.WORLD) for (const l of WORLD.lost) add('Shapes with an outline this map does not load', l);
+
   // islands
   // (the table is shared by all maps: elsewhere than china, an island counts only if it lies in the view, a holder only if it is on the map)
   const { lon, lat } = REGION.view;
