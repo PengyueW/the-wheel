@@ -431,7 +431,9 @@ function refineItems(items, cellsOnly){
   });
   var own2=new Int16Array(owner);
   // 3. 最近国场 (绕开他国, 跨海高代价)
-  var F=ownerField(owner,OWNER_R), nd=F.d, no=F.o;
+  var reach=OWNER_R, wide=0;                                             // wide: 政权自带的缝合半径 close (度), 见 4b
+  items.forEach(function(it){ if(it.p.close){ wide=Math.max(wide,GU(it.p.close)); reach=Math.max(reach,Math.round(it.fmax*1.2)); } });
+  var F=ownerField(owner,reach), nd=F.d, no=F.o;
   // 4. 形态学闭运算: 先认出真正的"空白之地"(离所有政权都远的无主陆地),
   //    再把离空白之地足够远的无主陆地一律缝合给最近政权。窄廊、三国之间的
   //    楔形、国界与海岸之间的死角都在其中; 开阔草原与外邦保持无主。
@@ -443,6 +445,14 @@ function refineItems(items, cellsOnly){
     var oi=no[c];
     if(oi<0||nd[c]>items[oi].fmax) continue;
     if(dOpen[c]>CLOSE_R) own2[c]=oi;
+  }
+  // 4b. 标有 close 的政权之间按该半径另行缝合: 借自他图的概形 (js/china-layer.js) 须与原图一致
+  if(wide){
+    var rough=function(c){ return no[c]>=0&&items[no[c]].p.close; };
+    openSeeds=[];
+    for(c=0;c<N;c++) if(landMask[c]&&owner[c]<0&&(nd[c]>wide||!rough(c))) openSeeds.push(c);
+    dOpen=landDist(openSeeds,wide);
+    for(c=0;c<N;c++) if(own2[c]<0&&landMask[c]&&rough(c)&&nd[c]<=items[no[c]].fmax&&dOpen[c]>wide) own2[c]=no[c];
   }
   // 5. 内袋填充: 完全被陆地围住(不触图边、不临海)的无主区块整块划归四邻,
   //    消除"国中空心"; 临海或通向图外的空白不动。
