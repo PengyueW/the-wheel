@@ -1904,27 +1904,27 @@ P({id:"state-of-israel",n:"State of Israel",abbr:"Israel",c:"#5f6b3a",f:1948.37,
  {t:1956.84,u:"~",g:"A",srcs:[195,180],note:"Armistice lines of 1949"},
  {t:1957.19,u:"~gaza sina sinw",g:"A",srcs:[195,180,182],ov:1,note:"Stripes: Sinai and Gaza, held from November 1956 to March 1957"},
  {t:1967.43,u:"~-gaza -sina -sinw",g:"A",srcs:[195,180]},
- {t:1967.44,u:"Palestine",g:"A",srcs:[195,180,181,182],ov:1,dis:1,note:"Stripes: occupied in June 1967: the West Bank with East Jerusalem, the Gaza Strip, the Golan Heights and Sinai"},
- {t:1980.07,u:"~gola sina sinw",g:"A",srcs:[195,180,181,182],ov:1,dis:1,note:4},
- {t:1982.32,u:"~-sinw",g:"A",srcs:[195,180,181,182],ov:1,dis:1,note:4},
- {t:1982.45,u:"~-sina",g:"A",ov:1,dis:1,note:"Stripes: the West Bank with East Jerusalem and the Golan Heights, occupied by UN classification (resolutions 242, 478, 497, 2334), and a zone in southern Lebanon until May 2000"},
- {t:2000.4,u:"~slbz",g:"A",ov:1,dis:1,note:7},
- {t:2005.7,u:"~-slbz",g:"A",ov:1,dis:1,note:"Stripes: the occupied Palestinian territory and the Golan Heights (UN resolutions 242, 478, 497, 2334). Israel withdrew from inside Gaza in September 2005; the UN still counts Gaza as occupied. Forces have been in Gaza again since October 2023 and in southern Lebanon in 2024-2025 and 2026"},
- {t:2023.82,u:"coas gali gola jeru sout west",g:"A",ov:1,dis:1,note:9},
- {t:2024.75,u:"Palestine gola",g:"A",ov:1,dis:1,note:9},
- {t:2025.13,u:"~slbz",g:"A",ov:1,dis:1,note:9},
- {t:2026.2,u:"~-slbz",g:"A",ov:1,dis:1,note:9},
- {t:2026.5,u:"~slbz",g:"A",ov:1,dis:1,note:9}]);
+ {t:1967.44,u:"Palestine",g:"A",srcs:[195,180,181,182],ov:1,dis:["syrian-arab-republic","syria-2024"],note:"Stripes: occupied in June 1967: the West Bank with East Jerusalem, the Gaza Strip, the Golan Heights and Sinai"},
+ {t:1980.07,u:"~gola sina sinw",g:"A",srcs:[195,180,181,182],ov:1,dis:["syrian-arab-republic","syria-2024"],note:4},
+ {t:1982.32,u:"~-sinw",g:"A",srcs:[195,180,181,182],ov:1,dis:["syrian-arab-republic","syria-2024"],note:4},
+ {t:1982.45,u:"~-sina",g:"A",ov:1,dis:["syrian-arab-republic","syria-2024"],note:"Stripes: the West Bank with East Jerusalem and the Golan Heights, occupied by UN classification (resolutions 242, 478, 497, 2334), and a zone in southern Lebanon until May 2000"},
+ {t:2000.4,u:"~slbz",g:"A",ov:1,dis:["syrian-arab-republic","syria-2024"],note:7},
+ {t:2005.7,u:"~-slbz",g:"A",ov:1,dis:["syrian-arab-republic","syria-2024"],note:"Stripes: the occupied Palestinian territory and the Golan Heights (UN resolutions 242, 478, 497, 2334). Israel withdrew from inside Gaza in September 2005; the UN still counts Gaza as occupied. Forces have been in Gaza again since October 2023 and in southern Lebanon in 2024-2025 and 2026"},
+ {t:2023.82,u:"coas gali gola jeru sout west",g:"A",ov:1,dis:["syrian-arab-republic","syria-2024"],note:9},
+ {t:2024.75,u:"Palestine gola",g:"A",ov:1,dis:["syrian-arab-republic","syria-2024"],note:9},
+ {t:2025.13,u:"~slbz",g:"A",ov:1,dis:["syrian-arab-republic","syria-2024"],note:9},
+ {t:2026.2,u:"~-slbz",g:"A",ov:1,dis:["syrian-arab-republic","syria-2024"],note:9},
+ {t:2026.5,u:"~slbz",g:"A",ov:1,dis:["syrian-arab-republic","syria-2024"],note:9}]);
 P({id:"republic-of-egypt",n:"Republic of Egypt",abbr:"Egypt",c:"#592359",f:1953.46,t:1958.15,cap:"Cairo",fdr:"Muhammad Naguib, 18 June 1953",lr:"Union with Syria in February 1958",note:"Nasser took over in 1954 and nationalised the Suez Canal in 1956. Israel, Britain and France attacked, but had to withdraw.",srcs:[25, 190, 194, 195]},[25,190,194,195],[
  {f:1953.46,t:1956,u:"Egypt gaza hala nubl",g:"B",note:"Hala'ib Triangle: Egyptian by the line of 1899, administered with Sudan from 1902"},
- {t:1958.15,u:"~",g:"B",srcs:[25,194,195],ov:1,dis:1}]);
+ {t:1958.15,u:"~",g:"B",srcs:[25,194,195],ov:1,dis:["republic-of-sudan","anglo-egyptian-sudan"]}]);
 P({id:"arab-federation",n:"Arab Federation",abbr:"Arab Fed.",c:"#3fb0d8",f:1958.12,t:1958.53,cap:"Baghdad",fdr:"Iraq and Jordan, February 1958",lr:"Ended by the revolution in Iraq in July 1958",note:"A union of the two Hashemite kingdoms in answer to that of Egypt and Syria. Jordan kept its own king and is shown separately.",srcs:[25, 194, 195]},[25,194,195],[
  {f:1958.12,t:1958.53,u:"Iraq",g:"B"}]);
 P({id:"united-arab-republic",n:"United Arab Republic",abbr:"UAR",c:"#736583",f:1958.15,t:1971.7,cap:"Cairo",fdr:"Gamal Abdel Nasser and Shukri al-Quwatli, February 1958",lr:"Syria left in September 1961; Egypt kept the name until September 1971",note:"The union of Egypt and Syria was meant as a first step to Arab unity. Israel occupied Sinai in the war of June 1967.",srcs:[25, 182, 194, 195]},[25,194,195],[
- {f:1958.15,t:1961.74,u:"SyriaEast SyriaWest Egypt gaza hala nubl",g:"B",ov:1,dis:1},
- {t:1967.43,u:"Egypt gaza hala nubl",g:"B",ov:1,dis:1},
- {t:1967.44,u:"~-gaza",g:"B",ov:1,dis:1},
- {t:1971.7,u:"~",g:"B",srcs:[25,182,194,195],ov:1,dis:1,note:"Stripes: Sinai, occupied by Israel since June 1967"}]);
+ {f:1958.15,t:1961.74,u:"SyriaEast SyriaWest Egypt gaza hala nubl",g:"B",ov:1,dis:["republic-of-sudan","anglo-egyptian-sudan"]},
+ {t:1967.43,u:"Egypt gaza hala nubl",g:"B",ov:1,dis:["republic-of-sudan","anglo-egyptian-sudan"]},
+ {t:1967.44,u:"~-gaza",g:"B",ov:1,dis:["republic-of-sudan","anglo-egyptian-sudan"]},
+ {t:1971.7,u:"~",g:"B",srcs:[25,182,194,195],ov:1,dis:["republic-of-sudan","anglo-egyptian-sudan"],note:"Stripes: Sinai, occupied by Israel since June 1967"}]);
 P({id:"iraqi-republic",n:"Iraqi Republic",abbr:"Iraq",c:"#3f788c",f:1958.53,t:2003.27,cap:"Baghdad",fdr:"Abd al-Karim Qasim, by the coup of 14 July 1958",lr:"American and allied troops took Baghdad on 9 April 2003",note:"The Ba'ath Party ruled from 1968, with Saddam Hussein as president from 1979. He began wars against Iran in 1980 and Kuwait in 1990. From 1991 the Kurdish north governed itself.",srcs:[186, 194, 195]},[195,194],[
  {f:1958.53,t:1990.585,u:"Iraq",g:"A"},
  {t:1991.16,u:"~kuwt",g:"A",srcs:[195,194,186],ov:1,note:"Stripes: Kuwait, occupied. The annexation is null and void by UN Security Council resolution 662"},
@@ -1945,8 +1945,8 @@ P({id:"syrian-arab-republic",n:"Syrian Arab Republic",abbr:"Syria",c:"#b2a346",f
 P({id:"people-s-democratic-republic-of-yemen",n:"South Yemen",abbr:"South Yemen",c:"#592359",f:1967.92,t:1990.39,cap:"Aden",fdr:"The National Liberation Front, 30 November 1967",lr:"United with North Yemen on 22 May 1990",note:"The only Marxist state in the Arab world, allied with the Soviet Union. It took the name People's Democratic Republic of Yemen in 1970.",srcs:[25, 172, 195]},[25,172,195],[
  {f:1967.92,t:1990.39,u:"YemenSouth",g:"B"}]);
 P({id:"arab-republic-of-egypt",n:"Arab Republic of Egypt",abbr:"Egypt",c:"#55448c",f:1971.7,t:2026.5,cap:"Cairo",fdr:"Anwar Sadat, who gave the state its present name in September 1971",lr:"exists today",note:"Peace with Israel in 1979 brought Sinai back by April 1982. Mass protests ended the rule of Hosni Mubarak in 2011. The army removed his elected successor in 2013.",srcs:[182, 190, 194, 195]},[195,194,182,190],[
- {f:1971.7,t:1982.32,u:"Egypt hala nubl",g:"B",ov:1,dis:1,note:"Stripes: Sinai, occupied by Israel from June 1967; the west returned in January 1980, the rest in April 1982"},
- {t:2026.5,u:"~",g:"B",srcs:[195,194,190],ov:1,dis:1,note:"Hala'ib Triangle: claimed by Egypt (line of 1899) and Sudan (line of 1902), under Egyptian control since the 1990s. Bir Tawil, south-west of it, is claimed by neither"}]);
+ {f:1971.7,t:1982.32,u:"Egypt hala nubl",g:"B",ov:1,dis:["republic-of-sudan","anglo-egyptian-sudan"],note:"Stripes: Sinai, occupied by Israel from June 1967; the west returned in January 1980, the rest in April 1982"},
+ {t:2026.5,u:"~",g:"B",srcs:[195,194,190],ov:1,dis:["republic-of-sudan","anglo-egyptian-sudan"],note:"Hala'ib Triangle: claimed by Egypt (line of 1899) and Sudan (line of 1902), under Egyptian control since the 1990s. Bir Tawil, south-west of it, is claimed by neither"}]);
 P({id:"kingdom-of-bahrain",n:"Kingdom of Bahrain",abbr:"Bahrain",c:"#9e6690",f:1971.62,t:2026.5,cap:"Manama",fdr:"Isa ibn Salman Al Khalifa, 15 August 1971",lr:"exists today",note:"An island state that became a kingdom in 2002. Iran had given up its claim after a UN inquiry in 1970.",srcs:[194, 195]},[195,194],[
  {f:1971.62,t:2026.5,u:"bahr",g:"A"}]);
 P({id:"republic-of-afghanistan",n:"Republic of Afghanistan",abbr:"Afghanistan",c:"#9972bb",f:1973.55,t:1978.32,cap:"Kabul",fdr:"Mohammed Daoud Khan, July 1973",lr:"Communist officers killed him on 28 April 1978",note:"A republic under a member of the royal family who ruled with little opposition allowed.",srcs:[192, 195]},[195,192],[
@@ -2248,6 +2248,8 @@ P({id:"mushasha",n:"Musha'sha'",abbr:"Musha'sha'",c:"#592323",f:1435.5,t:1508.9,
  {f:1435.5,t:1508.9,u:"khuz",g:"D",note:"Reconstructed: today's provinces around the towns it held. Searched: the encyclopedia articles named here and Cliopatria, which lacks this state"}]);
 P({id:"salghurids",n:"Salghurids",abbr:"Salghurids",c:"#8c783f",f:1148,t:1282,cap:"Shiraz",fdr:"Sunqur ibn Mawdud, 1148",lr:"Direct Mongol rule after Abish Khatun, 1282",note:"Atabegs of Fars who submitted to the Mongols in time and so spared Shiraz. The poet Saadi dedicated his works to them.",srcs:[156, 195]},[195,156],[
  {f:1148,t:1282,u:"fars"}]);
+P({id:"banu-ilyas",n:"Banu Ilyas",abbr:"Ilyasids",c:"#a8743c",f:932,t:968,cap:"Bardasir (Kerman)",fdr:"Muhammad ibn Ilyas, a Sogdian from the Samanid army, 932",lr:"The Buyid Adud al-Dawla took Kerman in 968",note:"Muhammad ibn Ilyas fled to Kerman after a failed revolt against the Samanids. He named Samanids or Buyids as his overlords, but ruled on his own for over thirty years.",srcs:[152, 195]},[195,152],[
+ {f:932,t:968,u:"kerm",g:"D",note:"Reconstructed: today's province of Kerman. The mountains in its south and east stayed with the Koch and Baloch. Searched: the encyclopedia article and Cliopatria, which lacks this state"}]);
 P({id:"kerman-seljuks",n:"Kerman Seljuks",abbr:"Kerman",c:"#909e66",f:1048,t:1187,cap:"Bardasir (Kerman)",fdr:"Qavurt, brother of Alp Arslan, about 1048",lr:"Oghuz bands took Kerman in 1187",note:"A Seljuk branch that ruled Kerman on its own for almost a century and a half and for a time also held Oman across the Gulf.",srcs:[152, 195]},[195,152],[
  {f:1048,t:1055,u:"kerm"},
  {t:1100,u:"~horm"},
@@ -2336,6 +2338,7 @@ P({id:"palestinians",drop:1});
 P({id:"kastamonu",drop:1});
 P({id:"menggu",cut:["ilkhanate", "sultanate-of-rum", "kingdom-of-georgia", "kartids", "mihrabanids", "qutlugh-khanids", "nizari-ismaili-state", "abbasid-caliphate", "salghurids", "kingdom-of-hormuz", "khorshidi-dynasty", "shirvan", "hazaraspids", "bavandids", "ayyubid-sultanate", "mamluk-sultanate", "zengid-dynasty", "uyunid-emirate", "usfurids", "armenian-kingdom-of-cilicia", "khwarezmid-empire"]});
 P({id:"dutch-east-indies",cut:["qajar-dynasty"]});
+P({id:"abbasid-caliphate",cut:["banu-ilyas"]});
 P({id:"ghurid-dynasty",cut:["khwarezmid-dynasty", "great-seljuk-empire", "nizari-ismaili-state", "kingdom-of-hormuz", "khwarezmid-empire"]});
 P({id:"durrani-empire",cut:["afsharid-iran", "qajar-dynasty", "zand-dynasty"]});
 P({id:"eguo",cut:["safavid-dynasty", "afsharid-iran", "khanates-of-the-caucasus", "ottoman-empire", "qajar-dynasty"]});
