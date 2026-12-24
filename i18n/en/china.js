@@ -5324,7 +5324,7 @@ I18N.add({names:{
 "1644年6月19日即位南京; 1645年5月清军破扬州(扬州十日)后被俘":"Enthroned at Nanjing on 19 June 1644; captured after the Qing army took Yangzhou in May 1645 (Yangzhou massacre)",
 "赐郑成功国姓; 1646年10月汀州被执殉国":"Gave Zheng Chenggong the imperial surname; captured at Tingzhou and put to death in October 1646",
 "李定国两蹶名王; 流亡缅甸被吴三桂索回, 1662年6月1日殉国于昆明":"Li Dingguo twice brought down famous princes; fled to Burma, was handed over to Wu Sangui and put to death in Kunming on 1 June 1662",
-"1661-1662驱逐荷兰东印度公司复台湾; 旋病逝, 年38":"Drove out the Dutch East India Company and took Taiwan 1661–1662; soon died of illness, aged 38",
+"1661-1662驱逐荷兰东印度公司复台湾; 旋病逝, 年38":"Drove out the Dutch East India Company and recovered Taiwan 1661–1662; soon died of illness, aged 38",
 "经营东宁; 参与三藩之役":"Governed Tungning; took part in the Revolt of the Three Feudatories",
 "1683年施琅澎湖大捷后纳土降清":"Surrendered his lands to the Qing after Shi Lang's great victory at Penghu in 1683",
 "十三副遗甲起兵; 1616年建后金; 萨尔浒之战(1619); 宁远之败后崩(1626-09-30)":"Rose in arms with thirteen suits of armour inherited from his forebears; founded Later Jin in 1616; Battle of Sarhu (1619); died after the defeat at Ningyuan (30 September 1626)",

@@ -5324,7 +5324,7 @@ I18N.add({names:{
 "1644年6月19日即位南京; 1645年5月清军破扬州(扬州十日)后被俘":"Intronisé à Nankin le 19 juin 1644 ; capturé après la prise de Yangzhou par les Qing en mai 1645 (massacre de Yangzhou)",
 "赐郑成功国姓; 1646年10月汀州被执殉国":"Donne à Zheng Chenggong le nom impérial ; capturé à Tingzhou et mis à mort en octobre 1646",
 "李定国两蹶名王; 流亡缅甸被吴三桂索回, 1662年6月1日殉国于昆明":"Li Dingguo abat deux princes célèbres ; réfugié en Birmanie, livré à Wu Sangui, mis à mort à Kunming le 1er juin 1662",
-"1661-1662驱逐荷兰东印度公司复台湾; 旋病逝, 年38":"Chasse la Compagnie néerlandaise des Indes orientales et prend Taïwan en 1661-1662 ; meurt bientôt de maladie, à 38 ans",
+"1661-1662驱逐荷兰东印度公司复台湾; 旋病逝, 年38":"Chasse la Compagnie néerlandaise des Indes orientales et recouvre Taïwan en 1661-1662 ; meurt bientôt de maladie, à 38 ans",
 "经营东宁; 参与三藩之役":"Gouverne Tungning ; prend part à la révolte des Trois Feudataires",
 "1683年施琅澎湖大捷后纳土降清":"Remet ses terres aux Qing après la grande victoire de Shi Lang à Penghu en 1683",
 "十三副遗甲起兵; 1616年建后金; 萨尔浒之战(1619); 宁远之败后崩(1626-09-30)":"Prend les armes avec treize armures héritées ; fonde les Jin postérieurs en 1616 ; bataille de Sarhu (1619) ; meurt après la défaite de Ningyuan (30 septembre 1626)",
