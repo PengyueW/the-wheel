@@ -35,19 +35,19 @@ add('crete','Crete',[23.4,34.75,26.4,35.75],259,[
   [1898.94,0,'cretan-state','Self-government under a high commissioner, the Sultan still sovereign in name'],[1908.76,0,KG,'Union declared in 1908, recognised in 1913'],[1941.42,1945.35,NZ,'German occupation after the landing by parachute in May 1941',1]].concat(greece(1924.23,'Republic from 1924 to 1935')));
 add('malta','Malta',[14.1,35.75,14.65,36.15],260,[
   [-800,0,'phoenician-colonies','Phoenician settlers'],[-540,0,'carthage','Under Carthage; the date is approximate'],[-217.5,0,RR,'Taken in 218 BCE'],[-26.96,0,RE,''],[395.05,0,WR,''],[455.5,0,'vandal-kingdom','Probably under the Vandals'],
-  [534.3,0,BY,''],[870.65,0,'aghlabid-dynasty','Taken after a siege in 870'],[909.2,0,'fatimid-caliphate',''],[950,0,'emirate-of-sicily',''],[1091.5,0,'norman-italy','Roger I makes its rulers his vassals'],[1130.98,0,'kingdom-of-sicily',''],[1282.8,0,AR,'After the Sicilian Vespers'],
+  [534.3,0,BY,''],[870.65,0,'aghlabid-dynasty','Taken after a siege in 870'],[909.2,0,'fatimid-caliphate',''],[950,0,'emirate-of-sicily',''],[1091.1,0,'norman-italy','Roger I makes its rulers his vassals'],[1130.98,0,'kingdom-of-sicily',''],[1282.8,0,AR,'After the Sicilian Vespers'],
   [1798.45,1800.68,'french-first-republic','Taken by Bonaparte in June 1798; the Maltese rose in September'],[1800.68,0,UK,'British protection from 1800, colony from 1813'],[1964.72,0,'malta','Independent on 21 September 1964; republic in 1974']]);
 add('mallorca','Mallorca',[2.3,39.2,3.55,40.0],260,[
   [-1000,0,'talaiotic','Stone towers and feared slingers'],[-122.5,0,RR,'Conquered by Metellus Balearicus in 123 BCE'],[-26.96,0,RE,''],[395.05,0,WR,''],[467,0,'vandal-kingdom','Conquered between 461 and 468'],[534.3,0,BY,''],
-  [903,0,'emirate-of-cordoba','Taken by Issam al-Khawlani in 902-903'],[929,0,'caliphate-of-cordoba',''],[1015,1087,'taifa-of-denia','Ruled from Dénia'],[1116,1203,'almoravid-dynasty','Almoravids and the Banu Ghaniya, who outlived the dynasty here'],[1203.7,0,'almohad-caliphate',''],
+  [903,0,'emirate-of-cordoba','Taken by Issam al-Khawlani in 902-903'],[929,0,'caliphate-of-cordoba',''],[1015,0,'taifa-of-denia','Ruled from Dénia'],[1076,0,'taifa-of-majorca','Independent when Dénia fell to Zaragoza'],[1116,0,'almoravid-dynasty','Taken after a Pisan and Catalan fleet had sacked Palma'],[1147.25,0,'banu-ghaniya','Governors of the Almoravids, who outlived the dynasty here'],[1203.7,0,'almohad-caliphate',''],
   [1229.998,0,AR,'James I takes Palma on the last day of 1229'],[1276.6,0,MJ,'Kingdom of its own for a younger line'],[1344,0,AR,''],[1516.1,0,SP,'Spain; the changes of government are not listed here']]);
 add('menorca','Menorca',[3.75,39.75,4.35,40.12],260,[
-  [-1000,0,'talaiotic','Stone towers and T-shaped monuments'],[-122.5,0,RR,'Conquered in 123 BCE'],[-26.96,0,RE,''],[395.05,0,WR,''],[467,0,'vandal-kingdom',''],[534.3,0,BY,''],[903,0,'emirate-of-cordoba',''],[929,0,'caliphate-of-cordoba',''],[1015,1087,'taifa-of-denia',''],
-  [1116,1203,'almoravid-dynasty',''],[1203.7,1231.5,'almohad-caliphate',''],[1287.05,0,AR,'Conquered by Alfonso III in January 1287; until then under Muslim rulers who paid tribute'],[1516.1,0,SP,''],[1708.7,0,GB,'Taken in 1708, ceded in 1713'],[1756.5,1763.4,'kingdom-of-france','French in the Seven Years\' War'],
+  [-1000,0,'talaiotic','Stone towers and T-shaped monuments'],[-122.5,0,RR,'Conquered in 123 BCE'],[-26.96,0,RE,''],[395.05,0,WR,''],[467,0,'vandal-kingdom',''],[534.3,0,BY,''],[903,0,'emirate-of-cordoba',''],[929,0,'caliphate-of-cordoba',''],[1015,0,'taifa-of-denia',''],[1076,0,'taifa-of-majorca',''],
+  [1116,0,'almoravid-dynasty',''],[1147.25,0,'banu-ghaniya',''],[1203.7,1231.5,'almohad-caliphate',''],[1287.05,0,AR,'Conquered by Alfonso III in January 1287; until then under Muslim rulers who paid tribute'],[1516.1,0,SP,''],[1708.7,0,GB,'Taken in 1708, ceded in 1713'],[1756.5,1763.4,'kingdom-of-france','French in the Seven Years\' War'],
   [1763.4,0,GB,''],[1782.1,0,SP,''],[1798.86,1802.4,GB,'Last British occupation'],[1802.4,0,SP,'Returned by the peace of Amiens']]);
 add('ibiza','Ibiza and Formentera',[1.1,38.6,1.7,39.15],260,[
-  [-654,0,'carthage','By tradition a colony of Carthage, founded in 654 BCE'],[-122.5,0,RR,'An ally of Rome after the fall of Carthage'],[-26.96,0,RE,''],[395.05,0,WR,''],[467,0,'vandal-kingdom',''],[534.3,0,BY,''],[903,0,'emirate-of-cordoba',''],[929,0,'caliphate-of-cordoba',''],[1015,1087,'taifa-of-denia',''],
-  [1116,1203,'almoravid-dynasty',''],[1203.7,0,'almohad-caliphate',''],[1235.6,0,AR,'Conquered in 1235'],[1276.6,0,MJ,''],[1344,0,AR,''],[1516.1,0,SP,'']]);
+  [-654,0,'carthage','By tradition a colony of Carthage, founded in 654 BCE'],[-122.5,0,RR,'An ally of Rome after the fall of Carthage'],[-26.96,0,RE,''],[395.05,0,WR,''],[467,0,'vandal-kingdom',''],[534.3,0,BY,''],[903,0,'emirate-of-cordoba',''],[929,0,'caliphate-of-cordoba',''],[1015,0,'taifa-of-denia',''],[1076,0,'taifa-of-majorca',''],
+  [1116,0,'almoravid-dynasty',''],[1147.25,0,'banu-ghaniya',''],[1203.7,0,'almohad-caliphate',''],[1235.6,0,AR,'Conquered in 1235'],[1276.6,0,MJ,''],[1344,0,AR,''],[1516.1,0,SP,'']]);
 
 // ---- Aegean. Antiquity up to 146 BCE stays with the mainland districts (coast:1), because leagues and kings changed often
 var aegean=function(id,n,box,recs){ add(id,n,box,261,recs); ISLANDS[id].coast=1; };
@@ -65,13 +65,13 @@ add('iceland','Iceland',[-25,63.2,-13.3,66.7],262,[
   [930,0,'icelandic-commonwealth','Settled from 874 by tradition; the Althing met from 930'],[1262.5,0,NO,'The chiefs swear loyalty to the king of Norway, 1262-1264'],[1397.45,0,KA,''],[1523.5,0,DN,''],[KIEL,0,DE,'Kept by Denmark when it lost Norway'],[1918.92,0,'kingdom-of-iceland','Sovereign state, same king as Denmark'],
   [1944.46,0,'republic-of-iceland','Republic on 17 June 1944']]);
 add('faroes','Faroe Islands',[-7.75,61.35,-6.2,62.45],262,[[1035,0,NO,'Norse settlers since the 9th century; under the Norwegian crown from 1035'],[1397.45,0,KA,''],[1523.5,0,DN,''],[KIEL,0,DE,'Home rule since 1948']]);
-var north=function(first,pawn){ return [[80,0,'picts',''],[875,0,NO,first],[pawn,0,SC,'Pledged for the dowry of Margaret of Denmark and annexed by Scotland on 20 February 1472'],[UNION,0,GB,'Great Britain after the union of 1707'],[1801,0,UK,'']]; };
+var north=function(first,pawn){ return [[80,843,'picts',''],[875,0,NO,first],[pawn,0,SC,'Pledged for the dowry of Margaret of Denmark and annexed by Scotland on 20 February 1472'],[UNION,0,GB,'Great Britain after the union of 1707'],[1801,0,UK,'']]; };
 add('orkney','Orkney',[-3.45,58.7,-2.35,59.42],262,north('Norse earldom of Orkney; the founding date is approximate',1468.7));
 add('shetland','Shetland',[-2.2,59.8,-0.7,60.9],262,north('Norse settlement; the date is approximate',1469.4));
-add('man','Isle of Man',[-4.85,54.03,-4.3,54.43],263,[[410.5,0,'brythons','Britons, then Gaels; dates unknown'],[1079,0,'kingdom-of-the-isles','Godred Crovan takes the island'],[1266.5,0,SC,'Sold by Norway in the treaty of Perth'],[1333.5,0,EN,'Lords under the English crown; not part of the kingdom itself'],
+add('man','Isle of Man',[-4.85,54.03,-4.3,54.43],263,[[410.5,0,'brythons','Britons, then Gaels; dates unknown'],[850,0,'kingdom-of-the-isles','Norse rulers; who held the island before 1079 is uncertain'],[1079,0,'kingdom-of-the-isles','Godred Crovan takes the island'],[1266.5,0,'kingdom-of-alba','Sold by Norway in the treaty of Perth'],[1294,0,SC,''],[1333.5,0,EN,'Lords under the English crown; not part of the kingdom itself'],
   [UNION,0,GB,'The lordship went back to the Crown in 1765'],[1801,0,UK,'Crown dependency, not part of the United Kingdom']]);
 ISLANDS.man.held[0].t=700;
-add('outer-hebrides','Outer Hebrides',[-7.75,56.75,-6.1,58.55],263,[[80,0,'picts',''],[1079,0,'kingdom-of-the-isles',''],[1266.5,0,SC,'By the treaty of Perth; under the Lords of the Isles until 1493'],[UNION,0,GB,''],[1801,0,UK,'']]);
+add('outer-hebrides','Outer Hebrides',[-7.75,56.75,-6.1,58.55],263,[[80,0,'picts',''],[850,0,'kingdom-of-the-isles','Norse rulers; the dates before 1079 are uncertain'],[1266.5,0,'kingdom-of-alba','By the treaty of Perth'],[1294,0,SC,'Under the Lords of the Isles until 1493'],[UNION,0,GB,''],[1801,0,UK,'']]);
 ISLANDS['outer-hebrides'].held[0].t=800;
 
 // ---- Baltic
