@@ -75,7 +75,15 @@ function merge(b,s){
   frames.sort(function(x,y){ return x.f-y.f; });
   return Object.assign({tp:'r',srcs:[25]},b&&{id:b.id,n:b.n,abbr:b.a,c:b.c,wiki:b.w},s,{f:f,t:t,frames:frames});
 }
-function layer(){ var m={}; (window.STATES||[]).forEach(function(s){ m[s.id]=s; }); return m; }
+// several files may write about one state (the Ottomans in Europe and in the Middle East): fields of the later file win, frames add up
+function layer(){
+  var m={};
+  (window.STATES||[]).forEach(function(s){
+    var o=m[s.id];
+    m[s.id]=o?Object.assign({},o,s,{frames:(o.frames||[]).concat(s.frames||[])}):s;
+  });
+  return m;
+}
 function build(){
   var hand=layer(), known={}, out=[];
   WORLD_INDEX.states.forEach(function(b){
