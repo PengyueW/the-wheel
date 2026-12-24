@@ -105,11 +105,14 @@ function holders([t, place, x, y]) {
     add('States overlapping without being marked contested', `${k}: up to ${Math.max(...l.map(v => v[1])).toLocaleString('en')} km², around ${span(l)}`);
 
   // rulers
+  const layer = window.STATES || [], dropped = new Set(layer.filter(s => s.drop).map(s => s.id));
+  const elsewhere = new Set([...(window.WORLD_INDEX ? WORLD_INDEX.states : []), ...layer].map(s => s.id).filter(id => !dropped.has(id)));
   const last = {};
   for (const e of EMPERORS) {
     // y may list several states and ln name a line of its own (Japan's emperors); pre: a founder from before
     // the state's first shape; ov: set up as a rival while the last ruler still reigned
     const ys = [].concat(e.y), ps = ys.map(y => byId[y]), line = e.ln || e.y, say = s => add('Rulers', `${ys[0]} ${e.t} (${year(e.rf)} to ${year(e.rt)}): ${s}`);
+    if (ys.some(y => !byId[y] && elsewhere.has(y))) continue;            // his state is on another map only
     if (ps.includes(undefined)) { say('no such state: ' + ys.filter(y => !byId[y])); continue; }
     const f = Math.min(...ps.map(p => p.f)), t = Math.max(...ps.map(p => p.t));
     if (!e.pre && (e.rf < f - 1 || e.rt > t + 1)) say(`outside the state's dates (${year(f)} to ${year(t)})`);
