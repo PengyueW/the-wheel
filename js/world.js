@@ -83,14 +83,23 @@ function merge(b,s){
     parts.forEach(function(p){ if(p[1]>p[0]) frames.push({f:p[0],t:p[1],g:fr.g,srcs:fr.srcs,ps:fr.ps}); });
   });
   frames.sort(function(x,y){ return x.f-y.f; });
+  // plus: land that another file adds to the state's shape from e.f to e.t (Spain to the Umayyads); it must not overlap that shape
+  (s.plus||[]).forEach(function(e){
+    e=known(s.id,e); if(!here(s.id,e)) return;
+    frames=frames.reduce(function(a,fr){
+      return a.concat([[fr.f,Math.min(fr.t,e.f)],[Math.max(fr.f,e.f),Math.min(fr.t,e.t)],[Math.max(fr.f,e.t),fr.t]].map(function(p,i){
+        return Object.assign({},fr,{f:p[0],t:p[1]},i===1&&{u:(fr.u||[]).concat(e.u||[]),ps:(fr.ps||[]).concat(e.ps||[]),note:[fr.note,e.note].filter(Boolean).join(' ')});
+      }).filter(function(x){ return x.t>x.f; }));
+    },[]);
+  });
   return Object.assign({tp:'r',srcs:[25]},b&&{id:b.id,n:b.n,abbr:b.a,c:b.c,wiki:b.w},s,{f:f,t:t,frames:frames});
 }
-// several files may write about one state (the Ottomans in Europe and in the Middle East): fields of the later file win, frames and cut lists add up
+// several files may write about one state (the Ottomans in Europe and in the Middle East): fields of the later file win, frames, plus and cut lists add up
 function layer(){
   var m={};
   (window.STATES||[]).forEach(function(s){
     var o=m[s.id];
-    m[s.id]=o?Object.assign({},o,s,{frames:(o.frames||[]).concat(s.frames||[])},(o.cut||s.cut)&&{cut:(o.cut||[]).concat(s.cut||[])}):s;
+    m[s.id]=o?Object.assign({},o,s,{frames:(o.frames||[]).concat(s.frames||[]),plus:(o.plus||[]).concat(s.plus||[])},(o.cut||s.cut)&&{cut:(o.cut||[]).concat(s.cut||[])}):s;
   });
   return m;
 }
