@@ -14,6 +14,8 @@ window.REGION = {
   // [from, to, colour, name]
   eras: [[-9500,-3400,'#3a3427','First farmers'],[-3400,-2000,'#4a3b22','Early Bronze Age'],[-2000,-1200,'#3d3040','Bronze Age'],[-1200,-550,'#31404d','Iron Age'],[-550,-323,'#4d4327','Persia'],[-323,224,'#4d2b2b','Parthia and Rome'],[224,632,'#2b3d4d','Late Antiquity'],[632,1258,'#4a3f20','Caliphates'],[1258,1517,'#28405c','Mongols'],[1517,1920,'#5c2a2a','Ottomans, Safavids, Qajars'],[1920,2026.5,'#3a3427','Modern']],
   scripts: ['data/basemap/mideast.js','data/islands.js','data/sources.js','data/world/index.js','js/world.js',
-    'data/states/mideast.js','data/states/europe.js','data/states/africa.js','data/states/india.js',
-    'data/rulers/mideast.js','data/rulers/europe.js','data/rulers/africa.js','data/rulers/india.js']
+    'data/sources/mideast.js','data/sources/mideast-2.js','data/sources/europe.js','data/sources/europe-2.js','data/sources/europe-3.js','data/sources/africa.js','data/sources/india.js','data/sources/india-2.js',
+    'data/islands/mideast.js','data/islands/europe.js','data/islands/africa.js','data/islands/india.js',
+    'data/states/mideast.js','data/states/mideast-2.js','data/states/europe.js','data/states/europe-2.js','data/states/europe-3.js','data/states/africa.js','data/states/india.js','data/states/india-2.js',
+    'data/rulers/mideast.js','data/rulers/mideast-2.js','data/rulers/europe.js','data/rulers/europe-2.js','data/rulers/europe-3.js','data/rulers/africa.js','data/rulers/india.js','data/rulers/india-2.js']
 };

@@ -14,6 +14,8 @@ window.REGION = {
   // [from, to, colour, name]
   eras: [[-3500,-1200,'#3a3427','First cities'],[-1200,-200,'#4a3b22','Olmec and Chavín'],[-200,600,'#3d3040','Early kingdoms'],[600,1000,'#31404d','Maya, Wari, Tiwanaku'],[1000,1521,'#4d4327','Aztecs and Incas'],[1521,1810,'#4d2b2b','Colonial rule'],[1810,1900,'#2b3d4d','Independence'],[1900,2026.5,'#4a3f20','Modern']],
   scripts: ['data/basemap/latam.js','data/islands.js','data/sources.js','data/world/index.js','js/world.js',
-    'data/states/latam.js','data/states/europe.js',
-    'data/rulers/latam.js','data/rulers/europe.js']
+    'data/sources/latam.js','data/sources/europe.js','data/sources/europe-2.js','data/sources/europe-3.js',
+    'data/islands/latam.js','data/islands/europe.js',
+    'data/states/latam.js','data/states/europe.js','data/states/europe-2.js','data/states/europe-3.js',
+    'data/rulers/latam.js','data/rulers/europe.js','data/rulers/europe-2.js','data/rulers/europe-3.js']
 };

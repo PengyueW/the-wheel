@@ -14,6 +14,8 @@ window.REGION = {
   // [from, to, colour, name]
   eras: [[-7500,-3000,'#3a3427','Green Sahara'],[-3000,-1000,'#4a3b22','Egypt and Kerma'],[-1000,-146,'#3d3040','Kush and Carthage'],[-146,640,'#31404d','Rome and Aksum'],[640,1450,'#4d4327','Trading empires'],[1450,1650,'#4d2b2b','First European posts'],[1650,1880,'#2b3d4d','Kingdoms and slave trade'],[1880,1960,'#4a3f20','Colonial rule'],[1960,2026.5,'#28405c','Independence']],
   scripts: ['data/basemap/africa.js','data/islands.js','data/sources.js','data/world/index.js','js/world.js',
-    'data/states/africa.js','data/states/mideast.js','data/states/europe.js',
-    'data/rulers/africa.js','data/rulers/mideast.js','data/rulers/europe.js']
+    'data/sources/africa.js','data/sources/mideast.js','data/sources/mideast-2.js','data/sources/europe.js','data/sources/europe-2.js','data/sources/europe-3.js',
+    'data/islands/africa.js','data/islands/mideast.js','data/islands/europe.js',
+    'data/states/africa.js','data/states/mideast.js','data/states/mideast-2.js','data/states/europe.js','data/states/europe-2.js','data/states/europe-3.js',
+    'data/rulers/africa.js','data/rulers/mideast.js','data/rulers/mideast-2.js','data/rulers/europe.js','data/rulers/europe-2.js','data/rulers/europe-3.js']
 };

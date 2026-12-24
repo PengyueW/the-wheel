@@ -1,14 +1,15 @@
 // Data check, to run after every data change. Exits 1 if anything is found.
 //   node tools/check.js [region]          counts, and the first lines of each group (region: china if left out)
 //   node tools/check.js [region] --all    every finding
-// Facts live in tools/facts/<region>.json: who held a place, an island or a throne on a date.
+// Facts live in tools/facts/<region>.json (and <region>-2.json ...): who held a place, an island or a throne on a date.
 // Dates are on the number line used by the data: mid-210 BCE is -209.5. "-" means no state.
 // "qing/taiping": both are there; "qing/taiping!": those two and nobody else.
 const fs = require('fs'), path = require('path');
 const { load, spread } = require('./load');
 const data = load(), { REGION, BASEMAP, ISLANDS, POLITIES, EMPERORS, SOURCES, engine, dates, at } = data;
-const factFile = path.join(__dirname, 'facts', REGION.id + '.json');
-const facts = { places: [], islands: [], rulers: [], ...(fs.existsSync(factFile) && JSON.parse(fs.readFileSync(factFile, 'utf8'))) };
+const facts = { places: [], islands: [], rulers: [] };
+for (const f of fs.readdirSync(path.join(__dirname, 'facts')).filter(f => f.replace(/(-\d)?\.json$/, '') === REGION.id).sort())
+  for (const [k, l] of Object.entries(JSON.parse(fs.readFileSync(path.join(__dirname, 'facts', f), 'utf8')))) facts[k].push(...l);
 const { nx, lat: lat0, cell } = REGION.grid;
 const OVERLAP = 20000;   // km²: hand-drawn neighbours always overlap a little, report only more than this
 const EDGE = 0.05;       // years: smaller gaps and overlaps in time are rounding

@@ -14,6 +14,8 @@ window.REGION = {
   // [from, to, colour, name]
   eras: [[-7000,-3000,'#3a3427','Stone Age'],[-3000,-1000,'#4a3b22','Bronze Age'],[-1000,-500,'#3d3040','Iron Age'],[-500,-31,'#31404d','Greece and Rome'],[-31,476,'#4d4327','Roman Empire'],[476,1000,'#4d2b2b','Early Middle Ages'],[1000,1453,'#2b3d4d','High and Late Middle Ages'],[1453,1789,'#4a3f20','Early modern'],[1789,1914,'#28405c','Age of revolutions'],[1914,1945.4,'#5c2a2a','World wars'],[1945.4,2026.5,'#3a3427','Today']],
   scripts: ['data/basemap/europe.js','data/islands.js','data/sources.js','data/world/index.js','js/world.js',
-    'data/states/europe.js','data/states/mideast.js','data/states/africa.js',
-    'data/rulers/europe.js','data/rulers/mideast.js','data/rulers/africa.js']
+    'data/sources/europe.js','data/sources/europe-2.js','data/sources/europe-3.js','data/sources/mideast.js','data/sources/mideast-2.js','data/sources/africa.js',
+    'data/islands/europe.js','data/islands/mideast.js','data/islands/africa.js',
+    'data/states/europe.js','data/states/europe-2.js','data/states/europe-3.js','data/states/mideast.js','data/states/mideast-2.js','data/states/africa.js',
+    'data/rulers/europe.js','data/rulers/europe-2.js','data/rulers/europe-3.js','data/rulers/mideast.js','data/rulers/mideast-2.js','data/rulers/africa.js']
 };
