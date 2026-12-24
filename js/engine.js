@@ -60,7 +60,7 @@ function div(cls,parent,html){
 function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
 
 /* ---------- SVG 地图基础 ---------- */
-var svg, defs, gBase, gPolity, gStripe, gBorder, gLabel, tooltip;
+var svg, defs, gBase, gPolity, gStripe, gBorder, gDispute, gLabel, tooltip;
 // 图层分两半: 大陆部分受岸线剪裁; 岛屿按自身岸线绘出, 不剪裁
 function layer(attrs){
   var g=el('g',attrs,svg);
@@ -89,6 +89,7 @@ function buildMap(){
   gPolity=layer({id:'gpolity'});
   gStripe=layer({});
   gBorder=layer({id:'gborder','class':'noptr'});
+  gDispute=layer({'class':'noptr'});
   // 图幅边框: 框外盖住, 陆地在图边的直切口便是图框的边
   var edge='M0 0H'+W+'V'+H+'H0Z';
   el('path',{d:'M-9999-9999H9999V9999H-9999Z'+edge,'class':'margin'},svg);
@@ -173,13 +174,19 @@ function renderMap(){
   var key=act.map(function(a){return a.p.id+'@'+a.fr.f+a.isl.map(function(o){return o.id+o.h.f;});}).join('|');
   if(key===lastKey){ return act; }
   lastKey=key;
-  [gPolity,gStripe,gBorder].forEach(function(l){ l.land.innerHTML=l.isle.innerHTML=''; });
+  [gPolity,gStripe,gBorder,gDispute].forEach(function(l){ l.land.innerHTML=l.isle.innerHTML=''; });
   gLabel.innerHTML='';
   // 清理旧 pattern/clip
   Array.prototype.slice.call(defs.querySelectorAll('.dyn')).forEach(function(n){n.remove();});
 
   var items=act;
   var stripes=B.refineItems(items);
+  if(R.id!=='china') items.forEach(function(it,ix){          // 争议地小到描不出格线者 (如加沙), 条纹用数据原形
+    var c=it.cells[0];
+    if(it.fr.dis!==1||!it.fr.ov||c===undefined||stripes.some(function(s){ return (s.all||[]).indexOf(ix)>=0; })) return;
+    var all=items.map(function(o,k){ return k; }).filter(function(k){ return items[k].mask[c]; });
+    if(all.length>1) stripes.push({all:all, rings:it.raw, area:it.cells.length*Math.pow(R.grid.cell*W/(R.view.lon[1]-R.view.lon[0]),2)});
+  });
   items.forEach(function(it){ it.d=pathOf(it.rings); });
   // 填充 + 交互。色块与描边都不透明, 半透明交给整个图层 (CSS #gpolity{opacity})
   // —— 逐块半透明时相邻色块的同色描边会两两叠加, 每条国界都压出一道深色重影,
@@ -194,15 +201,17 @@ function renderMap(){
     }
     if(it.isles.length) shapes.push(el('path',{d:it.isles.map(function(s){return s.d;}).join(''),fill:it.p.c,'class':'polity'},gPolity.isle));
     shapes.forEach(function(path){
-      path.addEventListener('pointerenter',function(e){ showTip(it.p,e); });
-      path.addEventListener('pointermove',function(e){ moveTip(e); });
-      path.addEventListener('pointerleave',function(){ hideTip(); });
+      path.p=it.p;
+      path.addEventListener('pointerenter',function(e){ showTip(path,e.clientX,e.clientY); });
+      path.addEventListener('pointermove',function(e){ moveTip(e.clientX,e.clientY); });
+      path.addEventListener('pointerleave',function(){ if(tip&&tip.node===path) hideTip(); });
       path.addEventListener('click',function(e){
         if(document.getElementById('map')._movedRef()) return;
         e.stopPropagation(); hideTip(); openCard(it.p);
       });
     });
   });
+  disputed={};
   // 拉锯/占领重叠区条纹 (仅数据 ov:1 标记的政权参与)
   stripes.forEach(function(s){
     var who=(s.all||[s.a,s.b]).map(function(ix){ return items[ix].p; });
@@ -214,19 +223,90 @@ function renderMap(){
       who.forEach(function(p,k){ el('rect',{x:w*k,y:0,width:w,height:w*who.length,fill:p.c},pat); });
     }
     el('path',{d:s.isle?s.isle.d:pathOf(s.rings),fill:'url(#'+pid+')','fill-opacity':0.96,'class':'noptr'},s.isle?gStripe.isle:gStripe.land);
+    if(R.id!=='china'&&isDispute(s,items)) outline(s,who);
   });
   // 标签: 落在疆域"最深处"(见 refineItems 第12步), 大者在前; 字号与避让见 layoutLabels
+  items.forEach(function(it){ stay(it,items); });
   labels=items.filter(function(it){ return it.lab; }).sort(function(a,b){ return (b.labA||0)-(a.labA||0); }).map(function(it){
     var L={it:it, t:el('text',{x:it.lab[0],'class':'plabel'},gLabel), sub:el('text',{x:it.lab[0],'class':'plabel sub'},gLabel)};
-    var name=N(it.p,1); L.sub.textContent=N(it.p);
+    var was=spot[it.p.id]||(spot[it.p.id]={}), name=N(it.p,1); L.sub.textContent=N(it.p); L.was=was;
     L.full=L.sub.textContent!==name;
     L.lines=[[name]].concat(twoLines(name)); L.room=1e9;
-    if(!CJK.test(name)){ var s=chord(it); L.room=s[1]-s[0]; L.t.setAttribute('x',L.x=(s[0]+s[1])/2); L.sub.setAttribute('x',L.x); }
-    else L.x=it.lab[0];
+    L.x=it.lab[0];
+    if(!CJK.test(name)){                                       // 字母文字居于境内一段的正中; 前一幅图的位置两边仍宽敞者不动
+      var s=chord(it), old=2*Math.min(was.x-s[0],s[1]-was.x);
+      L.room=s[1]-s[0]; L.x=(s[0]+s[1])/2;
+      if(old>0.7*L.room){ L.room=old; L.x=was.x; }
+      L.t.setAttribute('x',L.x); L.sub.setAttribute('x',L.x);
+    }
+    was.x=L.x; was.lab=it.lab;
     return L;
   });
   layoutLabels();
+  if(tip){                                                   // 色块已换新: 指针下面的那块接着亮, 提示随之更新, 免得播放时闪动
+    var under=document.elementFromPoint(tip.x,tip.y);
+    if(under&&under.p) showTip(under,tip.x,tip.y); else hideTip();
+  }
   return act;
+}
+// 边界稍动, "最深处"便可能换到别省, 国号随之来回跳动。故前一幅图的位置仍在境内, 且四周仍容得下国号时, 国号留在原处
+var spot={};                                                 // 政权id → 前一幅图中的位置, 国号与全称是否可见, 行数
+function stay(it,items){
+  var was=spot[it.p.id], q=was&&was.lab;
+  if(!q||!it.lab||!it.labD) return;
+  var here=edges(it,q[0],q[1]), near=here.near;
+  if(!here.odd) return;
+  // 条纹处归叠在上面的一方标注 (见 refineItems 第11步末)
+  for(var i=0;i<items.length;i++) if(items[i]!==it&&items[i].fr.ov&&!edges(items[i],it.lab[0],it.lab[1]).odd){
+    var e=edges(items[i],q[0],q[1]);
+    if(e.odd) return;
+    near=Math.min(near,e.near);
+  }
+  if(near>=Math.min(0.55*it.labR,30*perPx())){ it.lab=q; it.labR=Math.min(near,it.labR); }
+}
+// 一点离该国边界多远, 以及是否在境内 (odd)
+function edges(it,x,y){
+  var near=1e9, odd=false;
+  it.rings.forEach(function(g){
+    for(var i=0,j=g.length-1;i<g.length;j=i++){
+      var ax=PX(g[j][0]), ay=PY(g[j][1]), bx=PX(g[i][0])-ax, by=PY(g[i][1])-ay;
+      if((ay>y)!==(ay+by>y)&&x<ax+(y-ay)/by*bx) odd=!odd;
+      var u=Math.min(1,Math.max(0,((x-ax)*bx+(y-ay)*by)/(bx*bx+by*by||1)));
+      near=Math.min(near,Math.hypot(ax+u*bx-x,ay+u*by-y));
+    }
+  });
+  return {near:near, odd:odd};
+}
+// 今日的主权争议: 条纹之外再描一圈浅色长虚线 (中国图照旧只用条纹)。由数据 dis 标记, 写在疆界帧或岛屿的归属记录上:
+// dis:1 该帧的条纹全是争议地; dis:['政权id',…] 只有与所列政权重叠的条纹是
+var disputed={};                                             // 此刻图上的争议各方, 详情卡据此加一句说明
+function isDispute(s,items){
+  var all=s.all||[s.a,s.b];
+  return all.some(function(ix){
+    var it=items[ix], d=it.fr.dis;
+    if(s.isle) d=it.isl.filter(function(o){ return o.id===s.isle.id&&o.h.dis; }).length;
+    return d&&(!d.some||d.some(function(id){ return all.some(function(j){ return items[j].p.id===id; }); }));
+  });
+}
+function outline(s,who){
+  who.forEach(function(p){ disputed[p.id]=1; });
+  var L=+Math.min(7,Math.max(2.5,Math.sqrt(s.isle?s.isle.area:s.area)/3)).toFixed(1), look={'class':'dispute','stroke-dasharray':L+' '+(L*0.55).toFixed(1)};
+  function line(d,parent,clip){ look.d=d; if(clip) look['clip-path']=clip; el('path',look,parent); }
+  if(s.isle) return line(s.isle.d,gDispute.isle);
+  var d=pathOf(s.rings);
+  line(d,gDispute.land);
+  // 条纹在海上的边被岸线剪去, 故另描该片之内的海岸
+  var id='dis_'+defs.childNodes.length, box=[1e9,1e9,-1e9,-1e9], shore='';
+  s.rings.forEach(function(g){ g.forEach(function(q){ box=[Math.min(box[0],q[0]),Math.min(box[1],q[1]),Math.max(box[2],q[0]),Math.max(box[3],q[1])]; }); });
+  function near(q){ return q[0]>=box[0]&&q[0]<=box[2]&&q[1]>=box[1]&&q[1]<=box[3]; }
+  BASEMAP.land.forEach(function(g){
+    for(var i=1,pen=false;i<g.length;i++){
+      var on=near(g[i-1])||near(g[i]);
+      if(on) shore+=(pen?'':'M'+PX(g[i-1][0]).toFixed(2)+' '+PY(g[i-1][1]).toFixed(2))+'L'+PX(g[i][0]).toFixed(2)+' '+PY(g[i][1]).toFixed(2);
+      pen=on;
+    }
+  });
+  if(shore){ el('path',{d:d},el('clipPath',{id:id,'class':'dyn'},defs)); line(shore,gDispute.isle,'url(#'+id+')'); }
 }
 // 文字宽度 (以字号为单位)。汉字按整字计, 其余文字实测
 var CJK=/[\u3400-\u9fff]/, ruler=document.createElement('canvas').getContext('2d'), widths={};
@@ -261,52 +341,63 @@ function chord(it){
 var labels=[];
 function layoutLabels(){
   var k=perPx()*Math.max(1,1/fit), placed=[];            // 大屏上字随图放大
-  function put(node,lines,x,y,fs,gap){
+  // on: 前一幅图中可见。隐去的字要多出一成余地才再现, 免得忽隐忽现
+  function put(node,lines,x,y,fs,gap,on){
     var w=Math.max.apply(0,lines.map(function(s){ return em(s)*fs+(CJK.test(s)?s.length*gap*k:0); }))/2, h=fs*0.55*lines.length;
     var dx=Math.min(W-w-3*k,Math.max(w+3*k,x))-x, dy=Math.min(H-h,Math.max(h,y))-y;      // 图边的字挪进图框
     x+=dx; y+=dy; node.setAttribute('transform','translate('+dx+' '+dy+')');
-    var hit=placed.some(function(b){ return Math.abs(b.x-x)<b.w+w&&Math.abs(b.y-y)<b.h+h; });
+    var u=on===false?1.1:1, hit=placed.some(function(b){ return Math.abs(b.x-x)<(b.w+w)*u&&Math.abs(b.y-y)<(b.h+h)*u; });
     node.setAttribute('visibility',hit?'hidden':'visible'); node.setAttribute('y',y-dy); node.setAttribute('font-size',fs);
     if(!hit) placed.push({x:x,y:y,w:w,h:h});
     return !hit;
   }
   gLabel.style.setProperty('--k',k);
+  function rank(L){ return (L.it.labA||0)*(L.was.on?2:1); }                    // 大者先排, 大小相近时已在图上者先排
+  labels.sort(function(a,b){ return rank(b)-rank(a); });
   labels.forEach(function(L){
     var it=L.it, best=0, lines;
     L.lines.forEach(function(ls){                                              // 一行或两行, 取字大者
       var wide=Math.max.apply(0,ls.map(em));
       var fs=Math.min((CJK.test(ls[0])?46:30)*k,Math.sqrt(it.labA||0)/3.2,(it.labR||0)*1.7/(ls.length>1?1.3:1),wide>1?L.room*0.85/wide:1e9);
-      if(!lines||fs>best*1.05){ best=fs; lines=ls; }
+      if(!lines||fs>best*(L.was.n===ls.length?0.95:L.was.n?1.15:1.05)){ best=fs; lines=ls; }
     });
     best=Math.max(10*k,best);
     if(L.now!==lines){
       L.now=lines; L.t.textContent='';
       lines.forEach(function(s,i){ el('tspan',lines.length>1?{x:L.x,dy:i?'1.1em':'-.55em'}:{},L.t).textContent=s; });
     }
-    L.fs=put(L.t,lines,L.x,it.lab[1]-(it.dot?9*k:0),best,1)?best:0;
+    L.was.n=lines.length;
+    var y=it.lab[1]-(it.dot?9*k:0), at=L.was.on&&best<=12*k?[L.was.dy||0,0,-1,1]:[0];      // 已在图上的小字被挤时, 先上下挪一个字的距离, 挪不开才隐去
+    L.fs=at.some(function(d){ L.was.dy=d; return put(L.t,lines,L.x,y+d*best,best,1,L.was.on); })?best:0;
+    L.was.on=!!L.fs;
   });
   labels.forEach(function(L){                                                  // 全称后排, 不挤掉别国的国号
     var it=L.it, fs=L.fs, s=L.sub.textContent, size=Math.max(9*k,fs*0.3);
-    if(fs<=17*k||!L.full||em(s)*size>L.room) L.sub.setAttribute('visibility','hidden');
-    else put(L.sub,[s],L.x,it.lab[1]+fs*(0.23+0.55*L.now.length),size,2);
+    var fits=fs>(L.was.sub?15:17)*k&&L.full&&em(s)*size<=L.room;
+    if(!fits) L.sub.setAttribute('visibility','hidden');
+    L.was.sub=fits&&put(L.sub,[s],L.x,it.lab[1]+fs*(0.23+0.55*L.now.length),size,2,L.was.sub);
   });
 }
 
 /* ---------- 提示框 ---------- */
 function lifeText(p){ return fmtRange(p.f,p.t)+(extant(p)?'':' · '+T('lasted',{d:durText(p.f,p.t)})); }
-function showTip(p,e){
+var tip=null;                                                // 指针所指的色块及其位置
+function showTip(node,x,y){
+  hideTip();
+  var p=node.p; tip={node:node}; node.classList.add('lit');
   tooltip.innerHTML='<b>'+esc(N(p))+'</b><span>'+lifeText(p)+'</span><i>'+T('tip.click')+'</i>';
-  tooltip.style.display='block'; moveTip(e);
+  tooltip.style.display='block'; moveTip(x,y);
 }
-function moveTip(e){ tooltip.style.left=(e.clientX+14)+'px'; tooltip.style.top=(e.clientY+14)+'px'; }
-function hideTip(){ tooltip.style.display='none'; }
+function moveTip(x,y){ if(!tip) return; tip.x=x; tip.y=y; tooltip.style.left=(x+14)+'px'; tooltip.style.top=(y+14)+'px'; }
+function hideTip(){ tooltip.style.display='none'; if(tip) tip.node.classList.remove('lit'); tip=null; }
 
 /* ---------- 政权详情卡 ---------- */
 // 色标: 汉字简称写在格内, 其他语言的简称放不下, 只留颜色 (名称就在旁边)
 function chip(p){ var s=N(p,1); return '<span class="chip" style="background:'+p.c+'">'+(CJK.test(s)&&s.length<3?esc(s):'')+'</span>'; }
+var cardFrame=null;                                          // 详情卡所写的疆界帧
 function openCard(p){
   state.sel=p.id;
-  var fr=B.frameAt(p,state.t);
+  var fr=cardFrame=B.frameAt(p,state.t);
   var c=document.getElementById('card');
   var pop=(p.pop||[]).map(function(x){
     return '<tr><td>'+fmtY(x[0])+'</td><td>'+esc(D(x[1]))+'</td></tr>';
@@ -327,6 +418,7 @@ function openCard(p){
       (pop?h3('pop')+'<table class="pop">'+pop+'</table>':'')+
       (p.note?h3('note')+'<p class="note">'+esc(D(p.note))+'</p>':'')+
       (fr&&fr.g?h3('basis')+'<p class="note">'+T('grade',{g:fr.g})+' · '+T('grade.'+fr.g)+(fr.note?T('stop')+esc(D(fr.note)):'')+'</p>':'')+
+      (disputed[p.id]?'<p class="note"><span class="dispute-demo"></span> '+T('card.dispute')+'</p>':'')+
       (isl.length?h3('isles')+'<ul class="srcs">'+isl.map(function(o){
         return '<li><b>'+esc(D(o.n))+'</b> '+fmtRange(o.h.f,o.h.t)+' · '+T('grade',{g:o.h.g})+(o.h.ov?' · '+T('contested'):'')+(o.h.note?'<br>'+esc(D(o.h.note)):'')+'</li>';
       }).join('')+'</ul>':'')+
@@ -386,7 +478,7 @@ function avatarSVG(emp,color){
   var ch=D(emp.n||emp.t,lineOf(emp)).replace(/[·(].*$/,''); ch=ch.charAt(CJK.test(ch)?ch.length-1:0);      // 汉字取末字, 其他取首字母
   return '<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="'+color+'"/>'+
     '<circle cx="22" cy="22" r="20" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.6"/>'+
-    '<text x="22" y="29" text-anchor="middle" font-size="20" fill="#fff" font-family="Songti SC,STSong,serif" font-weight="700">'+esc(ch)+'</text></svg>';
+    '<text x="22" y="29" text-anchor="middle" font-size="20" fill="#fff" font-weight="700">'+esc(ch)+'</text></svg>';
 }
 // 君主世系: 同一政权内可有数系 (天皇、将军), 以 ln 区分
 function lineOf(e){ return e.ln||[].concat(e.y)[0]; }
@@ -548,10 +640,14 @@ function refresh(){
     return;
   }
   renderMap(); renderPanel();
-  // 若详情卡的政权已消亡则关闭
+  // 详情卡: 所依据的疆界帧已换则重写 (保留滚动位置), 政权已消亡则关闭
   if(state.sel){
     var p=POLITIES.find(function(x){return x.id===state.sel;});
     if(p&&(state.t<p.f||state.t>=p.t)) closeCard();
+    else if(p&&B.frameAt(p,state.t)!==cardFrame){
+      var top=document.querySelector('.card-body').scrollTop;
+      openCard(p); document.querySelector('.card-body').scrollTop=top;
+    }
   }
 }
 function zoomTimeline(center){
@@ -669,7 +765,7 @@ function buildDialogs(){
   });
   dialog('helpmodal','helpbtn','help.title',function(){
     return T('help').map(function(part){
-      return '<h3>'+part[0]+'</h3><ul class="hlist">'+part[1].map(function(s){ return typeof s==='string'?s:s[R.id]; }).filter(Boolean)
+      return '<h3>'+part[0]+'</h3><ul class="hlist">'+part[1].map(function(s){ return typeof s==='string'?s:s[R.id]||R.id!=='china'&&s.other; }).filter(Boolean)
         .map(function(s){ return '<li>'+s+'</li>'; }).join('')+'</ul>';
     }).join('');
   });

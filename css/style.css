@@ -36,7 +36,7 @@ button { font-family:inherit; cursor:pointer; }
 #brand { display:flex; flex-direction:column; line-height:1.15; }
 #brand b { font-size:19px; letter-spacing:3px; color:var(--gold); }
 #brand span { font-size:10px; color:var(--txt-dim); letter-spacing:1px; }
-#datebox { display:flex; flex-direction:column; align-items:center; margin-inline-start:8px; min-width:0; }
+#datebox { display:flex; flex-direction:column; align-items:flex-start; margin-inline-start:8px; min-width:0; }      /* 靠起始边: 下行国名长短不一, 居中则年份会左右跳动 */
 #bigdate {
   font-size:26px; font-weight:700; color:var(--paper); letter-spacing:2px;
   font-variant-numeric:tabular-nums; text-shadow:0 0 18px rgba(201,162,39,.35);
@@ -74,15 +74,17 @@ select.tbtn { padding:7px 8px; }
    逐块半透明会把每条国界叠成深色重影, 整层合成一次则不会。 */
 #gpolity { opacity:.88; }
 #gborder { opacity:.55; }
-.polity { cursor:pointer; transition:filter .15s; }
+.polity { cursor:pointer; }
 circle.polity { pointer-events:all; r:calc(3.2px*var(--k)); stroke-width:calc(.8px*var(--k)); }          /* 圆点画在不响应鼠标的标注层里 */
-.polity:hover { filter:brightness(1.18); }
+.polity.lit { filter:brightness(1.18); }
 .polity-border { fill:none; stroke:#0a0804; stroke-width:1.1; }
 /* 疆界依据等级: A/B 实线, C 细线, D 虚线淡色 */
 .polity-border.gC { stroke-width:.6; }
 .polity-border.gD { stroke-dasharray:4 3; }
 .polity.gD { fill-opacity:.5; stroke-opacity:0; }
 .noptr { pointer-events:none; }
+/* 今日的主权争议: 浅色长虚线, 比 D 级的深色细虚线粗, 不随地图放大而变粗 */
+.dispute { fill:none; stroke:#fff1c4; stroke-width:1.7px; stroke-linecap:butt; vector-effect:non-scaling-stroke; }
 /* 图幅边框: 框外的底色、框内的淡影、内外两道线 */
 .margin { fill:#0d141a; fill-rule:evenodd; }
 .shade, .rim, .neat { fill:none; }
@@ -282,6 +284,8 @@ circle.polity { pointer-events:all; r:calc(3.2px*var(--k)); stroke-width:calc(.8
   background:repeating-linear-gradient(45deg,#C0392B 0 6px,#B7950B 6px 12px);
 }
 
+.dispute-demo { display:inline-block; width:40px; vertical-align:middle; border-top:2px dashed #fff1c4; }
+
 /* ---------- 响应式 ---------- */
 @media (max-width: 900px) {
   .panel { width:min(300px, 78vw); }
@@ -302,7 +306,7 @@ circle.polity { pointer-events:all; r:calc(3.2px*var(--k)); stroke-width:calc(.8
   .tbtn i { display:inline; }
   .tbtn { min-width:36px; height:34px; padding:0 8px; }
   select.tbtn { max-width:110px; padding:0 4px; }
-  #datebox { order:9; width:100%; margin:0; }
+  #datebox { order:9; width:100%; margin:0; align-items:center; }
   #loading { order:10; width:100%; text-align:center; }
   #eraline { max-width:100%; }
   .panel { top:104px; inset-inline-start:10px; width:min(330px, calc(100vw - 20px)); max-height:45vh; }
