@@ -6443,7 +6443,7 @@ I18N.add({names:{
 "Tanganyika":"Tanganjika",
 "Head of the military council":"Vorsitzender des Militärrats",
 "海南岛":"Hainan",
-"台湾岛":"Taiwan",
+"台湾岛":"Insel Taiwan",
 "澎湖群岛":"Penghu-Inseln",
 "金门":"Kinmen",
 "马祖列岛":"Matsu-Inseln",

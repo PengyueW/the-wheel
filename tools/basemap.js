@@ -66,6 +66,8 @@ execFileSync('node', [path.join(__dirname, 'islands.js'), region, folder], { std
 (0, eval)(fs.readFileSync(file, 'utf8'));
 const B = window.BASEMAP;
 const inside = ([x, y]) => x > box[0] && x < box[2] && y > box[1] && y < box[3];
-B.islands = B.islands.filter(i => i.id ? i.r.some(r => r.some(inside)) : i.r.some(r => km2(r) >= SMALL)).map(i => i.id ? i : { r: i.r.map(r => ring(r, TOL / 2)) }).filter(i => i.r.every(r => r.length > 2));
+B.islands = B.islands.filter(i => i.id ? i.r.some(r => r.some(inside)) : i.r.some(r => km2(r) >= SMALL))
+  // an islet that thinning leaves without an area goes, the rest of its island stays
+  .map(i => ({ ...i, r: (i.id ? i.r : i.r.map(r => ring(r, TOL / 2))).filter(r => r.length > 2) })).filter(i => i.r.length);
 save(B);
 console.log(`${region}: ${B.land.length} coast rings, ${B.islands.length} islands, ${B.rivers.length} rivers, ${B.lakes.length} lakes, ${Math.round(fs.statSync(file).size / 1000)} kB`);
