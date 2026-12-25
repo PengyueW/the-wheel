@@ -24,11 +24,11 @@ exports.load = () => {
   return { root, REGION, BASEMAP, ISLANDS, POLITIES, EMPERORS, SOURCES, engine, dates, at };
 };
 
-// Runs work(job) for every job in up to 4 threads; results come back in the order of the jobs.
+// Runs work(job) for every job in up to 4 threads (or WHEEL_THREADS); results come back in the order of the jobs.
 // Call it at the top level of a script: the threads run the same file again.
 exports.spread = async (jobs, work) => {
   if (!isMainThread) { parentPort.postMessage(workerData.map(([i, job]) => [i, work(job)])); return new Promise(() => {}); }
-  const n = Math.min(4, Math.max(1, os.cpus().length - 1)), out = [];
+  const n = Number(process.env.WHEEL_THREADS) || Math.min(4, Math.max(1, os.cpus().length - 1)), out = [];
   await Promise.all(Array.from({ length: n }, (_, k) => new Promise((done, fail) => {
     const w = new Worker(process.argv[1], { argv: process.argv.slice(2), workerData: jobs.map((j, i) => [i, j]).filter(([i]) => i % n === k) });
     w.on('message', r => { r.forEach(([i, v]) => { out[i] = v; }); done(); });
