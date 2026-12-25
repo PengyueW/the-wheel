@@ -34,7 +34,7 @@ I18N.add({names:{
 "french-first-republic":["Primera República Francesa"],
 "french-india":["India francesa"],
 "french-indochina":["Indochina francesa"],
-"french-second-republic":["Segunda República francesa"],
+"french-second-republic":["Segunda República Francesa","Francia"],
 "funan":["Reino de Funan"],
 "gauda-kingdom":["Reino de Gauda"],
 "golconda-sultanate":["Sultanato de Golconda"],
