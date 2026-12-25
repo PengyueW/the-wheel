@@ -413,7 +413,7 @@ function refineItems(items, cellsOnly){
   items.forEach(function(it){
     var to=(it.p.cut||[]).concat(it.fr.cut||[]);
     items.forEach(function(o,ix){
-      if(to.indexOf(o.p.id)<0||(R.seam.striped&&o.fr.ov)) return;      // seam.striped: 不让与 ov 帧 (它不占地, 仍叠成条纹)
+      if(o===it||to.indexOf(o.p.id)<0||(R.seam.striped&&o.fr.ov)) return;      // seam.striped: 不让与 ov 帧 (它不占地, 仍叠成条纹)
       if(full.indexOf(it.mask)>=0) it.mask=new Uint8Array(it.mask);
       it.cells=it.cells.filter(function(cc){ if(full[ix][cc]) it.mask[cc]=0; return !full[ix][cc]; });
     });

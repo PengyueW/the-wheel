@@ -354,7 +354,7 @@ A({id:'gallic-empire',c:'#a8743a',n:'Gallic Empire',abbr:'Gallic Empire',f:260.5
 A({id:'carausian-britain',c:'#925bb9',n:'Britain under Carausius and Allectus',abbr:'Carausius',f:286.9,t:296.5,cap:'London',fdr:'Carausius, commander of the Channel fleet, 286',lr:'Constantius recovered Britain in 296; Allectus fell in battle',note:'An admiral accused of keeping the loot of pirates made himself emperor in Britain. His finance minister Allectus murdered him in 293.',srcs:[203],
  frames:R(286.9,'C',[203],[[293.5,'britannia normandy belgica_n','Britain and the coast of Gaul around Boulogne and Rouen'],[296.5,'britannia','Constantius took Boulogne in 293']])});
 A({id:'western-roman-empire',c:'#b5654f',n:'Western Roman Empire',abbr:'W. Rome',f:395.05,t:480.35,cap:'Milan; Ravenna from 402',fdr:'Honorius, younger son of Theodosius I, 395',lr:'Odoacer deposed Romulus Augustulus on 4 September 476; Julius Nepos kept the title in Dalmatia until his murder in 480',note:'Goths sacked Rome in 410 and Vandals in 455. Province after province went to peoples who had come as allies or invaders, and the loss of Africa in 439 cut off its grain and taxes.',srcs:[204],
- cut:['altava','aures-kingdom','ouarsenis','brythons'],
+ cut:['aures-kingdom','ouarsenis','brythons'],
  frames:R(395.05,'C',[204],[
   [409.8,'britannia hispania baleares gallia -batavia italy sicily isles danubia liburnia dalmatia maghreb -syrtis','After the division of 395'],
   [413,'+-britannia -lusitania -baetica -galicia_ast','Usurpers and invaders: Vandals, Suebi and Alans entered Spain in 409; Britain was left to itself about 410'],
@@ -429,7 +429,7 @@ var CUL='Unknown (an archaeological culture)', SITES='Searched: Wikipedia articl
 // where two cultures overlap in time, the one named first gives way to those in the list
 var YIELD={'starcevo':['vinca','linear-pottery','cardial'],'karanovo':['vinca'],'vinca':['gumelnita'],'gumelnita':['varna'],'linear-pottery':['cucuteni-trypillia','vinca'],'cardial':['starcevo'],'ertebolle':['funnelbeaker'],
   'chasseen':['rossen'],'narva':['corded-ware'],'scandinavian-hunters':['corded-ware','funnelbeaker','pitted-ware','nordic-bronze-age','narva'],'globular-amphora':['corded-ware','cucuteni-trypillia','funnelbeaker'],'cucuteni-trypillia':['yamnaya'],
-  'maykop':['yamnaya'],'baden':['yamnaya','corded-ware','funnelbeaker'],'funnelbeaker':['corded-ware','pitted-ware'],'corded-ware':['bell-beaker','pitted-ware','fatyanovo'],'british-neolithic':['bell-beaker'],'fatyanovo':['sintashta'],'sintashta':['srubnaya'],'catacomb':['srubnaya'],
+  'baden':['yamnaya','corded-ware','funnelbeaker'],'funnelbeaker':['corded-ware','pitted-ware'],'corded-ware':['bell-beaker','pitted-ware','fatyanovo'],'british-neolithic':['bell-beaker'],'fatyanovo':['sintashta'],'sintashta':['srubnaya'],'catacomb':['srubnaya'],
   'bell-beaker':['unetice','vila-nova','los-millares','italian-bronze-age','el-argar','iberian-bronze-age','irish-bronze-age','wessex-culture','carpathian-bronze','nuragic-civilisation'],'balkan-bronze-age':['yamnaya','baden','carpathian-bronze'],'unetice':['nordic-bronze-age'],'irish-bronze-age':['wessex-culture'],
   'urnfield':['hallstatt','lusatian-culture','thracians','ligures','italian-bronze-age'],'hallstatt':['lusatian-culture','raeti'],'yamnaya':['maykop'],'dimini':['early-aegean']};
 // an archaeological culture: colour, id, name, short name, dates, grade, source, shapes [until, districts], main sites, end, note
@@ -498,7 +498,7 @@ C('#5bb5b9','villanova','Villanovan culture','Villanova',-900,-720,'C',217,[[-72
 A({id:'greek-dark-ages',n:'Greece after the palaces',abbr:'Early Iron Age',tp:'p',f:-1100,t:-800,cap:'Lefkandi, Athens, Argos',fdr:'Unknown; villages under local chiefs',lr:'City-states, the alphabet and colonies overseas appear from about 800 BCE',note:'Writing was forgotten and villages were small, but iron came into use. At Lefkandi on Euboea a chief was buried under a hall 45 metres long, with a woman wearing gold and four horses.',srcs:[230],
  frames:[F(-1100,-800,'C',[230],'hellas aegean crete mac_w mac_c chalcidice')]});
 A({id:'greek-city-states',n:'Other Greek cities',abbr:'Greek cities',f:-800,t:-66.5,cap:'None; hundreds of cities, each a state of its own',fdr:'Each city honoured its own founder',lr:'Under Macedonian and then Roman rule; Corinth was destroyed in 146 BCE',note:'More than a thousand cities shared a language, gods and games but no government. The first Olympic Games are dated to 776 BCE. Athens, Sparta, Corinth, Thebes, Syracuse and others are drawn on their own.',srcs:[230],
- cut:['achaemenid-empire','ptolemaic-kingdom','carthage','roman-republic','macedonian-empire','epirus','aetolian-league','cimmerian-bosporus'],
+ cut:['achaemenid-empire','ptolemaic-kingdom','carthage','roman-republic','epirus','aetolian-league','cimmerian-bosporus'],
  frames:R(-800,'C',[230],[
   [-730,'aetolia phocis euboea achaea elis arcadia messenia thessaly naxos chios lesbos rhodes thasos limnos crete athos'],
   [-600,'aetolia phocis euboea achaea elis arcadia thessaly naxos chios lesbos rhodes thasos limnos crete athos chalcidice akragas sic_ne bruttium','Settlements in Sicily and southern Italy from about 735 BCE'],
@@ -723,7 +723,7 @@ A({id:'illyrians',c:'#967d40',n:'Illyrians',abbr:'Illyrians',f:-1100,t:-33,cap:'
 A({id:'dardanians',c:'#5bb9b9',n:'Dardanian kingdom',abbr:'Dardania',f:-1100,t:-28,cap:'Damastion, Scupi (sites and dates uncertain)',fdr:'Unknown; Longarus is an early king known by name',lr:'Conquered by Rome in the wars of 75-28 BCE',note:'The people between the Morava and the Vardar, in today\'s Kosovo and around it, were dangerous neighbours of Macedon for two hundred years.',srcs:[240],
  cut:['macedonian-empire','scordisci'],frames:R(-1100,'C',[240],[[-28,'dardania']])});
 A({id:'pannonians',c:'#81376b',n:'Pannonians',abbr:'Pannonians',f:-450,t:-9,cap:'None',fdr:'Unknown',lr:'Conquered by Octavian from 35 BCE and by Tiberius in 12-9 BCE; a revolt followed in 6-9 CE',note:'Tribes on the Drava and Sava, related to the Illyrians by most accounts and mixed with Celts.',srcs:[240],
- cut:['la-tene','scordisci','roman-republic'],frames:R(-450,'C',[240],[[-35,'savia pann_inf sirmium pann_sup'],[-9,'pann_inf sirmium pann_sup']])});
+ cut:['scordisci','roman-republic'],frames:R(-450,'C',[240],[[-35,'savia pann_inf sirmium pann_sup'],[-9,'pann_inf sirmium pann_sup']])});
 
 A({id:'colchis',n:'Colchis',abbr:'Colchis',f:-600,t:-63,cap:'Phasis, Vani (Aia in legend)',fdr:'By legend King Aeetes, keeper of the Golden Fleece',lr:'Part of Pontus from about 110 BCE; Pompey marched through in 65 BCE',note:'The land where the Argonauts of Greek legend sought the Golden Fleece. Gold was washed from its rivers. Greek trading towns such as Phasis and Dioscurias lined the coast.',srcs:[229],
  frames:[F(-600,-63,'C',[229],'colchis abasgia')]});
