@@ -277,5 +277,245 @@ EMPERORS.push(
   {y:"duchy-of-holstein",n:"Frederick VI",t:"Frederick VI",b:1768.075,d:1839.922,rf:1815.44,rt:1839.922,note:"King of Denmark, duke of Holstein."},
   {y:"duchy-of-holstein",n:"Christian VIII",t:"Christian VIII",b:1786.714,d:1848.053,rf:1839.922,rt:1848.053,note:"King of Denmark, duke of Holstein."},
   {y:"duchy-of-holstein",n:"Frederick VII",t:"Frederick VII",b:1808.763,d:1863.873,rf:1848.053,rt:1863.873,note:"King of Denmark, duke of Holstein."},
-  {y:"duchy-of-holstein",n:"Christian IX",t:"Christian IX",b:1818.267,d:1906.078,rf:1863.873,rt:1864.83,note:"King of Denmark; lost Holstein in the war of 1864."}
+  {y:"duchy-of-holstein",n:"Christian IX",t:"Christian IX",b:1818.267,d:1906.078,rf:1863.873,rt:1864.83,note:"King of Denmark; lost Holstein in the war of 1864."},
+// kingdom-of-sardinia
+  {y:"kingdom-of-sardinia",n:"Charles Emmanuel IV",t:"Charles Emmanuel IV",b:1751.393,d:1819.763,rf:1796.79,rt:1802.423,note:"Lost the mainland to the French in 1798 and kept only the island; abdicated and later became a Jesuit."},
+  {y:"kingdom-of-sardinia",n:"Victor Emmanuel I",t:"Victor Emmanuel I",b:1759.56,d:1824.026,rf:1802.423,rt:1821.193,note:"Returned to Turin in 1814; abdicated during the revolt of 1821."},
+  {y:"kingdom-of-sardinia",n:"Charles Felix",t:"Charles Felix",b:1765.262,d:1831.319,rf:1821.193,rt:1831.319,note:"Brother of the two kings before him."},
+  {y:"kingdom-of-sardinia",n:"Charles Albert",t:"Charles Albert",b:1798.752,d:1849.571,rf:1831.319,rt:1849.223,note:"Granted the constitution of 1848; abdicated after his defeat by Austria at Novara."},
+  {y:"kingdom-of-sardinia",n:"Victor Emmanuel II",t:"Victor Emmanuel II",b:1820.199,d:1878.023,rf:1849.223,rt:1861.21,note:"With his minister Cavour he united most of Italy; king of Italy from 1861."},
+// kingdom-of-italy
+  {y:"kingdom-of-italy",n:"Victor Emmanuel II",t:"Victor Emmanuel II",b:1820.199,d:1878.023,rf:1861.21,rt:1878.023,note:"First king of united Italy; Rome became the capital in 1871."},
+  {y:"kingdom-of-italy",n:"Umberto I",t:"Umberto I",b:1844.199,d:1900.574,rf:1878.023,rt:1900.574,note:"Joined the Triple Alliance with Germany and Austria-Hungary; shot by an anarchist at Monza."},
+  {y:"kingdom-of-italy",n:"Victor Emmanuel III",t:"Victor Emmanuel III",b:1869.862,d:1947.99,rf:1900.574,rt:1946.352,note:"King through both world wars and the Fascist years; abdicated in 1946."},
+// italian-republic-napoleonic
+  {y:"italian-republic-napoleonic",n:"Napoleon Bonaparte",t:"Napoleon Bonaparte",b:1769.621,d:1821.341,rf:1802.07,rt:1805.207,note:"President; Francesco Melzi d'Eril governed for him as vice president."},
+// kingdom-of-italy-napoleonic
+  {y:"kingdom-of-italy-napoleonic",n:"Napoleon I",t:"Napoleon I",b:1769.621,d:1821.341,rf:1805.207,rt:1814.275,note:"King of Italy; his stepson Eugène de Beauharnais governed as viceroy."},
+// kingdom-of-naples
+  {y:"kingdom-of-naples",n:"Ferdinand IV",t:"Ferdinand IV",b:1751.032,d:1825.01,rf:1799.448,rt:1806.242,note:"Restored after the Parthenopean Republic; fled to Sicily from Napoleon's army."},
+// kingdom-of-naples-napoleonic
+  {y:"kingdom-of-naples-napoleonic",n:"Joseph Bonaparte",t:"Joseph Bonaparte",b:1768.018,d:1844.571,rf:1806.242,rt:1808.429,note:"Elder brother of Napoleon, who then made him king of Spain."},
+  {y:"kingdom-of-naples-napoleonic",n:"Joachim Murat",t:"Joachim Murat",b:1767.229,d:1815.782,rf:1808.582,rt:1815.382,note:"Napoleon's cavalry general and brother-in-law; shot when he tried to win back the kingdom."},
+// kingdom-of-sicily-1806
+  {y:"kingdom-of-sicily-1806",n:"Ferdinand III",t:"Ferdinand III",b:1751.032,d:1825.01,rf:1806.24,rt:1815.39,note:"The Ferdinand IV of Naples; ruled only Sicily, under British protection."},
+// kingdom-of-the-two-sicilies
+  {y:"kingdom-of-the-two-sicilies",n:"Ferdinand I",t:"Ferdinand I",b:1751.032,d:1825.01,rf:1815.39,rt:1825.01,note:"Before Ferdinand IV of Naples and III of Sicily; joined the two kingdoms in 1816."},
+  {y:"kingdom-of-the-two-sicilies",n:"Francis I",t:"Francis I",b:1777.632,d:1830.853,rf:1825.01,rt:1830.853},
+  {y:"kingdom-of-the-two-sicilies",n:"Ferdinand II",t:"Ferdinand II",b:1810.032,d:1859.388,rf:1830.853,rt:1859.388,note:"Put down the revolution of 1848; called King Bomba for the shelling of Messina."},
+  {y:"kingdom-of-the-two-sicilies",n:"Francis II",t:"Francis II",b:1836.042,d:1894.988,rf:1859.388,rt:1861.119,note:"Last king; lost Naples to Garibaldi and held out in the fortress of Gaeta."},
+// kingdom-of-sicily-1848
+  {y:"kingdom-of-sicily-1848",n:"Ruggero Settimo",t:"Ruggero Settimo",b:1778.379,d:1863.36,rf:1848.032,rt:1849.368,note:"Head of the government of independent Sicily; went into exile on Malta when the Bourbons won."},
+// dictatorship-of-garibaldi
+  {y:"dictatorship-of-garibaldi",n:"Giuseppe Garibaldi",t:"Giuseppe Garibaldi",b:1807.505,d:1882.418,rf:1860.41,rt:1860.81,note:"Landed with his Thousand and ruled as dictator in the name of Victor Emmanuel II."},
+// papal-states
+  {y:"papal-states",n:"Pius VII",t:"Pius VII",b:1742.618,d:1823.634,rf:1800.199,rt:1823.634,note:"Signed the Concordat with Napoleon in 1801; a prisoner of the French from 1809 to 1814."},
+  {y:"papal-states",n:"Leo XII",t:"Leo XII",b:1760.585,d:1829.111,rf:1823.741,rt:1829.111},
+  {y:"papal-states",n:"Pius VIII",t:"Pius VIII",b:1761.886,d:1830.914,rf:1829.245,rt:1830.914},
+  {y:"papal-states",n:"Gregory XVI",t:"Gregory XVI",b:1765.714,d:1846.415,rf:1831.089,rt:1846.415,note:"Called in Austrian troops against the risings in his states."},
+  {y:"papal-states",n:"Pius IX",t:"Pius IX",b:1792.363,d:1878.103,rf:1846.456,rt:1870.72,note:"Longest-reigning elected pope; lost Rome to Italy in 1870 and lived on in the Vatican until 1878."},
+// roman-republic-1849
+  {y:"roman-republic-1849",n:"Giuseppe Mazzini, Carlo Armellini and Aurelio Saffi",t:"Giuseppe Mazzini, Carlo Armellini and Aurelio Saffi",rf:1849.24,rt:1849.497,note:"Triumvirate that governed the republic while the French besieged Rome."},
+// republic-of-san-marco
+  {y:"republic-of-san-marco",n:"Daniele Manin",t:"Daniele Manin",b:1804.363,d:1857.725,rf:1848.22,rt:1849.64,note:"Led Venice against Austria; went into exile in Paris."},
+// grand-duchy-of-tuscany
+  {y:"grand-duchy-of-tuscany",n:"Ferdinand III",t:"Ferdinand III",b:1769.344,d:1824.462,rf:1790.555,rt:1801.218,note:"Driven out by the French; later ruler of Salzburg and Wuerzburg."},
+  {y:"grand-duchy-of-tuscany",n:"Ferdinand III",t:"Ferdinand III",b:1769.344,d:1824.462,rf:1814.319,rt:1824.462,note:"Restored."},
+  {y:"grand-duchy-of-tuscany",n:"Leopold II",t:"Leopold II",b:1797.755,d:1870.078,rf:1824.462,rt:1859.552,note:"Granted a constitution in 1848; left Florence in 1859 and abdicated."},
+  {y:"grand-duchy-of-tuscany",n:"Ferdinand IV",t:"Ferdinand IV",b:1835.44,d:1908.045,rf:1859.552,rt:1859.94,note:"Never reigned in fact; the land voted to join Sardinia."},
+// kingdom-of-etruria
+  {y:"kingdom-of-etruria",n:"Louis I",t:"Louis I",b:1773.508,d:1803.401,rf:1801.218,rt:1803.401,note:"Son of the duke of Parma; given Tuscany by treaty."},
+  {y:"kingdom-of-etruria",n:"Charles Louis",t:"Charles Louis",b:1799.974,d:1883.289,rf:1803.401,rt:1807.941,note:"A child; his mother Maria Luisa was regent. Later duke of Lucca and of Parma."},
+// duchy-of-parma-and-piacenza
+  {y:"duchy-of-parma-and-piacenza",n:"Marie Louise",t:"Marie Louise",b:1791.947,d:1847.96,rf:1814.275,rt:1847.96,note:"Second wife of Napoleon and daughter of Francis I of Austria."},
+  {y:"duchy-of-parma-and-piacenza",n:"Charles II",t:"Charles II",b:1799.974,d:1883.289,rf:1847.96,rt:1849.374,note:"Before duke of Lucca; abdicated for his son."},
+  {y:"duchy-of-parma-and-piacenza",n:"Charles III",t:"Charles III",b:1823.037,d:1854.234,rf:1849.374,rt:1854.234,note:"Assassinated."},
+  {y:"duchy-of-parma-and-piacenza",n:"Robert I",t:"Robert I",b:1848.519,d:1907.875,rf:1854.234,rt:1859.437,note:"A child; his mother Louise Marie was regent. Father of Zita, the last empress of Austria."},
+// duchy-of-modena-and-reggio
+  {y:"duchy-of-modena-and-reggio",n:"Francis IV",t:"Francis IV",b:1779.763,d:1846.056,rf:1814.533,rt:1846.056},
+  {y:"duchy-of-modena-and-reggio",n:"Francis V",t:"Francis V",b:1819.415,d:1875.886,rf:1846.056,rt:1859.442,note:"Last duke."},
+// principality-of-lucca-and-piombino
+  {y:"principality-of-lucca-and-piombino",n:"Elisa Bonaparte and Felice Baciocchi",t:"Elisa Bonaparte and Felice Baciocchi",rf:1805.478,rt:1814.21,note:"Sister of Napoleon and her husband; Elisa was also grand duchess of Tuscany from 1809."},
+// duchy-of-lucca
+  {y:"duchy-of-lucca",n:"Maria Luisa",t:"Maria Luisa",b:1782.511,d:1824.196,rf:1817.892,rt:1824.196,note:"Before queen and regent of Etruria."},
+  {y:"duchy-of-lucca",n:"Charles Louis",t:"Charles Louis",b:1799.974,d:1883.289,rf:1824.196,rt:1847.758,note:"Gave Lucca to Tuscany in 1847 and became duke of Parma."},
+// ligurian-republic
+  {y:"ligurian-republic",n:"Girolamo Luigi Durazzo",t:"Girolamo Luigi Durazzo",rf:1802,rt:1805.42,note:"Doge, named under the constitution of 1802, which Napoleon imposed."},
+// united-provinces-of-central-italy
+  {y:"united-provinces-of-central-italy",n:"Carlo Bon Compagni di Mombello",t:"Carlo Bon Compagni di Mombello",b:1804.563,d:1880.952,rf:1859.94,rt:1860.22,note:"Regent until the lands joined Sardinia."},
+// parthenopean-republic
+  {y:"parthenopean-republic",n:"Carlo Lauberg, then Ignazio Ciaia",t:"Carlo Lauberg, then Ignazio Ciaia",rf:1799.06,rt:1799.45,note:"Directors of the republic, one after the other."},
+// republic-of-genoa
+  {y:"republic-of-genoa",n:"Alerame Maria Pallavicini",t:"Alerame Maria Pallavicini",rf:1789.577,rt:1791.577},
+  {y:"republic-of-genoa",n:"Michelangelo Cambiaso",t:"Michelangelo Cambiaso",rf:1791.673,rt:1793.673},
+  {y:"republic-of-genoa",n:"Giuseppe Maria Doria",t:"Giuseppe Maria Doria",rf:1793.708,rt:1795.708},
+  {y:"republic-of-genoa",n:"Giacomo Maria Brignole",t:"Giacomo Maria Brignole",rf:1795.878,rt:1797.45,note:"Last doge of the old republic."},
+// eguo
+  {y:"eguo",n:"Paul I",t:"Paul I",b:1754.749,d:1801.223,rf:1796.878,rt:1801.223,note:"Son of Catherine II; murdered in his palace by a band of dismissed officers."},
+  {y:"eguo",n:"Alexander I",t:"Alexander I",b:1777.977,d:1825.916,rf:1801.223,rt:1825.916,note:"Defeated Napoleon's invasion of 1812; won Finland and much of Poland."},
+  {y:"eguo",n:"Nicholas I",t:"Nicholas I",b:1796.511,d:1855.166,rf:1825.916,rt:1855.166,note:"Crushed the Decembrist revolt; died during the Crimean War."},
+  {y:"eguo",n:"Alexander II",t:"Alexander II",b:1818.325,d:1881.196,rf:1855.166,rt:1881.196,note:"Freed the serfs in 1861; killed by a bomb in Saint Petersburg."},
+  {y:"eguo",n:"Alexander III",t:"Alexander III",b:1845.188,d:1894.834,rf:1881.196,rt:1894.834,note:"Reversed some of his father's reforms; allied Russia with France."},
+  {y:"eguo",n:"Nicholas II",t:"Nicholas II",b:1868.377,d:1918.541,rf:1894.834,rt:1917.201,note:"Last emperor; abdicated in the revolution of 1917 and was shot with his family in 1918."},
+// grand-duchy-of-finland
+  {y:"grand-duchy-of-finland",n:"Alexander I",t:"Alexander I",b:1777.977,d:1825.916,rf:1809.71,rt:1825.916,note:"Emperor of Russia; grand duke of Finland."},
+  {y:"grand-duchy-of-finland",n:"Nicholas I",t:"Nicholas I",b:1796.511,d:1855.166,rf:1825.916,rt:1855.166,note:"Emperor of Russia; grand duke of Finland."},
+  {y:"grand-duchy-of-finland",n:"Alexander II",t:"Alexander II",b:1818.325,d:1881.196,rf:1855.166,rt:1881.196,note:"Emperor of Russia; had the Finnish Diet meet again in 1863."},
+  {y:"grand-duchy-of-finland",n:"Alexander III",t:"Alexander III",b:1845.188,d:1894.834,rf:1881.196,rt:1894.834,note:"Emperor of Russia; grand duke of Finland."},
+  {y:"grand-duchy-of-finland",n:"Nicholas II",t:"Nicholas II",b:1868.377,d:1918.541,rf:1894.834,rt:1917.201,note:"Emperor of Russia; grand duke of Finland."},
+// congress-poland
+  {y:"congress-poland",n:"Alexander I",t:"Alexander I",b:1777.977,d:1825.916,rf:1815.44,rt:1825.916,note:"Emperor of Russia; king of Poland."},
+  {y:"congress-poland",n:"Nicholas I",t:"Nicholas I",b:1796.511,d:1855.166,rf:1825.916,rt:1832.23,note:"Emperor of Russia; deposed by the Polish parliament in 1831, he crushed the rising."},
+// duchy-of-warsaw
+  {y:"duchy-of-warsaw",n:"Frederick Augustus I",t:"Frederick Augustus I",b:1750.977,d:1827.341,rf:1807.519,rt:1815.388,note:"King of Saxony; made duke by Napoleon."},
+// denmark-norway
+  {y:"denmark-norway",n:"Frederick VI",t:"Frederick VI",b:1768.075,d:1839.922,rf:1808.196,rt:1814.04,note:"Governed for his father Christian VII from 1784; lost Norway in 1814."},
+// denmark
+  {y:"denmark",n:"Frederick VI",t:"Frederick VI",b:1768.075,d:1839.922,rf:1814.04,rt:1839.922,note:"King since 1808."},
+  {y:"denmark",n:"Christian VIII",t:"Christian VIII",b:1786.714,d:1848.053,rf:1839.922,rt:1848.053,note:"Before, for some months of 1814, king of Norway."},
+  {y:"denmark",n:"Frederick VII",t:"Frederick VII",b:1808.763,d:1863.873,rf:1848.053,rt:1863.873,note:"Signed the constitution of 1849; last king of the older branch of the House of Oldenburg."},
+  {y:"denmark",n:"Christian IX",t:"Christian IX",b:1818.267,d:1906.078,rf:1863.873,rt:1906.078,note:"Lost Schleswig and Holstein in 1864; called the father-in-law of Europe."},
+  {y:"denmark",n:"Frederick VIII",t:"Frederick VIII",b:1843.421,d:1912.366,rf:1906.078,rt:1912.366},
+  {y:"denmark",n:"Christian X",t:"Christian X",b:1870.736,d:1947.3,rf:1912.366,rt:1947.3,note:"King through both world wars."},
+// kingdom-of-norway
+  {y:"kingdom-of-norway",n:"Christian Frederick",t:"Christian Frederick",b:1786.714,d:1848.053,rf:1814.374,rt:1814.774,note:"Danish prince, elected king of independent Norway; later Christian VIII of Denmark."},
+  {y:"kingdom-of-norway",n:"Charles II",t:"Charles II",b:1748.766,d:1818.097,rf:1814.842,rt:1818.097,note:"Charles XIII of Sweden; first king of the union of the two countries."},
+  {y:"kingdom-of-norway",n:"Charles III John",t:"Charles III John",b:1763.07,d:1844.182,rf:1818.097,rt:1844.182,note:"Charles XIV John of Sweden, once a marshal of Napoleon."},
+  {y:"kingdom-of-norway",n:"Oscar I",t:"Oscar I",b:1799.505,d:1859.516,rf:1844.182,rt:1859.516,note:"Also king of Sweden."},
+  {y:"kingdom-of-norway",n:"Charles IV",t:"Charles IV",b:1826.336,d:1872.714,rf:1859.516,rt:1872.714,note:"Charles XV of Sweden."},
+  {y:"kingdom-of-norway",n:"Oscar II",t:"Oscar II",b:1829.056,d:1907.936,rf:1872.714,rt:1905.432,note:"Also king of Sweden; Norway ended the union in 1905."},
+  {y:"kingdom-of-norway",n:"Haakon VII",t:"Haakon VII",b:1872.588,d:1957.722,rf:1905.881,rt:1957.722,note:"Danish prince, chosen after a vote of the people; in exile in London from 1940 to 1945."},
+// kingdom-of-sweden
+  {y:"kingdom-of-sweden",n:"Gustav IV Adolf",t:"Gustav IV Adolf",b:1778.834,d:1837.103,rf:1792.24,rt:1809.24,note:"Lost Finland to Russia and was deposed in a coup in 1809."},
+  {y:"kingdom-of-sweden",n:"Charles XIII",t:"Charles XIII",b:1748.766,d:1818.097,rf:1809.429,rt:1818.097,note:"Regent for his nephew Gustav IV Adolf before; king of Norway as well from 1814."},
+  {y:"kingdom-of-sweden",n:"Charles XIV John",t:"Charles XIV John",b:1763.07,d:1844.182,rf:1818.097,rt:1844.182,note:"Jean Bernadotte, a marshal of Napoleon chosen as heir in 1810; founder of the present dynasty."},
+  {y:"kingdom-of-sweden",n:"Oscar I",t:"Oscar I",b:1799.505,d:1859.516,rf:1844.182,rt:1859.516,note:"Son of Charles XIV John."},
+  {y:"kingdom-of-sweden",n:"Charles XV",t:"Charles XV",b:1826.336,d:1872.714,rf:1859.516,rt:1872.714,note:"The parliament was reformed in 1866 in his reign."},
+  {y:"kingdom-of-sweden",n:"Oscar II",t:"Oscar II",b:1829.056,d:1907.936,rf:1872.714,rt:1907.936,note:"Lost Norway in 1905."},
+  {y:"kingdom-of-sweden",n:"Gustaf V",t:"Gustaf V",b:1858.456,d:1950.826,rf:1907.936,rt:1950.826,note:"In 1914 his Courtyard Speech brought down the Liberal government."},
+// principality-of-wallachia
+  {y:"principality-of-wallachia",n:"Mihai Suțu",t:"Mihai Suțu",rf:1791.201,rt:1793.026},
+  {y:"principality-of-wallachia",n:"Alexander Mourouzis",t:"Alexander Mourouzis",rf:1793.026,rt:1796.621},
+  {y:"principality-of-wallachia",n:"Alexander Ypsilantis",t:"Alexander Ypsilantis",b:1726,d:1807.034,rf:1796.621,rt:1797.873,note:"Second reign."},
+  {y:"principality-of-wallachia",n:"Constantine Hangerli",t:"Constantine Hangerli",b:1760,d:1799.133,rf:1797.873,rt:1799.04},
+  {y:"principality-of-wallachia",n:"Alexander Mourouzis",t:"Alexander Mourouzis",rf:1799.201,rt:1801.771,note:"Second reign."},
+  {y:"principality-of-wallachia",n:"Mihai Suțu",t:"Mihai Suțu",rf:1801.771,rt:1802.388,note:"Again."},
+  {y:"principality-of-wallachia",n:"Constantine Ypsilantis",t:"Constantine Ypsilantis",b:1760,d:1816.478,rf:1802.667,rt:1806.621},
+  {y:"principality-of-wallachia",n:"Ioan Caragea",t:"Ioan Caragea",b:1754,d:1844.988,rf:1812.653,rt:1818.777,note:"Later took part in the Greek War of Independence."},
+  {y:"principality-of-wallachia",n:"Alexandros Soutzos",t:"Alexandros Soutzos",b:1758,d:1821.051,rf:1818.878,rt:1821.051},
+  {y:"principality-of-wallachia",n:"Tudor Vladimirescu",t:"Tudor Vladimirescu",b:1780,d:1821.432,rf:1821.218,rt:1821.453,note:"Leader of the rising of 1821; held Bucharest."},
+  {y:"principality-of-wallachia",n:"Grigore IV Ghica",t:"Grigore IV Ghica",rf:1822.495,rt:1828.325},
+  {y:"principality-of-wallachia",n:"Alexandru II Ghica",t:"Alexandru II Ghica",b:1796.33,d:1862.04,rf:1834.286,rt:1842.766},
+  {y:"principality-of-wallachia",n:"Gheorghe Bibescu",t:"Gheorghe Bibescu",b:1804.316,d:1873.415,rf:1843.001,rt:1848.481,note:"Fell in the revolution of 1848."},
+  {y:"principality-of-wallachia",n:"Barbu Știrbei",t:"Barbu Știrbei",b:1799.626,d:1869.281,rf:1849.453,rt:1853.826,note:"Brother of Gheorghe Bibescu."},
+  {y:"principality-of-wallachia",n:"Barbu Știrbei",t:"Barbu Știrbei",b:1799.626,d:1869.281,rf:1854.76,rt:1856.481,note:"Restored."},
+  {y:"principality-of-wallachia",n:"Alexandru II Ghica",t:"Alexandru II Ghica",b:1796.33,d:1862.04,rf:1856.536,rt:1858,note:"Governed as caimacam, a deputy of the prince."},
+// principality-of-moldavia
+  {y:"principality-of-moldavia",n:"Alexander Mourouzis",t:"Alexander Mourouzis",rf:1792.201,rt:1793.026},
+  {y:"principality-of-moldavia",n:"Mihai Suțu",t:"Mihai Suțu",rf:1793.026,rt:1795.341},
+  {y:"principality-of-moldavia",n:"Alexandru Callimachi",t:"Alexandru Callimachi",b:1737,d:1821.947,rf:1795.344,rt:1799.21},
+  {y:"principality-of-moldavia",n:"Constantine Ypsilantis",t:"Constantine Ypsilantis",b:1760,d:1816.478,rf:1799.21,rt:1801.505},
+  {y:"principality-of-moldavia",n:"Alexandros Soutzos",t:"Alexandros Soutzos",b:1758,d:1821.051,rf:1801.522,rt:1802.749},
+  {y:"principality-of-moldavia",n:"Alexander Mourouzis",t:"Alexander Mourouzis",rf:1802.758,rt:1806.621,note:"Second reign."},
+  {y:"principality-of-moldavia",n:"Scarlat Callimachi",t:"Scarlat Callimachi",b:1773,rf:1812.711,rt:1819.445,note:"Had reigned briefly before, from 1806."},
+  {y:"principality-of-moldavia",n:"Michael Soutzos",t:"Michael Soutzos",rf:1819.445,rt:1821.24},
+  {y:"principality-of-moldavia",n:"Ioan Sturdza",t:"Ioan Sturdza",b:1762,d:1842.089,rf:1822.47,rt:1828.341},
+  {y:"principality-of-moldavia",n:"Mihail Sturdza",t:"Mihail Sturdza",b:1794.341,d:1884.349,rf:1834.286,rt:1849.453},
+  {y:"principality-of-moldavia",n:"Grigore Alexandru Ghica",t:"Grigore Alexandru Ghica",d:1857.645,rf:1849.785,rt:1853.453},
+  {y:"principality-of-moldavia",n:"Grigore Alexandru Ghica",t:"Grigore Alexandru Ghica",d:1857.645,rf:1854.829,rt:1856.421,note:"Restored."},
+  {y:"principality-of-moldavia",n:"Teodor Balș",t:"Teodor Balș",b:1805.621,d:1857.163,rf:1856.536,rt:1857.163,note:"Governed as caimacam, a deputy of the prince."},
+  {y:"principality-of-moldavia",n:"Nicolae Vogoride",t:"Nicolae Vogoride",b:1820,d:1863.278,rf:1857.201,rt:1858,note:"Governed as caimacam, a deputy of the prince."},
+// united-principalities-of-moldavia-and-wallachia
+  {y:"united-principalities-of-moldavia-and-wallachia",n:"Alexandru Ioan Cuza",t:"Alexandru Ioan Cuza",b:1820.215,d:1873.368,rf:1859.07,rt:1866.147,note:"Elected prince in both lands and so joined them; carried out a land reform; forced out in 1866."},
+  {y:"united-principalities-of-moldavia-and-wallachia",n:"Carol I",t:"Carol I",b:1839.3,d:1914.774,rf:1866.3,rt:1881.2,note:"A Hohenzollern; Romania won its independence in his war of 1877 and 1878."},
+// kingdom-of-romania
+  {y:"kingdom-of-romania",n:"Carol I",t:"Carol I",b:1839.3,d:1914.774,rf:1881.2,rt:1914.774,note:"First king of Romania."},
+// principality-of-bulgaria
+  {y:"principality-of-bulgaria",n:"Alexander of Battenberg",t:"Alexander of Battenberg",b:1857.259,d:1893.878,rf:1879.325,rt:1886.684,note:"First prince; united the country with Eastern Rumelia in 1885; forced to abdicate."},
+  {y:"principality-of-bulgaria",n:"Ferdinand I",t:"Ferdinand I",b:1861.155,d:1948.692,rf:1887.514,rt:1908.76,note:"Declared Bulgaria fully independent in 1908."},
+// kingdom-of-bulgaria
+  {y:"kingdom-of-bulgaria",n:"Ferdinand I",t:"Ferdinand I",b:1861.155,d:1948.692,rf:1908.76,rt:1918.755,note:"Tsar; abdicated after the defeat of 1918."},
+// eastern-rumelia
+  {y:"eastern-rumelia",n:"Alexander Bogoridi",t:"Alexander Bogoridi",b:1822.259,d:1910.541,rf:1879.371,rt:1884.371,note:"Governor-general under the sultan."},
+  {y:"eastern-rumelia",n:"Gavril Krastevich",t:"Gavril Krastevich",b:1817.259,d:1898.884,rf:1884.371,rt:1885.68,note:"Governor-general."},
+// first-hellenic-republic
+  {y:"first-hellenic-republic",n:"Alexandros Mavrokordatos",t:"Alexandros Mavrokordatos",b:1791,d:1865,rf:1822.04,rt:1823.316,note:"President of the Executive."},
+  {y:"first-hellenic-republic",n:"Petros Mavromichalis",t:"Petros Mavromichalis",b:1765,d:1848,rf:1823.316,rt:1824.012,note:"President of the Executive; leader of the Mani."},
+  {y:"first-hellenic-republic",n:"Georgios Kountouriotis",t:"Georgios Kountouriotis",b:1782,d:1858,rf:1824.015,rt:1826.292,note:"President of the Executive."},
+  {y:"first-hellenic-republic",n:"Andreas Zaimis",t:"Andreas Zaimis",b:1791,d:1840,rf:1826.295,rt:1827.232,note:"President of the Governmental Commission."},
+  {y:"first-hellenic-republic",n:"Ioannis Kapodistrias",t:"Ioannis Kapodistrias",b:1776.111,d:1831.738,rf:1828.048,rt:1831.738,note:"Governor; before foreign minister of Russia; murdered."},
+  {y:"first-hellenic-republic",n:"Augustinos Kapodistrias",t:"Augustinos Kapodistrias",b:1778,d:1857,rf:1831.738,rt:1832.237,note:"Brother of Ioannis."},
+// kingdom-of-greece
+  {y:"kingdom-of-greece",n:"Otto",t:"Otto",b:1815.415,d:1867.566,rf:1832.6,rt:1862.81,note:"Bavarian prince; granted a constitution after the rising of 1843; deposed."},
+  {y:"kingdom-of-greece",n:"George I",t:"George I",b:1845.979,d:1913.21,rf:1863.242,rt:1913.21,note:"Danish prince; reigned almost 50 years; assassinated in Thessaloniki."},
+  {y:"kingdom-of-greece",n:"Constantine I",t:"Constantine I",b:1868.585,d:1923.029,rf:1913.21,rt:1917.442,note:"Led the army in the Balkan Wars; quarrelled with Venizelos over the First World War."},
+// revolutionary-serbia
+  {y:"revolutionary-serbia",n:"Karađorđe",t:"Karađorđe",b:1768.87,d:1817.563,rf:1804.122,rt:1813.755,note:"Leader of the First Serbian Uprising against the Ottomans."},
+// serbia-1805
+  {y:"serbia-1805",n:"Miloš Obrenović",t:"Miloš Obrenović",b:1780.21,d:1860.736,rf:1815.308,rt:1839.481,note:"Leader of the Second Serbian Uprising; prince from 1817."},
+  {y:"serbia-1805",n:"Milan Obrenović II",t:"Milan Obrenović II",b:1819.804,d:1839.516,rf:1839.481,rt:1839.516,note:"Died after two weeks."},
+  {y:"serbia-1805",n:"Mihailo Obrenović",t:"Mihailo Obrenović",b:1823.708,d:1868.44,rf:1839.516,rt:1842.703,note:"Overthrown."},
+  {y:"serbia-1805",n:"Alexander Karađorđević",t:"Alexander Karađorđević",b:1806.777,d:1885.336,rf:1842.703,rt:1858.977,note:"Son of Karađorđe."},
+  {y:"serbia-1805",n:"Miloš Obrenović",t:"Miloš Obrenović",b:1780.21,d:1860.736,rf:1858.977,rt:1860.736,note:"Restored."},
+  {y:"serbia-1805",n:"Mihailo Obrenović",t:"Mihailo Obrenović",b:1823.708,d:1868.44,rf:1860.736,rt:1868.44,note:"Restored. Assassinated."},
+  {y:"serbia-1805",n:"Milan I",t:"Milan I",b:1854.64,d:1901.114,rf:1868.44,rt:1882.18,note:"Serbia became independent in 1878 in his reign."},
+// serbia-1882
+  {y:"serbia-1882",n:"Milan I",t:"Milan I",b:1854.64,d:1901.114,rf:1882.18,rt:1889.177,note:"King from 1882; abdicated for his son."},
+  {y:"serbia-1882",n:"Alexander I",t:"Alexander I",b:1876.618,d:1903.442,rf:1889.177,rt:1903.442,note:"Murdered with his wife Draga by officers."},
+  {y:"serbia-1882",n:"Peter I",t:"Peter I",b:1844.525,d:1921.623,rf:1903.453,rt:1918.91,note:"Grandson of Karađorđe; then king of the Serbs, Croats and Slovenes."},
+// prince-bishopric-of-montenegro
+  {y:"prince-bishopric-of-montenegro",n:"Petar I Petrović-Njegoš",t:"Petar I Petrović-Njegoš",b:1748,d:1830.832,rf:1784,rt:1830.832,note:"Prince-bishop; saint of the Serbian Orthodox Church."},
+  {y:"prince-bishopric-of-montenegro",n:"Petar II Petrović-Njegoš",t:"Petar II Petrović-Njegoš",b:1813.867,d:1851.832,rf:1830.832,rt:1851.832,note:"Prince-bishop and poet, author of The Mountain Wreath."},
+  {y:"prince-bishopric-of-montenegro",n:"Danilo I",t:"Danilo I",b:1826.396,d:1860.615,rf:1851.832,rt:1852.2,note:"Gave up the office of bishop and became secular prince."},
+// principality-of-montenegro
+  {y:"principality-of-montenegro",n:"Danilo I",t:"Danilo I",b:1826.396,d:1860.615,rf:1852.2,rt:1860.615,note:"First secular prince."},
+  {y:"principality-of-montenegro",n:"Nicholas I",t:"Nicholas I",b:1841.766,d:1921.163,rf:1860.615,rt:1910.66,note:"King from 1910."},
+// kingdom-of-montenegro
+  {y:"kingdom-of-montenegro",n:"Nicholas I",t:"Nicholas I",b:1841.766,d:1921.163,rf:1910.66,rt:1918.9,note:"The only king; deposed in 1918."},
+// albania
+  {y:"albania",n:"Ismail Qemali",t:"Ismail Qemali",b:1844.042,d:1919.07,rf:1912.925,rt:1914.059,note:"Declared the independence of Albania; head of the provisional government."},
+  {y:"albania",n:"William",t:"William",b:1876.232,d:1945.295,rf:1914.141,rt:1914.673,note:"German prince of Wied; left the country after half a year."},
+// cretan-state
+  {y:"cretan-state",n:"George of Greece",t:"George of Greece",b:1869.478,d:1957.9,rf:1898.94,rt:1906.714,note:"High Commissioner; forced to resign."},
+  {y:"cretan-state",n:"Alexandros Zaimis",t:"Alexandros Zaimis",rf:1906.714,rt:1908.73,note:"High Commissioner; six times prime minister of Greece."},
+// kingdom-of-imereti
+  {y:"kingdom-of-imereti",n:"Solomon II",t:"Solomon II",b:1772,d:1815.103,rf:1789,rt:1810.17,note:"Last king; died in exile in Trebizond."},
+// principality-of-mingrelia
+  {y:"principality-of-mingrelia",n:"Manuchar II Dadiani",t:"Manuchar II Dadiani",rf:1791,rt:1793},
+  {y:"principality-of-mingrelia",n:"Tariel Dadiani",t:"Tariel Dadiani",rf:1793,rt:1794},
+  {y:"principality-of-mingrelia",n:"Grigol Dadiani",t:"Grigol Dadiani",b:1770,d:1804.81,rf:1794,rt:1804.81,note:"Restored. Lost the throne for a time in 1802."},
+  {y:"principality-of-mingrelia",n:"Levan V Dadiani",t:"Levan V Dadiani",b:1793,d:1846.577,rf:1804.81,rt:1846.577},
+  {y:"principality-of-mingrelia",n:"David Dadiani",t:"David Dadiani",b:1813.062,d:1853.662,rf:1846.577,rt:1853.662},
+  {y:"principality-of-mingrelia",n:"Niko I Dadiani",t:"Niko I Dadiani",rf:1853.662,rt:1867.04,note:"Last prince; deposed when Russia abolished the principality."},
+// principality-of-guria
+  {y:"principality-of-guria",n:"Vakhtang II Gurieli",t:"Vakhtang II Gurieli",rf:1792,rt:1797,note:"Deposed."},
+  {y:"principality-of-guria",n:"Kaikhosro IV Gurieli",t:"Kaikhosro IV Gurieli",d:1829,rf:1797,rt:1809,note:"Abdicated."},
+  {y:"principality-of-guria",n:"Mamia V Gurieli",t:"Mamia V Gurieli",b:1789,d:1826.889,rf:1809,rt:1826.889,note:"Accepted Russian rule over Guria in 1810."},
+  {y:"principality-of-guria",n:"David Gurieli",t:"David Gurieli",b:1818,d:1839.642,rf:1826.897,rt:1829,note:"A child under the regency of his mother Sophia; deposed."},
+// principality-of-abkhazia
+  {y:"principality-of-abkhazia",n:"Aslan-Bey Sharvashidze",t:"Aslan-Bey Sharvashidze",rf:1808,rt:1810},
+  {y:"principality-of-abkhazia",n:"Sefer Ali-Bey Sharvashidze",t:"Sefer Ali-Bey Sharvashidze",rf:1810,rt:1821,note:"His Christian name was Giorgi."},
+  {y:"principality-of-abkhazia",n:"Dmitry Sharvashidze",t:"Dmitry Sharvashidze",rf:1821,rt:1822},
+  {y:"principality-of-abkhazia",n:"Mikhail Sharvashidze",t:"Mikhail Sharvashidze",rf:1822,rt:1864,note:"Last prince."},
+// principality-of-svaneti
+  {y:"principality-of-svaneti",n:"Konstantine Dadeshkeliani",t:"Konstantine Dadeshkeliani",rf:1826,rt:1857,note:"Last prince."},
+// avar-khanate
+  {y:"avar-khanate",n:"Umma Khan V",t:"Umma Khan V",rf:1774,rt:1801.286},
+  {y:"avar-khanate",n:"Gebek Khan I",t:"Gebek Khan I",rf:1801.286,rt:1802.04,note:"Brother of Umma Khan."},
+  {y:"avar-khanate",n:"Sultan Ahmed Khan I",t:"Sultan Ahmed Khan I",rf:1802.04,rt:1823},
+  {y:"avar-khanate",n:"Abu Sultan Khan I",t:"Abu Sultan Khan I",rf:1823,rt:1834,note:"Bakhu Bike was regent."},
+  {y:"avar-khanate",n:"Sultan Ahmed Khan II",t:"Sultan Ahmed Khan II",rf:1834,rt:1836,note:"Under regents."},
+  {y:"avar-khanate",n:"Ahmad Khan",t:"Ahmad Khan",rf:1836,rt:1843,note:"Also ruler of the Mehtuli Khanate."},
+  {y:"avar-khanate",n:"Ibrahim Khan",t:"Ibrahim Khan",rf:1859,rt:1864},
+// gazikumukh-khanate
+  {y:"gazikumukh-khanate",n:"Surkhay II",t:"Surkhay II",d:1827,rf:1789,rt:1820,note:"Fled to Persia before the Russians."},
+  {y:"gazikumukh-khanate",n:"Aslan Khan",t:"Aslan Khan",rf:1820,rt:1836,note:"Major-general in the Russian army."},
+  {y:"gazikumukh-khanate",n:"Muhammad Mirza Khan",t:"Muhammad Mirza Khan",rf:1836,rt:1838},
+  {y:"gazikumukh-khanate",n:"Ummu Kulsum Beke",t:"Ummu Kulsum Beke",rf:1838,rt:1841,note:"Wife of Aslan Khan."},
+  {y:"gazikumukh-khanate",n:"Abdurahman Khan",t:"Abdurahman Khan",rf:1841,rt:1848},
+  {y:"gazikumukh-khanate",n:"Aglar Khan",t:"Aglar Khan",rf:1848,rt:1859},
+// caucasian-imamate
+  {y:"caucasian-imamate",n:"Ghazi Muhammad",t:"Ghazi Muhammad",b:1790,d:1832.826,rf:1828,rt:1832.826,note:"First imam; killed at Gimry."},
+  {y:"caucasian-imamate",n:"Hamzat Bek",t:"Hamzat Bek",b:1789,d:1834.749,rf:1832.826,rt:1834.749,note:"Assassinated in Khunzakh."},
+  {y:"caucasian-imamate",n:"Shamil",t:"Shamil",b:1797.484,d:1871.095,rf:1834.749,rt:1859.68,note:"Held out against Russia for 25 years; surrendered in 1859."}
 );
