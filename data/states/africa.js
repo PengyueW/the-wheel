@@ -1346,7 +1346,7 @@ yields("portuguese-republic",["belgian-congo", "british-africa", "french-africa"
 yields("ptolemaic-kingdom",["cyrenaica"]);
 yields("second-spanish-republic",["french-africa", "spanish-africa", "tangier-international-zone"]);
 yields("spanish-empire",["dutch-gold-coast", "kaabu", "portuguese-africa", "spanish-africa"]);
-yields("swedish-empire",["british-africa", "danish-gold-coast"]);
+// Sweden gives way to these in data/states/europe-6.js
 yields("umayyad-caliphate",["altava", "aures-kingdom", "barghawata-conference", "emirate-of-nekor", "fihrids", "garamantes"]);
 yields("united-states-of-america",["liberia-colony", "republic-of-maryland"]);
 // Grades. Outlines drawn by hand (ps) rest on towns, rivers and texts, not on a source that shows the line. So they count as D, except where

@@ -21,8 +21,8 @@ window.REGION = {
     'The Byzantine Empire is the eastern half of the Roman Empire. The map changes the name in January 395, when the Empire was divided for good; its people went on calling themselves Romans.'
   ],
   scripts: ['data/basemap/europe.js','data/islands.js','data/sources.js','data/world/index.js','js/world.js',
-    'data/sources/europe.js','data/sources/europe-2.js','data/sources/europe-3.js','data/sources/europe-4.js','data/sources/europe-5.js','data/sources/mideast.js','data/sources/mideast-2.js','data/sources/africa.js',
+    'data/sources/europe.js','data/sources/europe-2.js','data/sources/europe-3.js','data/sources/europe-4.js','data/sources/europe-6.js','data/sources/europe-5.js','data/sources/mideast.js','data/sources/mideast-2.js','data/sources/africa.js',
     'data/islands/europe.js','data/islands/mideast.js','data/islands/africa.js',
-    'data/states/europe.js','data/states/europe-2.js','data/states/europe-3.js','data/states/europe-4.js','data/states/europe-5.js','data/states/mideast.js','data/states/mideast-2.js','data/states/africa.js',
-    'data/rulers/europe.js','data/rulers/europe-2.js','data/rulers/europe-3.js','data/rulers/europe-4.js','data/rulers/europe-5.js','data/rulers/mideast.js','data/rulers/mideast-2.js','data/rulers/africa.js']
+    'data/states/europe.js','data/states/europe-2.js','data/states/europe-3.js','data/states/europe-4.js','data/states/europe-6.js','data/states/europe-5.js','data/states/mideast.js','data/states/mideast-2.js','data/states/africa.js',
+    'data/rulers/europe.js','data/rulers/europe-2.js','data/rulers/europe-3.js','data/rulers/europe-4.js','data/rulers/europe-6.js','data/rulers/europe-5.js','data/rulers/mideast.js','data/rulers/mideast-2.js','data/rulers/africa.js']
 };
