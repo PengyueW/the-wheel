@@ -494,4 +494,42 @@ A({id:'hungary',cap:'Budapest',srcs:[765,775],fdr:'Republic from 1 February 1946
  note:'The first republic gave way to the communist People’s Republic on 20 August 1949. Hungary joined NATO in 1999 and the European Union on 1 May 2004.'});
 A({id:'serbia-montenegro',cap:'Belgrade'});
 A({id:'republic-of-serbia',cap:'Belgrade'});
+// ---- 7 cards that were still missing (sources 776-778), and the end of the Fourth Republic on 4 October 1958
+A({id:'francoist-spain',cap:'Madrid',srcs:[776],fdr:'State of Francisco Franco, set up in the land his side held during the civil war and in control of all Spain from 1939',
+ lr:'Franco died on 20 November 1975 and Juan Carlos became King; the transition to democracy followed',
+ note:'A dictatorship with the Falange as the only legal party. Spain was declared a kingdom in 1947, but Franco named Juan Carlos of Bourbon as his heir only in 1969. It joined the United Nations in 1955 and opened up its economy from 1959.'});
+A({id:'hungary-1920',srcs:[776],lr:'Horthy was overthrown by German forces in October 1944; a republic followed the kingdom on 1 February 1946',
+ note:'A kingdom without a king: Miklós Horthy ruled it as regent. It sought to undo the Treaty of Trianon of 1920, which had cost it 72% of its territory, and fought on the side of the Axis. In 1944 large numbers of Hungarian Jews were deported.'});
+A({id:'tangier-international-zone',cap:'Tangier',srcs:[776],fdr:'Agreed in the Paris Convention of 1923, in force from 1 June 1925',lr:'Returned to Morocco by the protocol of 29 October 1956',
+ note:'City run by several European states, later with the United States, and the Sultan of Morocco. Spanish troops occupied it on 14 June 1940 and withdrew on 11 October 1945.'});
+A({id:'greenland',cap:'Godthåb (Nuuk)',srcs:[776],fdr:'Danish-Norwegian settlement from the mission of Hans Egede in 1721',lr:'Remained with Denmark and was a colony until the constitution of 1953; shown as part of Denmark after 1946',
+ note:'It passed from the Norwegian to the Danish crown in 1814. The United States occupied it on 8 April 1941 to defend it against a possible German invasion. Home rule came in 1979 and self-rule in 2009.'});
+A({id:'british-empire',cap:'London',srcs:[776],fdr:'Grew from English overseas possessions and trading posts of the late 16th and early 17th centuries',lr:'Most territories became independent after 1945; Hong Kong was handed over to China on 1 July 1997',
+ note:'The overseas possessions of the United Kingdom, which is shown separately from 1801. In 1920 the empire covered about 24 per cent of the Earth’s land area. Slavery was abolished in most of it on 1 August 1834. Fourteen overseas territories remain under British sovereignty.'});
+A({id:'kazakhstan',cap:'Astana',srcs:[776],fdr:'Independence from the Soviet Union proclaimed on 16 December 1991',lr:'Exists today',
+ note:'The largest landlocked country in the world and the last Soviet republic to declare independence. The capital was moved from Almaty to Astana in 1997. Nursultan Nazarbayev led it from independence until he resigned in March 2019.'});
+// the war
+A({id:'vichy-france',cap:'Vichy (seat of government)',srcs:[777],fdr:'The National Assembly gave full powers to Philippe Pétain on 10 July 1940',lr:'Its acts were declared void by the Provisional Government on 9 August 1944, during the liberation',
+ note:'The French State under Marshal Pétain governed from Vichy in the unoccupied zone, while Paris remained the capital in name. German and Italian forces occupied the rest of the country in November 1942. French police were ordered to round up Jews; at least 72,500 Jews deported from Vichy France were killed.'});
+A({id:'second-polish-republic',srcs:[777],lr:'Invaded by Germany and the Soviet Union in September 1939; a government-in-exile went on in Paris and then London',
+ note:'Its borders were fought over until 1921. Józef Piłsudski took power in a coup in 1926. The census of 1921 counted 25.7 million inhabitants. Shown until June 1945 with its borders of 1939 where no other state holds them.'});
+A({id:'nazi-germany',srcs:[777],lr:'Unconditional surrender in May 1945, followed by Allied occupation',
+ note:'A dictatorship under Adolf Hitler. Its attack on Poland on 1 September 1939 began the Second World War in Europe. In the Holocaust it murdered an estimated 5.5 to 6 million Jews; Romani people, Slavs, political opponents and others were also killed.'});
+A({id:'independent-state-of-croatia',cap:'Zagreb',srcs:[777],
+ note:'A state set up in occupied Yugoslavia under German and Italian control, with most of Croatia and all of Bosnia and Herzegovina. The Ustaše under Ante Pavelić carried out a genocide of Serbs, Jews and Roma; Jasenovac was the largest of its camps.'});
+A({id:'yugoslav-partisans',srcs:[777],cap:'No fixed seat',fdr:'Organised by Josip Broz Tito after the Axis invasion of April 1941',lr:'Became the Yugoslav Army on 1 March 1945',
+ note:'Communist-led resistance movement against the Axis powers. The Allies recognised it at the Tehran Conference in 1943, and with the Red Army it freed Belgrade in autumn 1944. By late 1944 it had about 650,000 men and women.'});
+// the zones
+A({id:'saar-protectorate',cap:'Saarbrücken',srcs:[778],lr:'Voters rejected a separate statute on 23 October 1955; it joined West Germany as the Saarland on 1 January 1957'});
+A({id:'british-zone-germany',cap:'Bad Oeynhausen (headquarters)',srcs:[778]});
+A({id:'us-zone-germany',cap:'Frankfurt (headquarters)',srcs:[778]});
+A({id:'soviet-zone-germany',cap:'Berlin-Karlshorst (headquarters)',srcs:[778]});
+A({id:'second-republic-of-austria',cap:'Vienna',srcs:[778]});
+A({id:'albanian-kingdom-1943',cap:'Tirana',srcs:[777]});
+A({id:'republic-of-serbian-krajina',cap:'Knin',srcs:[778]});
+A({id:'kingdom-of-yugoslavia',srcs:[777]});
+A({id:'herzeg-bosnia',cap:'Mostar (claimed), in fact Grude'});
+// 4 October 1958
+A({id:'french-fourth-republic',t:1958.76});
+A({id:'french-fifth-republic',f:1958.76});
 })();
