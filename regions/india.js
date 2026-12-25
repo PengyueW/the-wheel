@@ -18,9 +18,9 @@ window.REGION = {
     'data/units/japan.js','data/units/modern.js','data/units/districts.js',
     'data/polities_pre.js','data/polities_mid.js','data/polities_late.js','data/polities_kr.js','data/polities_jp.js','data/polities_ext.js','data/polities_modern.js',
     'data/emperors1.js','data/emperors2.js','data/emperors_jp.js','js/china-layer.js',
-    'data/sources/india.js','data/sources/india-2.js','data/sources/india-3.js','data/sources/india-4.js','data/sources/mideast.js','data/sources/mideast-2.js','data/sources/europe.js','data/sources/europe-2.js','data/sources/europe-3.js','data/sources/europe-4.js','data/sources/europe-6.js','data/sources/europe-5.js','data/sources/europe-7.js',
+    'data/sources/india.js','data/sources/india-2.js','data/sources/india-3.js','data/sources/india-4.js','data/sources/mideast.js','data/sources/mideast-2.js','data/sources/europe.js','data/sources/europe-2.js','data/sources/europe-3.js','data/sources/europe-4.js','data/sources/europe-6.js','data/sources/europe-5.js','data/sources/europe-7.js','data/sources/europe-8.js',
     'data/islands/india.js','data/islands/mideast.js','data/islands/europe.js',
-    'data/states/mideast.js','data/states/mideast-2.js','data/states/europe.js','data/states/europe-2.js','data/states/europe-3.js','data/states/europe-4.js','data/states/europe-6.js','data/states/europe-5.js','data/states/europe-7.js',
+    'data/states/mideast.js','data/states/mideast-2.js','data/states/europe.js','data/states/europe-2.js','data/states/europe-3.js','data/states/europe-4.js','data/states/europe-6.js','data/states/europe-5.js','data/states/europe-7.js','data/states/europe-8.js',
     'data/states/india.js','data/states/india-2.js','data/states/india-3.js','data/states/india-4.js',     // after the others: india.js adds land in India to some of their states
     'data/rulers/india.js','data/rulers/india-2.js','data/rulers/india-3.js','data/rulers/india-4.js','data/rulers/mideast.js','data/rulers/mideast-2.js','data/rulers/europe.js','data/rulers/europe-2.js','data/rulers/europe-3.js','data/rulers/europe-4.js','data/rulers/europe-6.js','data/rulers/europe-5.js']
 };
