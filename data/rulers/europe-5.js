@@ -143,7 +143,7 @@ EMPERORS.push(
 // german-empire
   {y:"german-empire",n:"William I",t:"William I",b:1797.221,d:1888.185,rf:1871.048,rt:1888.185,note:"Proclaimed emperor at Versailles; Bismarck was his chancellor."},
   {y:"german-empire",n:"Frederick III",t:"Frederick III",b:1831.796,d:1888.453,rf:1888.185,rt:1888.453,note:"Emperor for 99 days, already dying of cancer of the larynx."},
-  {y:"german-empire",n:"William II",t:"William II",b:1859.073,d:1941.423,rf:1888.453,rt:1918.856,note:"Dismissed Bismarck in 1890; went into exile in the Netherlands."},
+  {y:"german-empire",n:"Wilhelm II",t:"Wilhelm II",b:1859.073,d:1941.423,rf:1888.453,rt:1918.856,note:"Dismissed Bismarck in 1890; went into exile in the Netherlands."},
 // electoral-palatinate
   {y:"electoral-palatinate",n:"Maximilian Joseph",t:"Maximilian Joseph",b:1756.401,d:1825.782,rf:1799.127,rt:1803,note:"Last elector of the Palatinate; also elector of Bavaria."},
 // duchy-of-bavaria
