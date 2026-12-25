@@ -21,8 +21,8 @@ window.REGION = {
     'Early empires ruled through vassals. A vassal with its own king is drawn as a state of its own, or striped where its overlord also held the land.'
   ],
   scripts: ['data/basemap/mideast.js','data/islands.js','data/sources.js','data/world/index.js','js/world.js',
-    'data/sources/mideast.js','data/sources/mideast-2.js','data/sources/europe.js','data/sources/europe-2.js','data/sources/europe-3.js','data/sources/europe-4.js','data/sources/europe-5.js','data/sources/africa.js','data/sources/india.js','data/sources/india-2.js','data/sources/india-3.js',
+    'data/sources/mideast.js','data/sources/mideast-2.js','data/sources/europe.js','data/sources/europe-2.js','data/sources/europe-3.js','data/sources/europe-4.js','data/sources/europe-6.js','data/sources/europe-5.js','data/sources/africa.js','data/sources/india.js','data/sources/india-2.js','data/sources/india-3.js','data/sources/india-4.js',
     'data/islands/mideast.js','data/islands/europe.js','data/islands/africa.js','data/islands/india.js',
-    'data/states/mideast.js','data/states/mideast-2.js','data/states/europe.js','data/states/europe-2.js','data/states/europe-3.js','data/states/europe-4.js','data/states/europe-5.js','data/states/africa.js','data/states/india.js','data/states/india-2.js','data/states/india-3.js',
-    'data/rulers/mideast.js','data/rulers/mideast-2.js','data/rulers/europe.js','data/rulers/europe-2.js','data/rulers/europe-3.js','data/rulers/europe-4.js','data/rulers/europe-5.js','data/rulers/africa.js','data/rulers/india.js','data/rulers/india-2.js','data/rulers/india-3.js']
+    'data/states/mideast.js','data/states/mideast-2.js','data/states/europe.js','data/states/europe-2.js','data/states/europe-3.js','data/states/europe-4.js','data/states/europe-6.js','data/states/europe-5.js','data/states/africa.js','data/states/india.js','data/states/india-2.js','data/states/india-3.js','data/states/india-4.js',
+    'data/rulers/mideast.js','data/rulers/mideast-2.js','data/rulers/europe.js','data/rulers/europe-2.js','data/rulers/europe-3.js','data/rulers/europe-4.js','data/rulers/europe-6.js','data/rulers/europe-5.js','data/rulers/africa.js','data/rulers/india.js','data/rulers/india-2.js','data/rulers/india-3.js']
 };
