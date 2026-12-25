@@ -31,6 +31,8 @@ function texts({ REGION, ISLANDS, POLITIES, EMPERORS, SOURCES }) {
     if (s && !seen.has(s) && (chinese(s) || /[A-Za-z]{2}/.test(s))) { seen.add(s); (out[kind] = out[kind] || []).push(s); }
   };
   REGION.eras.forEach(e => add('eras', e[3]));
+  const here = new Set(POLITIES.map(p => p.id));                      // several maps share the ruler files: only those whose state is on this map
+  EMPERORS = EMPERORS.filter(e => [].concat(e.y).some(y => here.has(y)));
   for (const e of EMPERORS) {
     add('rulerTitle', e.t); add('rulerName', e.n); add('templeName', e.tm); add('posthumousName', e.sh);
     (e.e || []).forEach(x => add('eraName', x[0]));

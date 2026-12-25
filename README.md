@@ -1,98 +1,84 @@
-# 华夏五千年 · 历史疆域时间地图
+# The Wheel
 
-一个零依赖的纯静态网站: 在真实东亚地图上, 用时间轴(公元前8000年 — 至今)驱动展示每一时刻**并存的所有政权疆域**, 以中国、日本、朝鲜半岛为主, 兼收匈奴、突厥、吐蕃、蒙古、俄国等周边强权; 今日有主权争议的土地以条纹表示。
+Six historical maps on one timeline. Drag it from the first farmers to today and watch states, empires and peoples rise, spread and vanish. A static site without dependencies, in eight languages.
 
-## 运行
+| Map | Area | From |
+|---|---|---|
+| **Five Thousand Years of China** (华夏五千年) | China, Japan, Korea, Mongolia | 8000 BCE |
+| **Middle East** | Greece to the Indus, Sudan to the Caspian | 9500 BCE |
+| **Europe** | Iceland to the Urals, with the Mediterranean | 7000 BCE |
+| **India and South-East Asia** | the Indus to New Guinea | 7000 BCE |
+| **Africa** | all of Africa, with Arabia | 7500 BCE |
+| **Latin America** | Mexico to Cape Horn | 3500 BCE |
 
-无需构建、无需依赖——直接双击打开 `index.html` 即可(或用任意静态服务器, 如 `python3 -m http.server`)。
+Together they hold about 2,400 states, peoples and cultures, 12,000 border shapes and 10,000 reigns, from more than 460 numbered sources. Maps marked "in preparation" on the home screen are still being written or translated.
 
-## 功能
+## Run it
 
-- **疆域色块**: 每个政权一种对比色, 中心标注国号简称(宋、明、清…); 疆界随年代按史实变化(如汉夺河西、唐失陇右、金宋以淮为界、清割外东北), 全部政权共 315 个、边界关键帧 1490 个。国号相碰时只显示较大的一个, 放大地图后其余再现。
-- **边界精化(渲染时自动)**: 手绘概形直接叠画会留缝、重叠、露海、甩碎屑, 故渲染前把当前时刻的全部政权栅格化到 0.15° 网格, 在格上把归属判干净, 再描迹成边界——
-  - *归属*: 重叠格归面积小者(飞地小国不被大邻国吞没);
-  - *缝合*: 用形态学闭运算认"内缝"——离所有政权都远的无主陆地才算真正的空白(草原、未收录的邻邦), 其余无主陆地无论是窄廊、三国交界的楔形还是海湾死角, 一律缝给最近政权; 完全被围住的区块整块划归四邻, 不留"国中空心";
-  - *清屑*: 弥合只在对角相接的掐点(否则描迹会自交成蝴蝶结), 算法切出的碎块并入接壤最长的邻国, 孤悬海外的小岛保留;
-  - *平滑*: 描迹 → 按格宽重采样 → Taubin 低通 → Chaikin 切角 → Douglas-Peucker 抽稀。每一步都对遍历方向对称且误差有硬上限, 相邻两国沿共享格线得到的曲线仍逐点重合; 三方交汇的格点被钉住, 三岔口不会各自缩开而露出小三角。
-  - *岛屿*: 海南、台湾、济州、冲绳、库页(以北纬50度分南北)、钓鱼岛、南沙等 25 组岛屿不进网格, 各有一条归属年表(`data/islands.js`: 起讫、依据等级、出处), 整岛一个归属(同一时刻有数方标 `ov` 者以各方颜色的条纹显示), 按 1:10m 真实岸线绘出, 太小的礁屿画成圆点; 另有约 390 个近岸小岛自动随对岸大陆。
-  - 沿海一律贴合 Natural Earth 真实海岸线(向海外扩两格后由陆地剪裁); 刻意保留的拉锯重叠区仍以条纹显示。
-- **争议条纹**: 拉锯/交战/归属存争地带以各方颜色的斜纹叠加显示(宋金淮南、蒙宋川蜀、清与太平天国、抗战沦陷区等), 三方交叠处为三色(如敌后根据地); 条宽随该片大小而定。
-- **近代逐城变动**: 1840—1951年由一份"归属流水账"(`data/polities_modern.js`)自动生成各政权的疆界帧, 以今县界归并的 336 区为单位, 共四百余个变动日期: 太平天国与各地起事、条约割让与租借、辛亥、军阀、北伐、苏区、抗战、国共内战。
-- **时间轴按住放大**: 按住时间轴不动约 0.6 秒即以当前时刻为中心放大一级, 连续按住可一路放大到**以日为单位**(可停在 1234-02-09 蔡州城破当日, 看金末帝完颜承麟半日而亡)。
-- **点击政权**: 弹出详情卡——都城、开创者、结局、历年人口(户籍原数+现代估计)、概述、本条来源。
-- **左侧浮窗(可拖动)**:
-  - *帝王页*: 当前所有在位君主——名讳、庙号、谥号、当前年号及其第几年、生卒、现龄、前后任、印章式头像(程序生成);
-  - *政权页*: 并存政权清单+国祚进度条(已历/所余); 今日仍存的国家只写"至今"与已历年数。
-- **播放**: 时间自动前进, 三档速度; 空格暂停; ←/→ 微调。
-- **来源·考据**: 弹窗列出全部 43 种文献/数据集与精度取舍说明。
+Open `index.html`. There is nothing to install or build, and no server is needed.
 
-## 分区与疆界依据等级
+A link can open one map at one moment: `map.html?r=europe&lang=en&t=1360.5`, with `r` = china, mideast, europe, india, africa or latam, `lang` = zh-Hans, zh-Hant, en, de, fr, es, ru or ar, and `t` = the year (negative for BCE).
 
-- 引擎不含任何分区专属内容: 换一份 `regions/*.js` 与底图、政权数据, 即得另一张地图。
-- 疆界帧可带 `g` 标明依据等级: A 条约/勘界、B 两种以上独立来源(实线), C 单一来源(细线), D 据遗址或文献推测(虚线淡色); `srcs` 与 `note` 为该帧自己的出处与说明, 点击政权时显示。现有 1490 帧中 A 30、B 347、C 1058、D 55。
-- 疆界帧的形状可用 `ps`(多边形)、`u`(现成单元: 日本令制国、近现代省区及其下的区, 见 `data/units/`)或两者并用; `cut:[编号]` 表示重叠处让给所列政权; `fill` 为该政权向外缝合的上限(度); `ov:1` 的帧不占地, 只与他国叠成条纹。
-- 君主记录: `y` 为所属政权(可为数组); `ln` 区分同一政权内并行的世系(如天皇与将军); `pre:1` 为建国前的先祖, `ov:1` 为前任仍在位时另立者。
-- `keep:1` 的帧保留其小块飞地, 不并入邻国; 陆地不足 5 格的政权以圆点标示。
-- 公元前1年之后即公元1年, 时间轴、时长、年龄与年号均不含"公元0年"。
+## What it does
 
-## 数据与精度(要点)
+- **Territories.** Every state alive at a moment is drawn in its own colour, with its name at the deepest point of its land. Borders change on the date they changed.
+- **Stripes.** Land fought over, occupied or of disputed allegiance is striped in the colours of all sides. On the five newer maps, areas disputed today also have a dashed outline. Wording on disputed land follows the UN position.
+- **Graded borders.** Every shape names its sources and a grade: A treaty, survey or official boundary; B two independent sources; C one source; D reconstructed from sites or texts, drawn dashed and faded.
+- **Islands** have their own record of who held them and when, and are drawn whole from their real coastline.
+- **Timeline.** Hold it for about 0.6 seconds to zoom in, down to single days: stop on 9 February 1234 and see the last Jin emperor reign for half a day. Playback has three speeds; space pauses, the arrow keys step.
+- **Panels.** Rulers in office with regnal year, predecessor and successor (and temple, posthumous and era names where they exist); a list of the states on the map; a card for every state with capital, founder, end, population, summary and evidence.
+- **Languages.** Simplified and Traditional Chinese, English, German, French, Spanish, Russian and Arabic, with right-to-left panels.
 
-- 疆界形状**手工概化**(示意性质, 不能作县级考据): 初稿参照谭其骧《中国历史地图集》, 2026年12月的修订依据通行史实、Cliopatria 与维基百科条目, 未能逐幅复核谭图; 底图海岸线/河流/湖泊来自 Natural Earth 1:50m, 岛屿轮廓来自 1:10m(公有领域)。
-- 海南岛在前46年罢珠崖郡至梁代置崖州(约540年)之间留白, 依谭其骧说; 学界另有异议。
-- 夏商周年代采用"夏商周断代工程"年表; 前841年以前均为推断。
-- 帝王共 802 条记录(含日本天皇、三代幕府将军与战国诸家); 明清两代及重大节点精确到日, 唐宋辽金元多精确到月, 更早为年。
-- 人口兼列正史户籍原数与《中国人口史》(葛剑雄)现代估计。
-- 详见站内「来源·考据」弹窗。
+## How far to trust it
 
-## 文件结构
+- Most states before about 1700 never had a surveyed border. The shapes are illustrations, not scholarship; the grade tells how sure each one is.
+- The first draft of the five newer maps comes from the dataset [Cliopatria](https://github.com/Seshat-Global-History-Databank/cliopatria) v0.2.2. Corrections, missing states, rulers and texts were worked out mainly from Wikipedia articles.
+- The China map was drawn by hand after Tan Qixiang's *Historical Atlas of China* and revised in December 2026 against general histories, Cliopatria and Wikipedia, without a new page-by-page comparison with the atlas. Hainan is left blank from 46 BCE to about 540, following Tan. Xia, Shang and Zhou dates follow the Xia–Shang–Zhou Chronology Project; everything before 841 BCE is inferred.
+- `tools/facts/` holds more than 2,500 dated facts ("who held this city in this year", "who ruled then") that the maps are tested against.
+- No native speaker has reviewed the translations yet.
+- Known slip: the district of Iğdır is shown as Ottoman from 1795 to 1878; it belonged to Erivan and from 1828 to Russia.
+
+## How the borders are made
+
+Hand-drawn or generalised shapes would leave gaps, overlaps and coloured sea. So at every moment the shapes are put on a fine grid where each cell gets one owner (on accidental overlap the smaller state wins). Narrow gaps between neighbours are closed, land far from every state stays empty, crumbs are joined to their neighbour, and the result is traced and smoothed so that both sides of a border share exactly the same line. Coasts are clipped to Natural Earth. For China from 1840 to 1951 the shapes are built from one dated list of who held which of 336 districts.
+
+## Files
 
 ```
-index.html              页面骨架
-css/style.css           样式(暗色·鎏金·古籍风)
-js/borders.js           疆界引擎: 投影/归属/缝合/平滑 (不碰 DOM, 可在 node 中运行)
-js/engine.js            界面引擎: 渲染/条纹/时间轴缩放/浮窗/弹窗
-regions/china.js        分区设置: 范围/投影/时间轴/时期色带/缝合参数
-data/basemap/china.js   底图(由 Natural Earth 50m 数据裁剪简化生成)
-data/islands.js         岛屿归属年表 (各地图共用)
-data/sources.js         来源文献与精度说明
-data/polities_pre.js    政权: 史前文化—战国
-data/polities_mid.js    政权: 秦—五代十国
-data/polities_late.js   政权: 宋辽金—清 (1840年前)
-data/polities_kr.js     政权: 朝鲜半岛
-data/polities_jp.js     政权: 日本、琉球、虾夷 (绳文—今)
-data/polities_ext.js    政权: 俄国、荷兰、南亚与东南亚近邻、台湾地区等
-data/polities_modern.js 政权: 近代 (1840—1951) 归属流水账, 自动生成疆界帧; 民国、共和国及同期各政权
-data/units/japan.js     疆界单元: 日本令制国与陆奥、出羽的郡域
-data/units/modern.js    疆界单元: 近现代省区与邻国
-data/units/districts.js 疆界单元: 各省再分的 336 区 (由 geoBoundaries 县界生成)
-data/emperors1.js       帝王: 传说时代—五代十国
-data/emperors2.js       帝王: 辽宋夏金—1949
-data/emperors_jp.js     帝王: 日本天皇、将军、战国诸家, 琉球国王
-tools/check.js          数据检查: 出处/等级、年代衔接、未标注的重叠、岛屿、君主、配色、年代事实 (node tools/check.js)
-tools/facts/china.json  年代事实: 某年某地、某岛、某君位属谁
-tools/snapshot.js       边界回归检查: 逐时刻比对疆界描迹与 tools/reference.json (node tools/snapshot.js)
-tools/import.js         从 Cliopatria 数据集生成某分区政权初稿 (编号对照见 tools/matches.json)
-tools/islands.js        从 Natural Earth 1:10m 提取岛屿轮廓写入底图
-tools/units.js          从 Natural Earth 1:10m 生成疆界单元 (data/units/); 加 districts 参数则由县界生成各区
-tools/districts.js      各区的名称与所辖城镇 (县归最近的城镇)
-tools/load.js           以上检查脚本共用: 在 node 中载入数据与引擎, 多核并行
-tools/publish.sh        同步到个人主页仓库
+index.html           home screen
+map.html             every map: ?r=<region>&lang=<language>&t=<year>
+css/, js/            js/borders.js border engine (no page code, runs in node), js/engine.js interface,
+                     js/world.js joins the shared world data, js/i18n.js languages
+regions/             settings of each map: area, projection, eras, and the data files it loads
+data/world/          states generated from Cliopatria (do not edit)
+data/states/         hand-made states and corrections, shared by all maps
+data/polities_*.js   the China map's states; data/emperors*.js its rulers
+data/rulers/         rulers, linked to states by id
+data/islands.js, data/islands/   who held each island and when
+data/sources.js, data/sources/   the numbered sources
+data/units/          building blocks for borders: provinces, districts
+data/basemap/        coasts, rivers and lakes for each map
+i18n/<language>/     interface, state names and texts
+tools/               checks and generators, not needed to view the site
 ```
 
-## 如何构建 (How this was built)
+## Checks
 
-本项目由**王鹏越 (Pengyue Wang)** 主导架构与设计, **Claude** 作为实现助手参与编码。
+```
+node tools/check.js <region> [--all]    dated facts, overlaps, gaps, islands, rulers, sources, missing translations
+node tools/snapshot.js <region>         compares every border with the saved reference
+node tools/texts.js <region> <language> texts that still lack a translation
+node tools/world.js                     counts the states again for the home screen
+```
 
-Claude 负责样板代码生成、单元测试脚手架、以及前端视觉的加速实现; 工程判断由我作出:
+## How this was built
 
-- **架构**: 零依赖的约束、"关键帧 + 插值"的疆域变迁模型、历史数据与渲染引擎的分离, 以及
-  上文所述的边界精化流水线(栅格化 → 归属 → 缝合 → 清屑 → 平滑), 均由我构思并定案。
-- **评审**: 我逐段评审 Claude 交回的代码, 并对照《中国历史地图集》等文献校订其中的疆域与
-  纪年数据, 不合设计者退回重做。
-- **调试**: 相邻政权的接缝、海岸线对 Natural Earth 底图的剪裁、时间轴按住缩放的手感、
-  中心标注的落点——这些不一致与功能缺陷由我定位并修正。
-- **引导**: 先做哪个时期、哪项功能, 以及每项功能应当如何表现, 由我决定。
+Architected and directed by Pengyue Wang, with Claude as an implementation assistant: boilerplate, test scaffolding, front-end visuals, and for the world maps also compiling, checking and translating the historical data. The engineering judgement is mine: the zero-dependency constraint, the keyframe model for shifting borders, the separation of historical data from the engine, and the decisions on which periods and features to build and how each should behave.
 
----
+## Credits and licence
 
-*Architected and directed by Pengyue Wang; implemented with Claude as an assistant.*
+- State borders: [Cliopatria v0.2.2](https://github.com/Seshat-Global-History-Databank/cliopatria) (Seshat Global History Databank, CC BY 4.0), with changes.
+- Coasts, rivers, lakes, islands and modern provinces: [Natural Earth](https://www.naturalearthdata.com) (public domain). Chinese districts from [geoBoundaries](https://www.geoboundaries.org).
+- Some state names: Wikidata (CC0). Traditional Chinese was converted with the OpenCC dictionaries and corrected by hand.
+- Every other source is listed under "Sources" on the maps.
+- Licence of this repository: CC BY-NC-SA 4.0, see `LICENSE`.

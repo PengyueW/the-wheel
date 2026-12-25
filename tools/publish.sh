@@ -1,12 +1,9 @@
 #!/bin/sh
-# Copies the map into the personal page repository next to this folder:
-# the runnable site to projects/china-map, the same plus README and tools to source/china-map.
-# It does not commit or push.
+# Copies the runnable site into the personal page repository next to this folder: projects/the-wheel.
+# The source lives in its own repository (github.com/PengyueW/the-wheel). It does not commit or push.
 set -e
 cd "$(dirname "$0")/.."
 site=../PengyueW.github.io
-for dir in projects source; do
-  rsync -a --delete --exclude .DS_Store index.html map.html css js data regions i18n "$site/$dir/china-map/"
-done
-rsync -a --delete --exclude .DS_Store README.md tools "$site/source/china-map/"
-git -C "$site" status --short -- source/china-map projects/china-map
+[ -d "$site/projects" ] || { echo "not found: $site/projects"; exit 1; }
+rsync -a --delete --exclude .DS_Store index.html map.html css js data regions i18n "$site/projects/the-wheel/"
+git -C "$site" status --short -- projects/the-wheel | head
