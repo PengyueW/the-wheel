@@ -734,8 +734,8 @@ var TILE=[
 [[[35.0,47.53],[35.0,48.0],[35.6,48.0],[35.6,47.62],[35.06,47.66],[35.03,47.53]]],
 [[[35.0,48.0],[35.0,48.4],[35.6,48.4],[35.6,48.0]]],
 [[[31.82,46.35],[32.16,46.48],[32.35,46.68],[33.17,46.68],[33.98,47.14],[34.2,47.53],[35.0,47.53],[35.0,46.28],[34.76,46.28],[34.74,46.15],[34.08,46.15],[34.02,46.28],[33.62,46.28],[33.59,46.15],[32.95,46.22],[32.85,46.09],[32.68,46.09],[32.06,46.35]],[[32.6,45.43],[32.61,45.5],[33.71,45.82],[33.74,46.02],[34.32,46.09],[34.38,45.96],[34.62,45.89],[34.6,45.76],[34.74,45.63],[34.99,45.63],[35.0,44.91],[34.38,44.78],[33.93,44.45],[33.52,44.45],[33.47,44.65],[33.55,44.66],[33.61,45.1],[32.92,45.43]]],
-[[[36.75,45.43],[36.91,45.43],[36.97,45.3],[37.7,45.3],[37.75,45.56],[37.59,45.63],[37.76,45.63],[37.89,45.96],[38.33,46.15],[38.37,46.34],[37.9,46.48],[37.84,46.61],[38.49,46.61],[38.62,46.87],[39.48,47.07],[39.53,47.33],[39.39,47.47],[40.0,47.4],[40.0,45.27],[39.81,45.24],[39.19,44.97],[37.25,44.97],[37.1,45.1],[36.78,45.1],[36.82,45.37]],[[35.0,46.28],[35.0,47.53],[35.03,47.54],[35.05,47.66],[35.94,47.6],[35.99,47.4],[36.73,47.33],[36.95,47.2],[37.46,47.27],[37.57,47.47],[37.84,47.6],[38.67,47.6],[39.22,47.47],[39.11,47.33],[38.68,47.2],[37.52,47.14],[37.18,47.01],[37.23,46.87],[36.91,46.94],[36.8,46.81],[35.63,46.68],[35.25,46.28]],[[35.0,45.52],[35.03,45.3],[35.75,45.3],[36.1,45.39],[36.1,45.07],[35.88,45.04],[35.73,45.17],[35.41,45.17],[35.3,44.97],[35.0,44.91]]],
-[[[40.0,45.27],[40.0,47.4],[40.6,47.33],[40.74,47.2],[41.29,47.07],[41.3,46.28],[41.43,46.09],[41.4,45.5],[41.68,45.24],[41.65,45.1],[41.07,45.04],[40.97,44.91],[40.74,44.97],[40.77,45.17],[40.64,45.37]]],
+[[[36.75,45.43],[36.91,45.43],[36.97,45.3],[37.7,45.3],[37.75,45.56],[37.59,45.63],[37.76,45.63],[37.89,45.96],[38.33,46.15],[38.37,46.34],[37.9,46.48],[37.84,46.61],[38.49,46.61],[38.62,46.87],[39.39,47.05],[40.0,47.05],[40.0,45.27],[39.81,45.24],[39.19,44.97],[37.25,44.97],[37.1,45.1],[36.78,45.1],[36.82,45.37]],[[35.0,46.28],[35.0,47.53],[35.03,47.54],[35.05,47.66],[35.94,47.6],[35.99,47.4],[36.73,47.33],[36.95,47.2],[37.46,47.27],[37.57,47.47],[37.84,47.6],[38.67,47.6],[38.67,47.53],[38.97,47.53],[38.98,47.47],[39.22,47.47],[39.11,47.33],[38.68,47.2],[37.52,47.14],[37.18,47.01],[37.23,46.87],[36.91,46.94],[36.8,46.81],[35.63,46.68],[35.25,46.28]],[[35.0,45.52],[35.03,45.3],[35.75,45.3],[36.1,45.39],[36.1,45.07],[35.88,45.04],[35.73,45.17],[35.41,45.17],[35.3,44.97],[35.0,44.91]]],
+[[[40.0,45.27],[40.0,47.05],[41.29,47.05],[41.3,46.28],[41.43,46.09],[41.4,45.5],[41.68,45.24],[41.65,45.1],[41.07,45.04],[40.97,44.91],[40.74,44.97],[40.77,45.17],[40.64,45.37]]],
 [[[36.1,44.9],[36.1,45.5],[36.75,45.5],[36.75,44.9]]],
 [[[33.3,44.3],[33.4,44.65],[33.8,44.55],[34.4,44.72],[34.9,44.95],[35.0,45.03],[35.0,44.4]]],
 [[[38.6,47.35],[39.7,47.35],[39.8,46.95],[39.0,46.85]],[[35.0,45.03],[35.2,45.2],[35.9,45.5],[37.7,45.5],[37.8,44.9],[35.0,44.4]]],
@@ -744,7 +744,73 @@ var TILE=[
 [[[25.63,48.85],[25.67,48.86],[25.68,48.99],[26.11,49.12],[26.06,49.45],[26.31,49.45],[26.67,49.65],[27.09,49.65],[27.16,49.52],[27.4,49.45],[27.47,49.25],[28.88,49.25],[29.2,49.12],[29.62,48.52],[29.57,48.13],[29.65,48.06],[30.0,48.26],[30.0,48.0],[28.57,48.0],[28.57,48.06],[28.42,48.19],[27.54,48.46],[27.39,48.65],[25.98,48.65]]],
 [[[33.3,44.3],[33.4,44.65],[33.8,44.55],[34.4,44.72],[34.9,44.95],[35.0,45.03],[35.0,44.4]],[[30.0,47.92],[30.0,48.0],[30.3,48.0]]],
 [[[30.0,48.0],[30.0,48.26],[30.57,48.19],[30.33,48.19],[30.3,48.0]]],
-[[[30.0,46.0],[30.0,46.9],[32.3,46.9],[32.3,46.57],[32.17,46.55],[32.03,46.74],[31.79,46.74],[31.61,46.61],[30.88,46.68],[30.33,46.0]]]
+[[[30.0,46.0],[30.0,46.9],[32.3,46.9],[32.3,46.57],[32.17,46.55],[32.03,46.74],[31.79,46.74],[31.61,46.61],[30.88,46.68],[30.33,46.0]]],
+[[[31.02,48.75],[31.4,48.79],[31.58,48.85],[31.69,49.05],[32.71,49.18],[32.73,49.21],[33.35,49.0],[33.35,48.75]]],
+[[[26.25,48.6],[26.25,48.7],[27.1,48.66],[27.1,48.52]]],
+[[[29.83,56.69],[29.98,56.59],[30.0,56.0],[29.87,56.0]]],
+[[[30.54,50.98],[30.58,51.85],[30.8,52.0],[35.0,52.0],[35.0,51.73],[34.25,51.45],[34.3,51.25],[34.1,51.05],[34.04,50.71],[34.16,50.45],[33.41,50.45],[33.09,50.58],[32.81,50.91],[32.32,51.05],[32.26,51.18],[31.75,51.18],[31.21,50.98],[31.11,50.85],[30.69,50.85]]],
+[[[30.0,55.98],[34.75,56.0],[34.22,55.77],[33.8,55.43],[32.88,55.16],[32.74,54.9],[33.15,54.75],[33.12,54.61],[33.5,54.34],[33.48,54.21],[33.7,54.0],[34.42,53.73],[34.71,53.87],[35.0,54.46],[35.0,52.0],[30.8,52.0],[30.87,52.05],[31.65,52.18],[31.5,52.79],[31.28,52.99],[31.31,53.19],[32.16,53.12],[32.63,53.33],[32.65,53.46],[32.42,53.6],[32.45,53.8],[32.95,54.14],[32.97,54.26],[32.88,54.27],[32.92,54.47],[32.84,54.48],[32.79,54.68],[32.45,54.75],[32.66,55.43],[32.08,55.57],[32.1,55.7],[31.62,55.91],[31.21,55.57],[31.18,55.43],[30.89,55.29],[30.93,55.5],[30.45,55.77],[30.4,55.98]]],
+[[[30.0,56.42],[30.11,56.32],[30.84,56.46],[31.13,57.08],[31.94,57.14],[32.45,57.49],[32.63,57.49],[32.86,57.77],[33.13,57.77],[33.37,57.63],[33.34,57.49],[33.51,57.42],[33.48,57.28],[33.7,57.08],[34.96,56.73],[34.9,56.46],[35.0,56.36],[35.0,56.11],[34.75,56.0],[30.0,56.0]]],
+[[[35.0,51.73],[35.0,52.0],[35.74,52.0]]],
+[[[35.0,54.46],[35.8,54.55],[35.84,54.34],[36.02,54.34],[36.64,54.41],[36.77,54.61],[37.13,54.68],[37.83,54.68],[38.21,54.82],[38.54,54.75],[38.52,54.61],[38.91,54.48],[38.88,54.35],[38.96,54.34],[38.99,54.07],[39.14,54.0],[39.17,53.73],[39.34,53.73],[39.46,53.53],[38.89,53.26],[38.29,53.26],[38.34,53.12],[37.84,53.19],[37.28,52.99],[35.74,52.0],[35.0,52.0]],[[38.87,55.02],[38.72,54.96],[38.9,55.16]]],
+[[[35.04,56.32],[35.0,56.11],[35.0,56.36]]],
+[[[27.39,57.56],[27.72,57.97],[27.98,57.91],[27.94,58.25],[27.48,58.18],[27.54,58.53],[27.72,58.54],[27.8,59.02],[27.73,59.16],[28.04,59.36],[28.43,59.02],[28.78,58.95],[28.76,58.82],[28.85,58.81],[28.82,58.68],[28.91,58.67],[28.89,58.53],[29.04,58.39],[28.98,58.04],[29.76,57.35],[29.58,56.87],[28.56,57.08],[27.9,56.87],[27.65,56.94],[27.8,57.35]]],
+[[[30.8,54.75],[30.97,55.22],[30.88,55.23],[30.91,55.36],[31.22,55.63],[31.37,55.97],[31.35,56.0],[35.0,56.0],[35.0,53.2],[31.98,53.2],[32.11,53.33],[32.15,53.53],[32.0,53.66],[32.02,53.8],[31.77,53.87],[31.8,54.0],[31.57,54.21],[31.24,54.27]]],
+[[[31.29,56.05],[31.38,56.05],[31.59,56.25],[32.33,56.5],[35.0,56.5],[35.0,56.0],[31.35,56.0]]],
+[[[35.0,53.2],[35.0,56.0],[35.5,56.0],[35.5,53.2]]],
+[[[35.0,56.0],[35.0,56.5],[35.5,56.5],[35.5,56.0]]],
+[[[38.6,47.35],[39.13,47.35],[39.27,47.27],[39.23,47.01],[39.48,47.07],[39.51,47.35],[39.7,47.35],[39.8,46.95],[39.0,46.85]]],
+[[[38.35,47.66],[38.48,48.0],[40.0,48.0],[40.0,47.05],[39.78,47.05],[39.8,46.95],[39.0,46.85],[38.6,47.35],[39.14,47.35],[39.13,47.32],[39.27,47.27],[39.23,47.01],[39.48,47.07],[39.53,47.33],[39.39,47.47],[38.97,47.47],[38.98,47.53],[38.66,47.53],[38.66,47.6]]],
+[[[38.48,48.0],[39.01,48.59],[39.27,49.05],[39.95,49.12],[40.0,49.37],[40.0,48.0]]],
+[[[40.0,47.05],[40.0,48.0],[42.27,48.0],[41.46,47.53],[41.29,47.05]]],
+[[[40.03,49.52],[40.0,49.59],[41.02,49.85],[41.35,50.25],[41.31,50.45],[41.42,50.57],[41.26,50.58],[41.37,50.71],[42.09,50.91],[42.12,51.05],[42.31,51.11],[42.73,51.11],[43.52,51.58],[44.47,51.65],[45.0,51.55],[45.0,50.71],[44.76,50.11],[44.45,49.85],[44.37,49.52],[44.05,49.18],[43.77,48.32],[43.27,48.32],[42.49,48.13],[42.27,48.0],[40.0,48.0],[40.0,49.37]]],
+[[[45.2,50.85],[45.0,50.71],[45.0,51.55],[45.2,51.51],[45.17,51.38],[45.3,51.25],[45.18,51.11]]],
+[[[38.35,47.66],[38.48,48.0],[40.0,48.0],[40.0,47.05],[39.78,47.05],[39.7,47.35],[39.51,47.35],[39.39,47.47],[38.97,47.47],[38.98,47.53],[38.66,47.53],[38.66,47.6]]],
+[[[38.35,47.66],[38.48,48.0],[40.0,48.0],[40.0,47.05],[39.39,47.05],[39.48,47.07],[39.53,47.33],[39.39,47.47],[38.97,47.47],[38.98,47.53],[38.66,47.53],[38.66,47.6]]],
+[[[39.39,47.05],[39.48,47.07],[39.53,47.33],[39.43,47.43],[40.0,47.38],[40.0,47.05]],[[38.66,47.53],[38.67,47.57],[38.99,47.53],[38.99,47.53]],[[38.4,47.8],[38.48,48.0],[38.49,48.0],[38.45,47.8]]],
+[[[40.0,47.38],[40.6,47.33],[40.74,47.2],[41.28,47.07],[41.34,47.33],[41.42,47.42],[41.29,47.05],[40.0,47.05]]],
+[[[39.39,47.47],[40.0,47.4],[40.0,47.05],[39.39,47.05],[39.48,47.07],[39.53,47.33]],[[38.97,47.47],[38.98,47.51],[39.22,47.47],[39.22,47.47]],[[38.4,47.8],[38.48,48.0],[38.49,48.0],[38.45,47.8]]],
+[[[40.0,47.05],[40.0,47.4],[40.6,47.33],[40.74,47.2],[41.29,47.05]]],
+[[[39.39,47.47],[40.0,47.4],[40.0,47.05],[39.39,47.05],[39.48,47.07],[39.53,47.33]],[[38.97,47.47],[38.99,47.52],[39.22,47.47],[39.22,47.47]],[[38.66,47.53],[38.67,47.6],[38.97,47.53],[38.97,47.53]]],
+[[[34.03,50.65],[34.1,51.05],[34.18,51.06],[34.35,51.51],[34.87,51.58],[35.0,51.53],[35.0,49.91],[34.85,50.05],[34.53,50.11],[34.47,50.25],[34.15,50.38],[34.11,50.64]]],
+[[[35.0,51.53],[35.43,51.38],[36.43,50.45],[37.04,50.51],[38.69,51.18],[39.66,51.38],[40.0,51.38],[40.0,49.15],[39.85,49.05],[39.25,48.99],[37.35,49.05],[37.04,49.18],[36.6,49.05],[36.54,49.18],[36.21,49.18],[35.05,49.71],[35.07,49.85],[35.0,49.91]]],
+[[[40.0,49.15],[40.0,51.38],[40.51,51.38],[40.97,51.18],[41.37,50.71],[41.34,50.18],[41.0,49.78],[40.12,49.58],[40.04,49.18]]],
+[[[43.28,43.86],[43.36,44.0],[45.0,44.0],[45.0,43.8],[44.72,43.8],[44.7,43.67],[43.74,43.73],[43.55,43.6],[43.42,43.73],[43.44,43.86]]],
+[[[41.29,47.07],[41.34,47.33],[41.65,47.66],[41.82,47.66],[42.3,48.0],[44.73,48.0],[45.0,47.84],[45.0,44.0],[43.36,44.0],[43.39,44.05],[43.32,44.06],[43.11,44.65],[42.8,44.71],[42.74,44.84],[42.29,45.04],[41.67,45.17],[41.4,45.5],[41.43,46.09],[41.3,46.28]]],
+[[[42.3,48.0],[42.49,48.13],[43.27,48.32],[43.94,48.32],[44.41,48.19],[44.73,48.0]]],
+[[[45.0,43.8],[45.0,44.0],[46.37,44.0],[46.66,43.83],[46.72,43.73],[46.37,43.6],[46.35,43.47],[46.2,43.54],[46.08,43.34]]],
+[[[45.0,47.84],[45.06,47.8],[45.33,47.86],[45.37,47.66],[46.3,47.4],[46.69,46.94],[46.85,46.94],[47.25,46.55],[47.22,46.41],[47.43,46.22],[46.9,45.69],[46.83,45.37],[46.64,45.24],[46.58,44.97],[46.24,44.52],[46.24,44.12],[46.37,44.0],[45.0,44.0]]],
+[[[36.74,45.37],[36.91,45.43],[36.97,45.3],[37.7,45.3],[37.75,45.56],[37.59,45.63],[37.76,45.63],[37.89,45.96],[38.33,46.15],[38.37,46.34],[37.9,46.48],[37.84,46.61],[38.49,46.61],[38.62,46.87],[39.48,47.07],[39.53,47.33],[39.39,47.47],[40.0,47.4],[40.0,44.67],[39.46,44.65],[38.53,44.91],[37.25,44.97],[37.1,45.1],[36.78,45.1],[36.82,45.36]]],
+[[[40.0,44.67],[40.0,47.4],[40.6,47.33],[40.74,47.2],[41.83,46.87],[42.38,46.35],[42.34,46.16],[42.42,46.15],[42.22,45.5],[41.91,45.17],[41.07,45.04],[40.97,44.91],[40.47,44.84],[40.37,44.71],[40.22,44.78]]],
+[[[38.97,47.47],[38.99,47.52],[40.0,47.4],[40.0,47.05],[39.78,47.05],[39.7,47.35],[39.51,47.35],[39.39,47.47]],[[38.66,47.53],[38.66,47.56],[38.93,47.53],[38.93,47.53]]],
+[[[40.0,47.05],[40.0,47.4],[40.6,47.33],[40.74,47.2],[41.29,47.07],[41.46,47.53],[41.29,47.05]]],
+[[[38.6,47.35],[39.7,47.35],[39.8,46.95],[39.0,46.85]]],
+[[[34.03,50.65],[34.25,51.45],[34.53,51.58],[34.87,51.58],[35.0,51.53],[35.0,49.84],[34.85,50.05],[34.3,50.25]]],
+[[[35.0,51.53],[35.43,51.38],[36.43,50.45],[37.04,50.51],[38.69,51.18],[39.66,51.38],[40.0,51.38],[40.0,49.15],[39.85,49.05],[39.25,48.99],[37.35,49.05],[37.04,49.18],[36.6,49.05],[36.54,49.18],[36.21,49.18],[36.06,49.32],[35.81,49.32],[35.19,49.58],[35.0,49.84]]],
+[[[31.82,46.35],[32.16,46.48],[32.35,46.68],[32.92,46.61],[33.69,46.87],[34.08,47.27],[34.04,47.53],[34.63,47.66],[34.78,47.53],[35.0,47.53],[35.0,46.28],[34.76,46.28],[34.74,46.15],[34.08,46.15],[34.02,46.28],[33.62,46.28],[33.59,46.15],[32.95,46.22],[32.85,46.09],[32.68,46.09],[32.06,46.35]],[[32.6,45.43],[32.61,45.5],[33.71,45.82],[33.74,46.02],[34.32,46.09],[34.38,45.96],[34.62,45.89],[34.6,45.76],[34.74,45.63],[34.99,45.63],[35.0,45.04],[34.57,44.97],[34.03,44.65],[33.56,44.71],[33.61,45.1],[33.47,45.24],[33.22,45.24],[32.92,45.43]]],
+[[[35.0,46.28],[35.0,47.53],[35.03,47.54],[35.17,48.0],[37.68,48.0],[37.98,47.93],[38.36,47.73],[38.42,47.6],[39.22,47.47],[39.11,47.33],[38.68,47.2],[37.52,47.14],[37.18,47.01],[37.23,46.87],[36.91,46.94],[36.8,46.81],[35.63,46.68],[35.25,46.28]],[[35.0,45.52],[35.03,45.3],[35.75,45.3],[36.26,45.43],[36.23,45.24],[36.38,45.17],[36.37,45.1],[35.88,45.04],[35.73,45.17],[35.42,45.17],[35.4,45.1],[35.0,45.04]]],
+[[[35.12,48.13],[35.43,48.52],[35.5,48.92],[35.71,49.18],[35.95,49.12],[36.08,48.92],[36.41,48.92],[36.32,48.79],[36.46,48.72],[36.72,48.79],[36.7,48.65],[37.01,48.52],[37.43,48.06],[37.68,48.0],[35.17,48.0],[35.19,48.06]]],
+[[[31.82,46.35],[32.16,46.48],[32.35,46.68],[33.17,46.68],[33.79,47.01],[34.08,47.27],[34.11,47.47],[34.38,47.6],[35.0,47.53],[35.0,46.28],[34.76,46.28],[34.74,46.15],[34.08,46.15],[34.02,46.28],[33.62,46.28],[33.59,46.15],[32.95,46.22],[32.85,46.09],[32.68,46.09],[32.06,46.35]],[[32.6,45.43],[32.61,45.5],[33.71,45.82],[33.74,46.02],[34.32,46.09],[34.38,45.96],[34.62,45.89],[34.6,45.76],[34.74,45.63],[34.99,45.63],[35.0,45.04],[34.57,44.97],[34.03,44.65],[33.56,44.71],[33.61,45.1],[33.47,45.24],[33.22,45.24],[32.92,45.43]]],
+[[[36.75,45.43],[36.91,45.43],[36.97,45.3],[37.7,45.3],[37.75,45.56],[37.59,45.63],[37.76,45.63],[37.89,45.96],[38.33,46.15],[38.37,46.34],[37.9,46.48],[37.84,46.61],[38.49,46.61],[38.62,46.87],[39.39,47.05],[40.0,47.05],[40.0,45.24],[39.19,44.97],[37.25,44.97],[37.1,45.1],[36.78,45.1],[36.82,45.37]],[[35.0,46.28],[35.0,47.53],[35.03,47.54],[35.05,47.66],[35.54,47.66],[35.94,47.6],[36.0,47.4],[37.2,47.2],[37.46,47.27],[37.57,47.47],[37.84,47.6],[38.67,47.6],[38.67,47.53],[38.98,47.47],[39.22,47.47],[39.11,47.33],[38.68,47.2],[37.52,47.14],[37.18,47.01],[37.23,46.87],[36.91,46.94],[36.8,46.81],[35.63,46.68],[35.25,46.28]],[[35.0,45.52],[35.03,45.3],[35.75,45.3],[36.26,45.43],[36.23,45.24],[36.38,45.17],[36.37,45.1],[35.88,45.04],[35.73,45.17],[35.42,45.17],[35.4,45.1],[35.0,45.04]]],
+[[[40.0,47.05],[41.29,47.05],[41.3,46.28],[41.43,46.09],[41.4,45.5],[41.67,45.17],[40.81,44.91],[40.71,45.3],[40.4,45.37],[40.0,45.24]]],
+[[[31.82,46.35],[32.16,46.48],[32.35,46.68],[33.17,46.68],[33.79,47.01],[34.08,47.27],[34.11,47.47],[34.38,47.6],[35.0,47.53],[35.0,46.28],[34.76,46.28],[34.74,46.15],[34.08,46.15],[34.02,46.28],[33.62,46.28],[33.59,46.15],[32.95,46.22],[32.85,46.09],[32.68,46.09],[32.06,46.35]],[[32.6,45.43],[32.61,45.5],[33.71,45.82],[33.74,46.02],[34.32,46.09],[34.38,45.96],[34.62,45.89],[34.6,45.76],[34.74,45.63],[34.99,45.63],[35.0,44.91],[34.38,44.78],[33.93,44.45],[33.52,44.45],[33.47,44.65],[33.55,44.66],[33.61,45.1],[32.92,45.43]]],
+[[[36.75,45.43],[36.91,45.43],[36.97,45.3],[37.7,45.3],[37.75,45.56],[37.59,45.63],[37.76,45.63],[37.89,45.96],[38.33,46.15],[38.37,46.34],[37.9,46.48],[37.84,46.61],[38.49,46.61],[38.62,46.87],[39.39,47.05],[40.0,47.05],[40.0,45.24],[39.19,44.97],[37.25,44.97],[37.1,45.1],[36.78,45.1],[36.82,45.37]],[[35.0,46.28],[35.0,47.53],[35.03,47.54],[35.05,47.66],[35.54,47.66],[35.94,47.6],[36.0,47.4],[37.2,47.2],[37.46,47.27],[37.57,47.47],[37.84,47.6],[39.22,47.47],[39.11,47.33],[38.68,47.2],[37.52,47.14],[37.18,47.01],[37.23,46.87],[36.91,46.94],[36.8,46.81],[35.63,46.68],[35.25,46.28]],[[35.0,45.52],[35.03,45.3],[35.75,45.3],[36.26,45.43],[36.23,45.24],[36.38,45.17],[36.37,45.1],[35.88,45.04],[35.73,45.17],[35.41,45.17],[35.3,44.97],[35.0,44.91]]],
+[[[41.22,44.0],[44.56,44.0],[45.0,43.76],[45.0,42.99],[44.65,42.8],[44.0,42.88],[41.7,43.5],[41.25,43.75]]],
+[[[41.1,44.9],[43.1,44.6],[44.2,44.2],[44.56,44.0],[41.22,44.0]]],
+[[[45.5,43.35],[45.0,42.99],[45.0,43.76]]],
+[[[41.22,44.0],[43.36,44.0],[43.29,43.87],[43.44,43.86],[43.42,43.73],[43.55,43.6],[43.74,43.73],[44.69,43.67],[44.72,43.8],[44.92,43.8],[45.0,43.76],[45.0,42.99],[44.65,42.8],[44.0,42.88],[41.7,43.5],[41.25,43.75]]],
+[[[41.1,44.9],[43.13,44.59],[43.32,44.07],[43.4,44.06],[43.36,44.0],[41.22,44.0]]],
+[[[45.6,43.15],[46.0,43.45],[47.0,43.65],[47.9,43.6],[47.8,43.0],[48.2,42.4],[47.9,42.2],[47.2,41.9],[46.9,42.1],[47.0,42.5],[46.7,42.8],[46.0,42.95]]],
+[[[45.6,43.15],[46.0,43.45],[47.0,43.65],[47.9,43.6],[47.8,43.0],[48.2,42.4],[47.9,42.2],[47.5,42.05],[47.59,42.1],[47.35,42.4],[46.99,42.4],[46.9,42.1],[47.0,42.5],[46.7,42.8],[46.0,42.95]]],
+[[[46.9,42.1],[46.98,42.4],[47.35,42.4],[47.6,42.09],[47.2,41.9]]],
+[[[45.8,42.5],[46.0,42.95],[46.7,42.8],[47.0,42.5],[46.9,42.1],[46.6,41.95],[46.2,42.1]]],
+[[[42.37,41.98],[42.53,42.43],[42.71,42.5],[42.73,42.63],[42.58,42.69],[42.62,42.89],[43.25,42.82],[43.59,42.95],[43.59,42.89],[43.81,42.82],[43.68,42.56],[43.7,42.24],[43.48,41.91],[43.23,41.85],[43.2,41.72],[42.89,41.72],[42.78,41.59],[42.62,41.59],[42.66,41.78]]],
+[[[41.32,42.82],[41.35,42.95],[41.51,42.95],[41.72,43.28],[42.53,43.28],[43.44,43.02],[43.25,42.82],[42.62,42.89],[42.58,42.69],[42.73,42.63],[42.71,42.5],[42.53,42.43],[42.39,42.04],[41.6,42.11],[41.69,42.24],[41.48,42.37],[41.61,42.63]]],
+[[[41.32,42.82],[41.35,42.95],[41.51,42.95],[41.85,42.63],[41.85,42.51],[42.09,42.63],[42.07,42.95],[42.5,43.27],[41.95,43.21],[41.73,43.28],[42.53,43.28],[43.44,43.02],[43.25,42.82],[42.62,42.89],[42.58,42.69],[42.73,42.63],[42.71,42.5],[42.53,42.43],[42.39,42.04],[41.6,42.11],[41.69,42.24],[41.48,42.37],[41.61,42.63]]],
+[[[43.03,43.14],[43.44,43.02],[43.44,43.02],[43.2,43.02]],[[41.32,42.82],[41.35,42.95],[41.51,42.95],[41.85,42.63],[41.84,42.51],[42.09,42.63],[42.07,42.95],[42.5,43.27],[41.95,43.21],[41.73,43.28],[42.53,43.28],[42.77,43.21],[42.44,43.21],[42.34,43.09],[42.41,43.08],[42.39,42.95],[42.52,42.82],[42.61,42.82],[42.58,42.69],[42.73,42.63],[42.71,42.5],[42.53,42.43],[42.39,42.04],[41.6,42.11],[41.69,42.24],[41.48,42.37],[41.61,42.63]]],
+[[[40.0,43.41],[40.17,43.6],[40.74,43.6],[41.28,43.47],[41.41,43.34],[41.74,43.34],[41.51,42.95],[41.26,42.95],[41.13,43.08],[40.42,43.15],[40.22,43.41]]],
+[[[40.0,43.41],[40.17,43.6],[40.74,43.6],[41.95,43.21],[42.53,43.28],[42.07,42.95],[42.09,42.63],[41.83,42.5],[41.85,42.63],[41.44,43.02],[40.42,43.15],[40.22,43.41]]],
+[[[40.0,43.41],[40.17,43.6],[40.74,43.6],[42.03,43.21],[42.44,43.21],[42.07,42.95],[42.09,42.63],[41.83,42.5],[41.85,42.63],[41.44,43.02],[40.42,43.15],[40.22,43.41]]]
 ];
 var OUT={
  eng_irl:[0,1,2,3,4,5,6,7,8,9],
@@ -984,10 +1050,47 @@ var OUT={
  kefe:[730,732],
  kefpod:[733,672,734,735,736,731],
  kefpo:[733,672,734,735,736,732],
- ochak:[737]
+ ochak:[737],
+ chyh:[738],
+ kami2:[739,738],
+ mosk_03:[740,741,742,743,744,745,746],
+ 'pskov-republic@1505':[747],
+ smol_09:[748,749,750,751],
+ azov_ts:[752],
+ don_98:[753,754,755,756,757],
+ don_15:[758,754,755,756,757],
+ don_19:[758,754,755,756,757],
+ don_25:[758,754,755,756,757],
+ don_45:[759,754,755,756,757],
+ don_70:[760,761],
+ don_73:[762,763],
+ don_78:[764,763],
+ slob_65:[765,766,767],
+ kalm_71:[768,769,770,771,772],
+ 'nogai-horde@1640':[773,774],
+ don:[759,754,755,756,757],
+ cherk:[775,776],
+ azov:[777],
+ 'sloboda-ukraine@1680':[778,779,767],
+ 'crimean-khanate@1570':[780,781,782],
+ crim_69:[783,784,785],
+ crim_72:[786,787,785],
+ kabar:[788,789,790],
+ kab_74:[791,792,790],
+ shamk:[793],
+ tarki:[794],
+ gazik:[795],
+ avark:[796],
+ 'kingdom-of-imereti@1570':[797],
+ 'principality-of-mingrelia@1575':[798],
+ ming_00:[799],
+ ming_21:[800],
+ 'principality-of-abkhazia@1575':[801],
+ 'principality-of-abkhazia@1730':[802],
+ 'principality-of-abkhazia@1780':[803]
 };
 var MADE={};
-"eng_irl=Ck eng_dunk=Ckn scot=Ck commonwealth-of-england@1645=Ck commonwealth-of-england@1650=Ck cw_scot=Ck cw_dunk=Ckn conf_1642=Dkn gael_1540=Ck gael_1547=Ck gael_1556=Ck gael_1564=Ck gael_1595=Ck gael_1600=Ck kingdom-of-france@1502=Ck kingdom-of-france@1507=Ck fr_1526=Ck kingdom-of-france@1516=Ck kingdom-of-france@1529=Ck fr_1529=Ck fr_1540=Ck fr_1552=Ck fr_1556=Ck fr_1572=Ck kingdom-of-france@1602=Ck kingdom-of-france@1640=Ck kingdom-of-france@1645=Ck kingdom-of-france@1650=Ck kingdom-of-france@1653=Ck kingdom-of-france@1662=Ck kingdom-of-france@1670=Ck fr_1677=Ck fr_1683=Ckn fr_1713=Ckn kingdom-of-france@1763=Ck kingdom-of-france@1780=Ck duchy-of-lorraine@1632=Ck duchy-of-lorraine@1700=Ck nav_north=Ck nav_bearn=Ck huguenots@1622=Ck sp_1516=Ck sp_1535=Ck sp_1556=Ckn sp_1557=Ckn sp_1620=Ckn sp_1641p=Ckn sp_1641=Ckn sp_1652=Ckn sp_1674=Ck sp_1707=Ck sp_1713=Ck sp_1717=Ck sp_1718=Ck sp_1778=Ck aus_1707=Ck aus_1711=Ck cat=Ck nap=Ck nap_bou=Ck por_un=Ck hn_1516=Ckn hn_1526=Ckn hn_1528=Ckn hn_1536=Ckn hn_1543=Ckn sn_1556=Ckn sn_1572=Ckn sn_1579=Ck sn_1581=Ck sn_1588=Ck sn_1595=Ck sn_1600=Ck sn_1609=Ck sn_1629=Ck sn_1632=Ck sn_1640=Ck sn_1648=Ck sn_1659=Ck sn_1668=Ck sn_1678=Ck sn_1684=Ck sn_1697=Ck an=Ck dutch-republic@1627=Ck nl_1629=Ck dutch-republic@1671=Ck hm_1529=Ck hm_1534=Ck hm_1540=Ck hm_1547=Ck sic=Ck swiss-confederation@1530=Ck swiss-confederation@1541=Ck kingdom-of-sweden@1530=Ck kingdom-of-sweden@1575=Ck kingdom-of-sweden@1570=Ck sw_1581=Ck kingdom-of-sweden@1600=Ck swedish-empire@1615=Ck swedish-empire@1625=Ck swedish-empire@1630=Ck swedish-empire@1634=Ck swedish-empire@1638=Ck swedish-empire@1641=Ck swedish-empire@1643=Ck sw_1645=Ck sw_1645b=Ck sw_1648=Ckn sw_1658=Ckn sw_1660=Ckn sw_1679=Ckn sw_1702=Ckn sw_1706=Ckn sw_1710=Ckn sw_1712=Ckn sw_1713=Ck sw_1714=Ck kingdom-of-sweden@1725=Ck kingdom-of-sweden@1750=Ck denmark-norway@1627=Ck denmark-norway@1640=Ck denmark-norway@1650=Ck denmark-norway@1660=Ck denmark-norway@1665=Ck denmark-norway@1690=Ck dn_1712=Ck denmark-norway@1730=Ck strip=Ckn bv=Ck baltic=Ck fin_occ=Ck hm_1618=Ck boh44=Ck boh57=Ck kingdom-of-prussia@1703=Ck kingdom-of-prussia@1743=Ck kingdom-of-prussia@1750=Ck duchy-of-bavaria@1770=Ck duchy-of-bavaria@1785=Ck electorate-of-saxony@1690=Ck pal_all=Dkn upal=Ck heid=Dkn heidb=Dkn electorate-of-hanover@1710=Ck duchy-of-prussia@1530=Ck sav_nice=Dk house-of-savoy@1575=Ck house-of-savoy@1590=Ck house-of-savoy@1600=Ck house-of-savoy@1605=Ck house-of-savoy@1698=Ck house-of-savoy@1710=Ck house-of-savoy@1715=Ck house-of-savoy@1720=Ck kingdom-of-sardinia@1725=Ck duchy-of-milan@1530=Ck gen_1512=Ck gen_1556=Ck republic-of-genoa@1565=Ck republic-of-genoa@1575=Ck gen_main=Ck monf=Dk mantu=Cn parma=Cn modena=Cn papal-states@1610=Ck republic-of-florence@1560=Ck grand-duchy-of-tuscany@1575=Ck grand-duchy-of-tuscany@1700=Ck parmod=Cn republic-of-venice@1565=Ck republic-of-venice@1575=Ck republic-of-venice@1646=Ck republic-of-venice@1660=Ck republic-of-venice@1680=Ck republic-of-venice@1695=Ck republic-of-venice@1705=Ck republic-of-venice@1720=Ck kingdom-of-hungary@1515=Ck zap_1526=Ck zap_1529=Ck zap_1534=Ck zap_1540=Ck eastern-hungarian-kingdom@1550=Ck eastern-hungarian-kingdom@1553=Ck principality-of-transylvania@1605=Ck principality-of-transylvania@1693=Ck principality-of-upper-hungary@1684=Ck hung_1686=Dk wal_mich=Ck wal_mich3=Ck principality-of-wallachia@1595=Ck principality-of-wallachia@1745=Ck principality-of-wallachia@1780=Ck principality-of-moldavia@1605=Ck principality-of-moldavia@1765=Ck habsburg-monarchy@1739=Ck hm_1739=Ck durr=Ck belg=Ck eger=D egerkan=D egerkanvar=Dn morkan=Dkn kanizsa=D morea=Ck srb_1739=Ck montenegro=D liv_62=Ck plc_69=Ck plc_72=Ck plc_79=Ck plc_82=Ck polish-lithuanian-commonwealth@1590=Ck polish-lithuanian-commonwealth@1650=Ck plc_54=Ck plc_55=Ck polish-lithuanian-commonwealth@1720=Ck polish-lithuanian-commonwealth@1770=Ck plc_80=Dk polish-lithuanian-commonwealth@1793.5=Ck smol=Ck smolit=Ck eg_polot=Dk cour=Ck duchy-of-courland@1790=Ck hetb=Dn hetl=Dn sichz=Dk crim_75=Dk kerch=D kefaz=D kefe=D kefpod=Dk kefpo=Dk ochak=Dk".split(' ').forEach(function(s){ var p=s.split('='); MADE[p[0]]=p[1]; });
+"eng_irl=Ck eng_dunk=Ckn scot=Ck commonwealth-of-england@1645=Ck commonwealth-of-england@1650=Ck cw_scot=Ck cw_dunk=Ckn conf_1642=Dkn gael_1540=Ck gael_1547=Ck gael_1556=Ck gael_1564=Ck gael_1595=Ck gael_1600=Ck kingdom-of-france@1502=Ck kingdom-of-france@1507=Ck fr_1526=Ck kingdom-of-france@1516=Ck kingdom-of-france@1529=Ck fr_1529=Ck fr_1540=Ck fr_1552=Ck fr_1556=Ck fr_1572=Ck kingdom-of-france@1602=Ck kingdom-of-france@1640=Ck kingdom-of-france@1645=Ck kingdom-of-france@1650=Ck kingdom-of-france@1653=Ck kingdom-of-france@1662=Ck kingdom-of-france@1670=Ck fr_1677=Ck fr_1683=Ckn fr_1713=Ckn kingdom-of-france@1763=Ck kingdom-of-france@1780=Ck duchy-of-lorraine@1632=Ck duchy-of-lorraine@1700=Ck nav_north=Ck nav_bearn=Ck huguenots@1622=Ck sp_1516=Ck sp_1535=Ck sp_1556=Ckn sp_1557=Ckn sp_1620=Ckn sp_1641p=Ckn sp_1641=Ckn sp_1652=Ckn sp_1674=Ck sp_1707=Ck sp_1713=Ck sp_1717=Ck sp_1718=Ck sp_1778=Ck aus_1707=Ck aus_1711=Ck cat=Ck nap=Ck nap_bou=Ck por_un=Ck hn_1516=Ckn hn_1526=Ckn hn_1528=Ckn hn_1536=Ckn hn_1543=Ckn sn_1556=Ckn sn_1572=Ckn sn_1579=Ck sn_1581=Ck sn_1588=Ck sn_1595=Ck sn_1600=Ck sn_1609=Ck sn_1629=Ck sn_1632=Ck sn_1640=Ck sn_1648=Ck sn_1659=Ck sn_1668=Ck sn_1678=Ck sn_1684=Ck sn_1697=Ck an=Ck dutch-republic@1627=Ck nl_1629=Ck dutch-republic@1671=Ck hm_1529=Ck hm_1534=Ck hm_1540=Ck hm_1547=Ck sic=Ck swiss-confederation@1530=Ck swiss-confederation@1541=Ck kingdom-of-sweden@1530=Ck kingdom-of-sweden@1575=Ck kingdom-of-sweden@1570=Ck sw_1581=Ck kingdom-of-sweden@1600=Ck swedish-empire@1615=Ck swedish-empire@1625=Ck swedish-empire@1630=Ck swedish-empire@1634=Ck swedish-empire@1638=Ck swedish-empire@1641=Ck swedish-empire@1643=Ck sw_1645=Ck sw_1645b=Ck sw_1648=Ckn sw_1658=Ckn sw_1660=Ckn sw_1679=Ckn sw_1702=Ckn sw_1706=Ckn sw_1710=Ckn sw_1712=Ckn sw_1713=Ck sw_1714=Ck kingdom-of-sweden@1725=Ck kingdom-of-sweden@1750=Ck denmark-norway@1627=Ck denmark-norway@1640=Ck denmark-norway@1650=Ck denmark-norway@1660=Ck denmark-norway@1665=Ck denmark-norway@1690=Ck dn_1712=Ck denmark-norway@1730=Ck strip=Ckn bv=Ck baltic=Ck fin_occ=Ck hm_1618=Ck boh44=Ck boh57=Ck kingdom-of-prussia@1703=Ck kingdom-of-prussia@1743=Ck kingdom-of-prussia@1750=Ck duchy-of-bavaria@1770=Ck duchy-of-bavaria@1785=Ck electorate-of-saxony@1690=Ck pal_all=Dkn upal=Ck heid=Dkn heidb=Dkn electorate-of-hanover@1710=Ck duchy-of-prussia@1530=Ck sav_nice=Dk house-of-savoy@1575=Ck house-of-savoy@1590=Ck house-of-savoy@1600=Ck house-of-savoy@1605=Ck house-of-savoy@1698=Ck house-of-savoy@1710=Ck house-of-savoy@1715=Ck house-of-savoy@1720=Ck kingdom-of-sardinia@1725=Ck duchy-of-milan@1530=Ck gen_1512=Ck gen_1556=Ck republic-of-genoa@1565=Ck republic-of-genoa@1575=Ck gen_main=Ck monf=Dk mantu=Cn parma=Cn modena=Cn papal-states@1610=Ck republic-of-florence@1560=Ck grand-duchy-of-tuscany@1575=Ck grand-duchy-of-tuscany@1700=Ck parmod=Cn republic-of-venice@1565=Ck republic-of-venice@1575=Ck republic-of-venice@1646=Ck republic-of-venice@1660=Ck republic-of-venice@1680=Ck republic-of-venice@1695=Ck republic-of-venice@1705=Ck republic-of-venice@1720=Ck kingdom-of-hungary@1515=Ck zap_1526=Ck zap_1529=Ck zap_1534=Ck zap_1540=Ck eastern-hungarian-kingdom@1550=Ck eastern-hungarian-kingdom@1553=Ck principality-of-transylvania@1605=Ck principality-of-transylvania@1693=Ck principality-of-upper-hungary@1684=Ck hung_1686=Dk wal_mich=Ck wal_mich3=Ck principality-of-wallachia@1595=Ck principality-of-wallachia@1745=Ck principality-of-wallachia@1780=Ck principality-of-moldavia@1605=Ck principality-of-moldavia@1765=Ck habsburg-monarchy@1739=Ck hm_1739=Ck durr=Ck belg=Ck eger=D egerkan=D egerkanvar=Dn morkan=Dkn kanizsa=D morea=Ck srb_1739=Ck montenegro=D liv_62=Ck plc_69=Ck plc_72=Ck plc_79=Ck plc_82=Ck polish-lithuanian-commonwealth@1590=Ck polish-lithuanian-commonwealth@1650=Ck plc_54=Ck plc_55=Ck polish-lithuanian-commonwealth@1720=Ck polish-lithuanian-commonwealth@1770=Ck plc_80=Dk polish-lithuanian-commonwealth@1793.5=Ck smol=Ck smolit=Ck eg_polot=Dk cour=Ck duchy-of-courland@1790=Ck hetb=Dn hetl=Dn sichz=Dk crim_75=Dk kerch=D kefaz=D kefe=D kefpod=Dk kefpo=Dk ochak=Dk chyh=Ck kami2=Dk mosk_03=Ck pskov-republic@1505=Ck smol_09=Ck azov_ts=Dk don_98=Dk don_15=Dk don_19=Dk don_25=Dk don_45=Dk don_70=Dk don_73=Dk don_78=Dk slob_65=Ck kalm_71=Ck nogai-horde@1640=Ck don=Dk cherk=Dk azov=D sloboda-ukraine@1680=Ck crimean-khanate@1570=Ck crim_69=Dk crim_72=Dk kabar=D kab_74=Dk shamk=D tarki=D gazik=D avark=D kingdom-of-imereti@1570=Ck principality-of-mingrelia@1575=Ck ming_00=Ck ming_21=Ck principality-of-abkhazia@1575=Ck principality-of-abkhazia@1730=Ck principality-of-abkhazia@1780=Ck".split(' ').forEach(function(s){ var p=s.split('='); MADE[p[0]]=p[1]; });
 for(var k in OUT) UNITS['e5_'+k]=OUT[k].reduce(function(a,n){ return a.concat(n.length?[n]:TILE[n]); },[]);
 function A(o){ STATES.push(o); }
 // a state's story as steps [until, outline, note, extra]; from, steps, and what hand-drawn (D) shapes rest on
@@ -1024,11 +1127,11 @@ A({id:'english-colonial-empire',n:'English colonies',abbr:'England',t:1707.33,ca
 A({id:'british-colonial-empire',n:'British Empire',abbr:'Britain',cap:'London',fdr:'Union of England and Scotland, 1 May 1707',lr:'Most colonies independent by 1983; the rest are called overseas territories since 2002',note:'Gibraltar was captured from Spain in 1704 and ceded in 1713; it became the lasting British base at the entrance to the Mediterranean.',srcs:[700]});
 // ---------- France ----------
 A({id:'kingdom-of-france',cut:['principality-of-orange','duchy-of-lorraine','kingdom-of-navarre','kingdom-of-spain','spanish-netherlands','habsburg-netherlands'],
- frames:R(1502,[[1504.1,'kingdom-of-france@1502','With Milan and the northern half of the kingdom of Naples'],[1512.45,'kingdom-of-france@1507','With Milan, held since 1499'],[1515.75,'fr_1526','The Swiss drove the French from Milan in 1512'],[1521.89,'kingdom-of-france@1516','With Milan, taken again after the battle of Marignano in September 1515'],[1523.6,'kingdom-of-france@1529','Milan lost in November 1521'],[1536.2,'fr_1529','With the lands of the duke of Bourbon, seized in August 1523'],
-  [1552.35,'fr_1540','With Savoy and Piedmont, occupied in 1536'],[1556,'fr_1552','With Metz, Toul and Verdun, taken between April and June 1552'],[1559.25,'fr_1556','With Corsica, returned to Genoa in 1559, and Calais, taken in January 1558'],[1601.05,'fr_1572','Savoy and Corsica given back by the peace of Cateau-Cambrésis in April 1559'],
+ frames:R(1502,[[1504.1,'kingdom-of-france@1502','With Milan and the northern half of the kingdom of Naples'],[1512.45,'kingdom-of-france@1507','With Milan, held since 1499'],[1515.75,'fr_1526','The Swiss drove the French from Milan in 1512 (month not confirmed)'],[1521.89,'kingdom-of-france@1516','With Milan, taken again after the battle of Marignano in September 1515'],[1523.6,'kingdom-of-france@1529','Milan lost in November 1521'],[1536.2,'fr_1529','With the lands of the duke of Bourbon, seized in August 1523'],
+  [1552.35,'fr_1540','With Savoy and Piedmont, occupied in 1536 (month not confirmed)'],[1556,'fr_1552','With Metz, Toul and Verdun, taken between April and June 1552 (day not confirmed)'],[1559.25,'fr_1556','With Corsica, returned to Genoa in 1559, and Calais, taken in January 1558'],[1601.05,'fr_1572','Savoy and Corsica given back by the peace of Cateau-Cambrésis in April 1559'],
   [1639.5,'kingdom-of-france@1602','With Bresse and Bugey, gained from Savoy by the treaty of Lyon in January 1601'],[1642,'kingdom-of-france@1640','With land under French troops in the Thirty Years War, above all Alsace from 1639'],[1648.8,'kingdom-of-france@1645','With land under French troops: Alsace, Catalonia and Roussillon, as in Cliopatria'],[1652.8,'kingdom-of-france@1650','With most of Alsace, recognised in the peace of Westphalia'],[1659.85,'kingdom-of-france@1653','With most of Alsace, recognised in the peace of Westphalia'],[1668.33,'kingdom-of-france@1662','With Roussillon and Artois, gained by the peace of the Pyrenees in November 1659'],[1674.5,'kingdom-of-france@1670','With towns in Flanders, kept at the treaty of Aix-la-Chapelle on 2 May 1668'],
-  [1681.75,'fr_1677','With the Franche-Comté, taken in 1674 and ceded in 1678'],[1697.8,'fr_1683','With Strasbourg, taken in 1681'],[1766.15,'fr_1713',''],[1768.37,'kingdom-of-france@1763','With Lorraine, joined in 1766'],[1791,'kingdom-of-france@1780','With Corsica, bought from Genoa in May 1768']])});
-A({id:'duchy-of-lorraine',t:1766.15,frames:R(1632,[[1661.16,'duchy-of-lorraine@1632','Occupied by France from 1634 to 1661'],[1766.15,'duchy-of-lorraine@1700','Occupied by France from 1670 until the treaty of Ryswick in 1697, and in part during the war of 1701-1714']])});
+  [1681.75,'fr_1677','With the Franche-Comté, taken in 1674 and ceded in 1678 (month not confirmed)'],[1697.8,'fr_1683','With Strasbourg, taken in 1681'],[1766.15,'fr_1713',''],[1768.37,'kingdom-of-france@1763','With Lorraine, joined in 1766'],[1791,'kingdom-of-france@1780','With Corsica, bought from Genoa in May 1768']])});
+A({id:'duchy-of-lorraine',t:1766.15,frames:R(1632,[[1661.16,'duchy-of-lorraine@1632','Occupied by France from 1634 to 1661'],[1766.15,'duchy-of-lorraine@1700','Occupied by France from 1670 until the treaty of Ryswick in 1697, and in part during the war of 1701-1714 (month not confirmed)']])});
 A({id:'house-of-bourbon',t:1523.6});
 A({id:'principality-of-orange',t:1713.28,note:'A small state on the Rhône beside the papal land. It passed to the house of Nassau in the 16th century, and through William of Orange its name came to the Netherlands. Louis XIV took it in 1672 and 1682.',srcs:[700]});
 A({id:'county-of-foix',t:1512.6,lr:'Its counts were also kings of Navarre from 1479; from 1512 their lands are shown together under Navarre'});
@@ -1043,30 +1146,30 @@ A({id:'corsican-republic',n:'Corsican Republic',abbr:'Corsica',f:1755.54,t:1769.
 A({id:'kingdom-of-spain',n:'Spain',abbr:'Spain',cap:'Madrid; Valladolid 1601-1606',fdr:'Charles I, who became king of Castile and Aragon in 1516',lr:'Exists today',
  note:'Several kingdoms under one king, each with its own laws until Philip V abolished those of the crown of Aragon after 1714. Naples, Portugal (1580-1640) and the Spanish Netherlands had the same king and are shown on their own.',srcs:[702,703],cut:['kingdom-of-england','commonwealth-of-england','catalonia'],
  frames:R(1516.1,[[1535.84,'sp_1516','With Sardinia and Sicily, inherited with Aragon'],[1556.05,'sp_1535','With the duchy of Milan, taken over when the last Sforza duke died in 1535'],[1557.41,'sp_1556','With the Free County of Burgundy, kept when Charles V divided his lands'],
- [1620.7,'sp_1557','With the garrisons on the coast of Tuscany (the Presidi) and the Free County of Burgundy'],[1631.95,'sp_1620','With the part of the Palatinate that Cliopatria shows under Spain from 1622'],[1636,'sp_1557',''],[1641.05,'sp_1620','With the part of the Palatinate that Cliopatria shows under Spain'],
+ [1620.7,'sp_1557','With the garrisons on the coast of Tuscany (the Presidi) and the Free County of Burgundy'],[1631.95,'sp_1620','With the part of the Palatinate that Cliopatria shows under Spain from 1622 (month not confirmed)'],[1636,'sp_1557',''],[1641.05,'sp_1620','With the part of the Palatinate that Cliopatria shows under Spain'],
  [1648.8,'sp_1641p','Without Catalonia, which had put itself under the king of France'],[1652.78,'sp_1641','Without Catalonia, which had put itself under the king of France'],[1674.5,'sp_1652','Roussillon stayed with France and was ceded in 1659'],
- [1707.2,'sp_1674','The Free County of Burgundy was lost to France in 1674'],[1713.28,'sp_1707','Milan passed to Austria in 1707'],[1717.65,'sp_1713','Sardinia and Sicily were given up in the peace of Utrecht in 1713'],[1718.5,'sp_1717','With Sardinia, taken back from Austria'],
+ [1707.2,'sp_1674','The Free County of Burgundy was lost to France in 1674 (month not confirmed)'],[1713.28,'sp_1707','Milan passed to Austria in 1707 (month not confirmed)'],[1717.65,'sp_1713','Sardinia and Sicily were given up in the peace of Utrecht in 1713'],[1718.5,'sp_1717','With Sardinia, taken back from Austria (month not confirmed)'],
  [1720.13,'sp_1718','Spanish troops landed on Sicily in July 1718; both islands were given up again in 1720'],[1778.2,'sp_1713',''],[1791,'sp_1778','']])});
 A({id:'pro-habsburg-spain',n:'Spain of Archduke Charles',abbr:'Archduke Charles',f:1705.8,t:1714.7,cap:'Barcelona',fdr:'Archduke Charles of Austria, the rival of Philip V',lr:'Barcelona surrendered to Philip V in 1714',
  note:'In the war over the Spanish crown Catalonia and other lands of the crown of Aragon took the side of the archduke. Philip V then abolished their old laws and institutions.',srcs:[702],
- frames:R(1705.8,[[1707.5,'aus_1707','Land of the archduke as Cliopatria shows it from 1702; the line moved with the armies',{ov:1}],[1714.7,'aus_1711','Catalonia and the Balearic Islands; the exact front changed often',{ov:1}]])});
+ frames:R(1705.8,[[1707.5,'aus_1707','Land of the archduke as Cliopatria shows it from 1702; the line moved with the armies',{ov:1}],[1714.7,'aus_1711','Catalonia and the Balearic Islands; the exact front changed often. Month of the end not confirmed',{ov:1}]])});
 A({id:'catalonia',n:'Catalonia (under France)',abbr:'Catalonia',f:1641.05,t:1652.78,cap:'Barcelona',fdr:'The revolt of the Reapers in 1640; republic declared on 17 January 1641',lr:'Barcelona fell to the Spanish army in 1652 after a year of siege',
  note:'Six days after declaring a republic under French protection the Catalans recognised King Louis XIII as count of Barcelona. Philip IV promised in 1644 to respect their laws. France gave up the land in 1652 but kept Roussillon.',srcs:[702],
- frames:R(1641.05,[[1652.78,'cat','Outline of 1640 to 1642; the front moved in later years']])});
+ frames:R(1641.05,[[1652.78,'cat','Outline of 1640 to 1642; the front moved in later years. Month of the end not confirmed']])});
 A({id:'kingdom-of-france',cut:['catalonia']});
-A({id:'kingdom-of-naples',srcs:[702],frames:R(1516.1,[[1707.5,'nap','Under the kings of Spain and their viceroys']]).concat(R(1734.4,[[1762,'nap_bou','With Sicily. Charles, a son of Philip V of Spain, was put in as king after the conquest of 1734']]))});
+A({id:'kingdom-of-naples',srcs:[702],frames:R(1516.1,[[1707.5,'nap','Under the kings of Spain and their viceroys']]).concat(R(1734.4,[[1762,'nap_bou','With Sicily. Charles, a son of Philip V of Spain, was put in as king after the conquest of 1734 (month not confirmed)']]))});
 // ---------- Portugal ----------
 A({id:'kingdom-of-portugal',frames:R(1580.65,[[1640.92,'por_un','A kingdom with its own laws and council, but under the kings of Spain, recognised by the Cortes of Tomar in 1581. A coup in Lisbon on 1 December 1640 ended this']])});
 A({id:'iberian-union',drop:1});
 // ---------- The Low Countries ----------
 A({id:'habsburg-netherlands',n:'Habsburg Netherlands',abbr:'Netherlands',c:'#c9a24a',f:1516.1,t:1556.05,cap:'Brussels',fdr:'Philip the Handsome, who inherited the lands from his mother Mary of Burgundy in 1482',lr:'Charles V left them to his son Philip II of Spain in 1555-1556',
  note:'Charles V, born in the Low Countries, brought all seventeen provinces under his rule, the last in 1543. In 1549 he laid down that they should always have the same lord. Before 1516 they are shown with the Habsburg lands.',srcs:[703],
- frames:R(1516.1,[[1524.5,'hn_1516','With the Free County of Burgundy'],[1528.8,'hn_1526','With Friesland'],[1536.5,'hn_1528','With Utrecht'],[1543.7,'hn_1536','With Groningen'],[1556.05,'hn_1543','With Guelders, the last of the seventeen provinces']])});
+ frames:R(1516.1,[[1524.5,'hn_1516','With the Free County of Burgundy'],[1528.8,'hn_1526','With Friesland (year from general knowledge, month not confirmed)'],[1536.5,'hn_1528','With Utrecht (year from general knowledge, month not confirmed)'],[1543.7,'hn_1536','With Groningen (year from general knowledge, month not confirmed)'],[1556.05,'hn_1543','With Guelders, the last of the seventeen provinces']])});
 A({id:'spanish-netherlands',n:'Spanish Netherlands',abbr:'Sp. Netherlands',c:'#d9b25f',f:1556.05,t:1714.18,cap:'Brussels',fdr:'Philip II of Spain, on the abdication of his father Charles V',lr:'Ceded to Austria in the treaty of Rastatt in 1714',
  note:'The north broke away in 1581. From 1598 to 1621 Isabella, a daughter of Philip II, and her husband Archduke Albert ruled the rest. France took most of Artois in 1659 and more towns later.',srcs:[703],
  cut:['kingdom-of-england','commonwealth-of-england'],
- frames:R(1556.05,[[1572.25,'sn_1556','All seventeen provinces'],[1579.06,'sn_1572',''],[1581.56,'sn_1579','The northern provinces made the Union of Utrecht in January 1579'],[1588,'sn_1581',''],[1595,'sn_1588',''],[1600,'sn_1595',''],[1609.3,'sn_1600',''],[1629.7,'sn_1609',''],
- [1632.65,'sn_1629','\'s-Hertogenbosch lost to the Dutch in 1629'],[1640,'sn_1632',''],[1648.4,'sn_1640',''],[1659.85,'sn_1648',''],[1668.33,'sn_1659','Most of Artois given to France in 1659'],[1678.7,'sn_1668',''],[1684.5,'sn_1678',''],[1697.8,'sn_1684',''],
+ frames:R(1556.05,[[1572.25,'sn_1556','All seventeen provinces'],[1579.06,'sn_1572','Without the towns of Holland and Zeeland that rose in 1572 (from general knowledge, month not confirmed)'],[1581.56,'sn_1579','The northern provinces made the Union of Utrecht in January 1579'],[1588,'sn_1581',''],[1595,'sn_1588',''],[1600,'sn_1595',''],[1609.3,'sn_1600',''],[1629.7,'sn_1609',''],
+ [1632.65,'sn_1629','\'s-Hertogenbosch lost to the Dutch in 1629'],[1640,'sn_1632',''],[1648.4,'sn_1640',''],[1659.85,'sn_1648',''],[1668.33,'sn_1659','Most of Artois given to France in 1659'],[1678.7,'sn_1668',''],[1684.5,'sn_1678',''],[1697.8,'sn_1684','Without Luxembourg, held by France from 1684 to 1697 (from general knowledge, months not confirmed)'],
  [1713.28,'sn_1697','Occupied by France from 1701 on behalf of Philip V, the grandson of Louis XIV'],[1714.18,'an','']])});
 A({id:'austrian-netherlands',n:'Austrian Netherlands',abbr:'Au. Netherlands',c:'#e0b87a',f:1714.18,t:1794.72,cap:'Brussels',fdr:'Ceded to the Austrian Habsburgs in the treaty of Rastatt in 1714',lr:'Taken by France in 1794; Austria gave up its claim in 1797',
  note:'The former Spanish provinces, a buffer between the Dutch Republic and France. The treaty of the Barrier of 1715 let Dutch troops garrison several fortresses. The bishopric of Liège was a state of its own.',srcs:[703],
@@ -1078,11 +1181,11 @@ A({id:'dutch-republic',n:'Dutch Republic',abbr:'Dutch Republic',f:1581.56,fdr:'S
  frames:R(1622,[[1629.7,'dutch-republic@1627',''],[1632.65,'nl_1629','With \'s-Hertogenbosch, taken in 1629']]).concat(R(1670,[[1677,'dutch-republic@1671','At war with France from 1672 to 1678']]))});
 // ---------- Neighbours that give way ----------
 A({id:'habsburg-monarchy',cut:['austrian-netherlands','habsburg-netherlands','spanish-netherlands','kingdom-of-spain','kingdom-of-naples'],
- plus:R(1529,[[1534,'hm_1529',''],[1540,'hm_1534',''],[1547,'hm_1540',''],[1556,'hm_1547','']]).concat(R(1707.5,[[1713,'nap','With Naples, conquered in 1707']]),R(1720.13,[[1721,'sic','With Sicily, given by Savoy in exchange for Sardinia in 1720']]))});
+ plus:R(1529,[[1534,'hm_1529',''],[1540,'hm_1534',''],[1547,'hm_1540',''],[1556,'hm_1547','']]).concat(R(1707.5,[[1713,'nap','With Naples, conquered in 1707 (month not confirmed)']]),R(1720.13,[[1721,'sic','With Sicily, given by Savoy in exchange for Sardinia in 1720']]))});
 A({id:'holy-roman-empire-minor-states',cut:['habsburg-netherlands','spanish-netherlands','dutch-republic','union-of-utrecht','austrian-netherlands']});
 
 // ---------- Switzerland ----------
-A({id:'swiss-confederation',frames:R(1529,[[1536.2,'swiss-confederation@1530',''],[1556,'swiss-confederation@1541','With the Vaud, conquered by Bern and Fribourg in 1536',{srcs:[25,703]}]])});
+A({id:'swiss-confederation',frames:R(1529,[[1536.2,'swiss-confederation@1530',''],[1556,'swiss-confederation@1541','With the Vaud, conquered by Bern and Fribourg in 1536 (month not confirmed)',{srcs:[25,703]}]])});
 // ---------- Scandinavia: Sweden and its possessions, Denmark-Norway ----------
 A({id:'kingdom-of-sweden',srcs:[308,704],
  note:'Left the union with Denmark for good in 1523. Between 1561 and 1660 Sweden won Estonia, Livonia, Ingria, the south of today\'s Sweden and lands in northern Germany. The peace treaties of 1719 to 1721 took most of what lay overseas.',
@@ -1284,4 +1387,75 @@ var KF='The coast strip and the box of Azov are drawn by hand';
 P('ottoman-empire',1500,[[1637.46,'kefaz','With Kefe on the coast of Crimea, Ottoman since 1475, and Azov, since 1471'],[1642.7,'kefe','Cossacks held Azov from 1637; the Ottomans came back in September 1642'],[1672.66,'kefaz','With Kefe and Azov'],[1673,'kefpod','With Kefe, Azov and Podolia, whose fortress Kamianets was taken in 1672 (month not confirmed)'],[1696,'kefaz','With Kefe and Azov'],[1696.55,'kefpod','With Kefe, Azov and Podolia'],[1699.07,'kefpo','With Podolia, given back to Poland at Karlowitz in January 1699. Azov was taken by Peter the Great in 1696 (month not confirmed)'],[1711.55,'kefe','With Kefe'],[1739.7,'kefaz','With Kefe and with Azov, handed back in 1711 (month not confirmed)'],[1774.55,'kefe','With Kefe']],KF);
 ['nogai-horde','don-cossacks','kalmyk-khanate','circassia'].forEach(function(i){ A({id:i,cut:['ottoman-empire','tsardom-of-russia']}); });
 P('ottoman-empire',1538.7,[[1673,'ochak','With Ochakiv, Ottoman after the campaign of 1538 (month not confirmed)']],'Cut by hand; how far inland Ottoman rule went is not known');
+// the right bank round Chyhyryn, which the generated outline gives to the Zaporozhians, and Kamianets, just beside the generated border
+P('polish-lithuanian-commonwealth',1667.11,[[1772.72,'chyh','With the right bank of the Dnieper, left to Poland by the truce of Andrusovo of 9 February 1667. Hetman Petro Doroshenko, who had put himself under the sultan, held it for some years, which is not shown']],'The southern edge is cut by hand');
+P('polish-lithuanian-commonwealth',1772.72,[[1791,'kami2','With Kamianets, and with the right bank of the Dnieper round Chyhyryn']],'Both corners are drawn by hand');
+// ---------- Moscow, Russia, the khanates and the steppe ----------
+var DN='The land of the Don Cossacks: the northern part of what the generated map gives to the Nogais, cut along the 47th parallel';
+A({id:'grand-principality-of-moscow',srcs:[709]});
+A({id:'grand-principality-of-moscow',cut:['grand-duchy-of-lithuania']});
+P('grand-principality-of-moscow',1503.23,[[1507,'mosk_03','With Chernihiv, Novhorod-Siverskyi and Starodub, left to Moscow by the truce of 25 March 1503']]);
+P('grand-principality-of-moscow',1510.04,[[1512,'pskov-republic@1505','With Pskov, whose assembly bell was taken down on 13 January 1510']]);
+A({id:'tsardom-of-russia',n:'Tsardom of Russia',abbr:'Russia',f:1547.05,t:1721.84,cap:'Moscow, from the reign of Peter the Great Saint Petersburg (founded in 1703)',srcs:[709],
+ fdr:'Ivan IV, crowned tsar on 16 January 1547',lr:'Became the Russian Empire on 2 November 1721, after the victory over Sweden',
+ note:'It took Kazan in 1552 and Astrakhan in 1556 and reached the Pacific in 1639. After the Time of Troubles, with Polish troops in the country, an assembly chose Michael Romanov as tsar in 1613.',
+ cut:['khanate-of-kazan','astrakhan-khanate','don-cossacks','sloboda-ukraine']});
+P('tsardom-of-russia',1609,[[1611.45,'smol_09','With Smolensk, under Polish siege from 29 September 1609 to 13 June 1611']]);
+P('polish-lithuanian-commonwealth',1611.45,[[1612,'smol_09','With Smolensk, taken on 13 June 1611']]);
+P('tsardom-of-russia',1696.55,[[1708.55,'azov_ts','With Azov, taken in July 1696'],[1711.55,'don_98','With the Don and with Azov, which the treaty of the Pruth of 23 July 1711 gave back'],[1718,'don_15','With the Don'],[1721.84,'don_19','With the Don']],DN+'; the box of Azov is drawn by hand');
+A({id:'eguo',n:'Russian Empire',abbr:'Russia',f:1721.84,cap:'Saint Petersburg',srcs:[709],fdr:'Peter the Great, made emperor on 2 November 1721',lr:'The Russian Republic was proclaimed in 1917',
+ note:'The empire of the tsars, from the Baltic to the Pacific. Peter the Great founded its capital in 1703 on land won from Sweden.',cut:['kalmyk-khanate','sloboda-ukraine','khanate-of-sibir']});
+P('eguo',1721.84,[[1738,'don_25','With the Don'],[1769,'don_45','With the Don'],[1772,'don_70','With the Don'],[1775,'don_73','With the Don'],[1783,'don_78','With the Don']],DN);
+P('eguo',1765.57,[[1769,'slob_65','With Sloboda Ukraine, made a province in 1765']]);
+P('eguo',1771.05,[[1772,'kalm_71','With the land of the Kalmyks, annexed in 1771']]);
+A({id:'astrakhan-khanate',t:1556.42,srcs:[709],lr:'Taken by the troops of Ivan IV of Russia on 2 June 1556'});
+A({id:'khanate-of-sibir',t:1598.6,srcs:[709],lr:'The Cossack Yermak took its capital in 1582; the last khan, Kuchum, was beaten near the Ob in August 1598',cut:['tsardom-of-russia']});
+A({id:'nogai-horde',srcs:[709],cut:['don-cossacks','crimean-khanate','eguo'],frames:R(1642,[[1738,'nogai-horde@1640','The Lesser Horde on the Kuban, founded in 1557']])});
+A({id:'don-cossacks',n:'Don Cossacks',abbr:'Don Cossacks',t:1708.55,cap:'Cherkassk',srcs:[709],cut:['sloboda-ukraine'],
+ fdr:'Free Cossacks of the lower Don; their villages are first recorded in 1549',lr:'Their rising under Kondraty Bulavin ended with his death in 1708',
+ note:'A free Cossack community on the Don that fought for the tsar at Kazan in 1552 and held the Ottoman fortress of Azov from 1637 to 1642. Stenka Razin, one of them, led a great rising in 1670.',
+ frames:R(1642,[[1708.55,'don','After the rising of 1707 and 1708 the Don is shown under Russia (month not confirmed), though the Cossacks kept their own order']],DN)});
+P('don-cossacks',1570,[[1642,'cherk','With the lower Don round Cherkassk (year of the beginning not confirmed)']],'Cut by hand');
+P('don-cossacks',1637.46,[[1642,'azov','With Azov, taken from the Ottomans in 1637']],'The box of Azov is drawn by hand');
+A({id:'kalmyk-khanate',n:'Kalmyk Khanate',abbr:'Kalmyks',t:1771.05,srcs:[709],fdr:'Kho Orluk, who led the Torghut, western Mongols, to the lower Volga in 1630',
+ lr:'Annexed by Russia in 1771, when most of the Kalmyks left for Dzungaria',
+ note:'Mongol herders on both banks of the lower Volga, mostly allies of the tsar, with free access to Russian border markets. The khanate was strongest under Ayuka Khan, who died in 1724.'});
+A({id:'sloboda-ukraine',n:'Sloboda Ukraine',abbr:'Sloboda',f:1650,t:1765.57,cap:'Sumy, until 1743',srcs:[709],cut:['zaporozhian-cossacks'],
+ fdr:'Ukrainian Cossacks who settled on the Russian border from the 1620s on',lr:'Catherine II dissolved the regiments by a decree of 28 July 1765 and made the land a province',
+ note:'Cossack regiments at Kharkiv, Sumy, Okhtyrka, Izium and Ostrogozhsk that guarded the border against the Tatars. They ran their own affairs under the tsar.',
+ frames:R(1650,[[1670,'sloboda-ukraine@1680','Organised in the Cossack way from 1650']])});
+A({id:'crimean-khanate',cut:['don-cossacks'],frames:R(1572,[[1579,'crimean-khanate@1570','']]).concat(R(1738,[[1772,'crim_69','With the Nogais of the Kuban'],[1775,'crim_72','With the Nogais of the Kuban']],'Cut along the 47th parallel; the Don was Russian'))});
+// ---------- The Caucasus ----------
+var CA='Drawn by hand from towns, rivers and the ridge of the mountains named in the articles; no map with the border was found';
+A({id:'kabardia',n:'Kabardia',abbr:'Kabardia',c:'#c2557a',f:1500,t:1774.55,srcs:[710],cut:['astrakhan-khanate'],
+ fdr:'The Circassian princes east of the Urup, apart from the western Circassians since the 15th century',
+ lr:'The treaty of Küçük Kaynarca of 1774 counted it as Russian, which the Kabardians did not accept; they fought on until about 1825',
+ note:'The eastern part of Circassia, held by several princely families. Its prince Temruqo allied himself with Moscow in 1557, and his daughter Maria married Ivan IV in 1561. The treaty of Belgrade of 1739 recognised it as independent.',
+ frames:R(1500,[[1774.55,'kabar','Drawn from 1500; the division from western Circassia is older. How far it reached into the steppe changed often']],'By hand between the rivers Urup, Terek and Sunzha and the ridge of the Caucasus, the borders the article on Kabardia names')});
+['circassia','kalmyk-khanate','kingdom-of-kartli','ottoman-empire','tsardom-of-russia','nogai-horde','kingdom-of-imereti','principality-of-mingrelia','eguo'].forEach(function(i){ A({id:i,cut:['kabardia']}); });
+P('eguo',1774.55,[[1775,'kab_74','With Kabardia, given to Russia by the treaty of 1774']]);
+A({id:'circassia',srcs:[710]});
+A({id:'shamkhalate-of-tarki',n:'Shamkhalate of Tarki',abbr:'Shamkhalate',c:'#7a5ea8',f:1500,t:1813.8,cap:'Kumukh, from about 1642 Tarki',srcs:[710],cut:['tsardom-of-russia','astrakhan-khanate'],
+ fdr:'The shamkhals, lords of Kumukh in Dagestan since the Middle Ages; drawn from 1500',
+ lr:'Its annexation by Russia was concluded by the treaty of Gulistan in 1813; the title was abolished in 1867',
+ note:'A state of the Kumyks between the mountains of Dagestan and the Caspian Sea. It fought Russian forts on the Sunzha and Terek in the 16th century and counted as Ottoman in the 1580s and 1590s. In 1722 its ruler received Peter the Great as a friend.',
+ frames:R(1500,[[1642,'shamk','With Kumukh in the mountains'],[1813.8,'tarki','Without Kumukh, which chose a ruler of its own in 1642']],CA)});
+A({id:'gazikumukh-khanate',n:'Gazikumukh Khanate',abbr:'Gazikumukh',c:'#3f8f7f',f:1642,t:1813.8,cap:'Kumukh',srcs:[710],
+ fdr:'Alibek II, of the family of the shamkhals, elected ruler in 1642',
+ note:'The state of the Laks in the mountains of Dagestan. Its ruler Surkhay was given the title khan of Shirvan and Gazikumukh and for a time lived at Shemakha.',
+ frames:R(1642,[[1813.8,'gazik','Drawn until Dagestan went to Russia by the treaty of Gulistan in 1813. Shirvan is not included']],CA)});
+A({id:'avar-khanate',n:'Avar Khanate',abbr:'Avars',c:'#a89a3c',f:1500,t:1813.8,srcs:[710],
+ fdr:'A state in the mountains of Dagestan from the early 13th century; drawn from 1500',lr:'Abolished by Russia in 1864, after the Caucasian War',
+ note:'A loose state of mountain communities, many of which governed themselves. The Avars defeated the army of Nader Shah in 1741, and the khanate was strongest under Umma Khan, 1775 to 1801.',
+ frames:R(1500,[[1813.8,'avark','Drawn until Dagestan went to Russia by the treaty of Gulistan in 1813']],CA)});
+['shamkhalate-of-tarki','gazikumukh-khanate','avar-khanate'].forEach(function(k){
+ ['eguo','kalmyk-khanate','kingdom-of-kakheti','kingdom-of-kartli','kingdom-of-kartli-kakheti','khanates-of-the-caucasus','safavid-dynasty','ottoman-empire','afsharid-iran','shirvan'].forEach(function(i){ A({id:i,cut:[k]}); });
+});
+// western Georgia: nothing in the generated data 1579-1612
+G('kingdom-of-imereti',[[1579,1612,'kingdom-of-imereti@1570','']]);
+G('principality-of-mingrelia',[[1579,1612,'principality-of-mingrelia@1575',''],[1700,1721,'ming_00','Zugdidi stays Mingrelian: Abkhazia grew only as far as the river Enguri'],[1721,1811,'ming_21','']]);
+G('principality-of-abkhazia',[[1579,1612,'principality-of-abkhazia@1575',''],[1700,1727,'principality-of-abkhazia@1730','As far as the Enguri, its later border'],[1788,1811,'principality-of-abkhazia@1780','']]);
+A({id:'principality-of-mingrelia',srcs:[710]});A({id:'principality-of-abkhazia',srcs:[710]});
+A({id:'principality-of-svaneti',n:'Principality of Svaneti',abbr:'Svaneti',srcs:[710],fdr:'The Dadeshkeliani family, which came out on top on the upper Enguri by the 1720s',
+ lr:'Accepted Russian overlordship in 1833 and was annexed in 1858',note:'A high mountain valley in the west of Georgia. The Svans had been practically independent under local princes since the Kingdom of Georgia fell apart in the 1460s.'});
 })();
