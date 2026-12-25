@@ -51,7 +51,7 @@ EMPERORS.push(
   {y:"french-indochina",ln:"kings-of-cambodia",n:"Norodom",t:"Norodom",b:1834.09,d:1904.311,rf:1863.61,rt:1904.311,note:"King of Cambodia, since 1860."},
   {y:"french-indochina",ln:"kings-of-cambodia",n:"Sisowath",t:"Sisowath",b:1840.683,d:1927.603,rf:1904.32,rt:1927.603,note:"King of Cambodia."},
   {y:"french-indochina",ln:"kings-of-cambodia",n:"Sisowath Monivong",t:"Sisowath Monivong",b:1875.986,d:1941.307,rf:1927.603,rt:1941.307,note:"King of Cambodia."},
-  {y:"french-indochina",ln:"kings-of-cambodia",n:"Norodom Sihanouk",t:"Norodom Sihanouk",b:1922.83,d:2012.787,rf:1941.31,rt:1955.164,note:"King of Cambodia. Abdicated."},
+  {y:"french-indochina",ln:"kings-of-cambodia",n:"Norodom Sihanouk",t:"Norodom Sihanouk",b:1922.83,d:2012.787,rf:1941.31,rt:1953.857,note:"Reigned on until 1955. King of Cambodia. Abdicated."},
 // trinh-lords
   {y:"trinh-lords",n:"Trịnh Kiểm",t:"Trịnh Kiểm",b:1503.701,d:1570.238,rf:1545,rt:1570.238,pre:1},
   {y:"trinh-lords",n:"Trịnh Cối",t:"Trịnh Cối",d:1584,rf:1570.238,rt:1572,pre:1},
@@ -161,14 +161,14 @@ EMPERORS.push(
   {y:"sultanate-of-kedah",n:"Ahmad Tajuddin Mukarram Shah",t:"Ahmad Tajuddin Mukarram Shah",rf:1854,rt:1879},
   {y:"sultanate-of-kedah",n:"Zainal Rashid Mu'adzam Shah II",t:"Zainal Rashid Mu'adzam Shah II",rf:1879,rt:1881.723},
   {y:"sultanate-of-kedah",n:"Abdul Hamid Halim Shah",t:"Abdul Hamid Halim Shah",b:1864.423,d:1943.362,rf:1881.723,rt:1943.362},
-  {y:"sultanate-of-kedah",n:"Badlishah",t:"Badlishah",b:1894.205,d:1958.529,rf:1943.367,rt:1958.529},
+  {y:"sultanate-of-kedah",n:"Badlishah",t:"Badlishah",b:1894.205,d:1958.529,rf:1943.367,rt:1946.25,note:"Reigned on until 1958."},
 // perlis
   {y:"perlis",n:"Syed Hussain Jamalullail",t:"Syed Hussain Jamalullail",rf:1825,rt:1873,pre:1,note:"Independent raja of Perlis from 1843."},
   {y:"perlis",n:"Syed Ahmad Jamalullail",t:"Syed Ahmad Jamalullail",rf:1873,rt:1887},
   {y:"perlis",n:"Syed Safi Jamalullail",t:"Syed Safi Jamalullail",rf:1887,rt:1905},
   {y:"perlis",n:"Syed Alwi Jamalullail",t:"Syed Alwi Jamalullail",rf:1905,rt:1943},
   {y:"perlis",n:"Syed Hamzah Jamalullail",t:"Syed Hamzah Jamalullail",rf:1943,rt:1945,note:"Abdicated."},
-  {y:"perlis",n:"Syed Harun Putra Jamalullail",t:"Syed Harun Putra Jamalullail",d:2000,rf:1945,rt:2000},
+  {y:"perlis",n:"Syed Harun Putra Jamalullail",t:"Syed Harun Putra Jamalullail",d:2000,rf:1945,rt:1946.25,note:"Reigned on until 2000."},
 // kelantan
   {y:"kelantan",n:"Long Muhammad",t:"Long Muhammad",rf:1758,rt:1763,pre:1},
   {y:"kelantan",n:"Long Yunus",t:"Long Yunus",rf:1763,rt:1795},
@@ -180,7 +180,7 @@ EMPERORS.push(
   {y:"kelantan",n:"Mansur",t:"Mansur",b:1870,rf:1890,rt:1899.11},
   {y:"kelantan",n:"Muhammad IV",t:"Muhammad IV",b:1870.389,d:1920.973,rf:1899.11,rt:1920.973},
   {y:"kelantan",n:"Ismail",t:"Ismail",b:1889.551,d:1944.467,rf:1920.975,rt:1944.467},
-  {y:"kelantan",n:"Ibrahim",t:"Ibrahim",b:1897.77,d:1960.519,rf:1944.47,rt:1960.519},
+  {y:"kelantan",n:"Ibrahim",t:"Ibrahim",b:1897.77,d:1960.519,rf:1944.47,rt:1946.25,note:"Reigned on until 1960."},
 // sultanate-of-terengganu
   {y:"sultanate-of-terengganu",n:"Zainal Abidin Shah II",t:"Zainal Abidin Shah II",rf:1793,rt:1808},
   {y:"sultanate-of-terengganu",n:"Ahmad Muazzam Shah I",t:"Ahmad Muazzam Shah I",rf:1808,rt:1830},
@@ -194,7 +194,7 @@ EMPERORS.push(
   {y:"sultanate-of-terengganu",n:"Muhammad Muazzam Shah II",t:"Muhammad Muazzam Shah II",rf:1918.899,rt:1920.383},
   {y:"sultanate-of-terengganu",n:"Sulaiman Badrul Alam Shah",t:"Sulaiman Badrul Alam Shah",b:1895.915,d:1942.732,rf:1920.383,rt:1942.732},
   {y:"sultanate-of-terengganu",n:"Ali Shah",t:"Ali Shah",rf:1942.732,rt:1945.956},
-  {y:"sultanate-of-terengganu",n:"Ismail Nasiruddin Shah",t:"Ismail Nasiruddin Shah",b:1907.063,d:1979.718,rf:1945.956,rt:1979.718},
+  {y:"sultanate-of-terengganu",n:"Ismail Nasiruddin Shah",t:"Ismail Nasiruddin Shah",b:1907.063,d:1979.718,rf:1945.956,rt:1946.25,note:"Reigned on until 1979."},
 // sultanate-of-perak
   {y:"sultanate-of-perak",n:"Mahmud Shah II",t:"Mahmud Shah II",rf:1765,rt:1773},
   {y:"sultanate-of-perak",n:"Alauddin Mansur Shah Iskandar Muda",t:"Alauddin Mansur Shah Iskandar Muda",rf:1773,rt:1786},
@@ -213,7 +213,7 @@ EMPERORS.push(
   {y:"federated-malay-states",ln:"sultans-of-perak",n:"Idris Murshidul Azzam Shah",t:"Idris Murshidul Azzam Shah",b:1849.463,d:1916.036,rf:1887.573,rt:1916.036,pre:1,note:"Sultan of Perak."},
   {y:"federated-malay-states",ln:"sultans-of-perak",n:"Abdul Jalil Karamatullah Nasiruddin Mukhataram Shah",t:"Abdul Jalil Karamatullah Nasiruddin Mukhataram Shah",d:1918,rf:1916.036,rt:1918.822,note:"Sultan of Perak."},
   {y:"federated-malay-states",ln:"sultans-of-perak",n:"Iskandar Shah",t:"Iskandar Shah",b:1881.353,d:1938.784,rf:1918.822,rt:1938.784,note:"Sultan of Perak."},
-  {y:"federated-malay-states",ln:"sultans-of-perak",n:"Abdul Aziz Al-Mu'tasim Billah Shah",t:"Abdul Aziz Al-Mu'tasim Billah Shah",b:1887.868,d:1948.24,rf:1938.784,rt:1948.24,note:"Sultan of Perak."},
+  {y:"federated-malay-states",ln:"sultans-of-perak",n:"Abdul Aziz Al-Mu'tasim Billah Shah",t:"Abdul Aziz Al-Mu'tasim Billah Shah",b:1887.868,d:1948.24,rf:1938.784,rt:1946.25,note:"Reigned on until 1948. Sultan of Perak."},
 // sultanate-of-selangor
   {y:"sultanate-of-selangor",n:"Ibrahim Shah",t:"Ibrahim Shah",b:1736,d:1826.819,rf:1778,rt:1826.819},
   {y:"sultanate-of-selangor",n:"Muhammad Shah",t:"Muhammad Shah",b:1772,d:1857.014,rf:1826.819,rt:1857.014},
@@ -223,7 +223,7 @@ EMPERORS.push(
   {y:"federated-malay-states",ln:"sultans-of-selangor",n:"Alauddin Sulaiman Shah",t:"Alauddin Sulaiman Shah",b:1863.693,d:1938.244,rf:1898.129,rt:1938.244,note:"Sultan of Selangor."},
   {y:"federated-malay-states",ln:"sultans-of-selangor",n:"Hisamuddin Alam Shah",t:"Hisamuddin Alam Shah",b:1898.362,d:1960.667,rf:1938.255,rt:1942.038,note:"Sultan of Selangor."},
   {y:"federated-malay-states",ln:"sultans-of-selangor",n:"Musa Ghiatuddin Riayat Shah",t:"Musa Ghiatuddin Riayat Shah",b:1893.937,d:1955.852,rf:1942.038,rt:1945.701,note:"Sultan of Selangor during the Japanese occupation."},
-  {y:"federated-malay-states",ln:"sultans-of-selangor",n:"Hisamuddin Alam Shah (restored)",t:"Hisamuddin Alam Shah (restored)",b:1898.362,d:1960.667,rf:1945.701,rt:1960.667,note:"Sultan of Selangor."},
+  {y:"federated-malay-states",ln:"sultans-of-selangor",n:"Hisamuddin Alam Shah (restored)",t:"Hisamuddin Alam Shah (restored)",b:1898.362,d:1960.667,rf:1945.701,rt:1946.25,note:"Reigned on until 1960. Sultan of Selangor."},
 // pahang-kingdom
   {y:"pahang-kingdom",n:"Tun Mutahir",t:"Tun Mutahir",rf:1847,rt:1863.438,pre:1,note:"Bendahara. Lost the Pahang Civil War to his brother Ahmad."},
   {y:"pahang-kingdom",n:"Ahmad al-Mu'azzam Shah (Tun Ahmad)",t:"Ahmad al-Mu'azzam Shah (Tun Ahmad)",b:1836.391,d:1914.351,rf:1863.438,rt:1896.5,note:"Bendahara, from the 1880s sultan. Won the Pahang Civil War in 1863."},
@@ -231,7 +231,7 @@ EMPERORS.push(
   {y:"federated-malay-states",ln:"sultans-of-pahang",n:"Ahmad al-Mu'azzam Shah",t:"Ahmad al-Mu'azzam Shah",b:1836.391,d:1914.351,rf:1863.438,rt:1909.279,pre:1,note:"Sultan of Pahang."},
   {y:"federated-malay-states",ln:"sultans-of-pahang",n:"Mahmud Shah",t:"Mahmud Shah",b:1868.093,d:1917.463,rf:1909.279,rt:1917.463,note:"Sultan of Pahang."},
   {y:"federated-malay-states",ln:"sultans-of-pahang",n:"Abdullah al-Mu'tassim Billah Shah",t:"Abdullah al-Mu'tassim Billah Shah",d:1932,rf:1917.463,rt:1932.473,note:"Sultan of Pahang."},
-  {y:"federated-malay-states",ln:"sultans-of-pahang",n:"Abu Bakar",t:"Abu Bakar",b:1904.407,d:1974.34,rf:1932.473,rt:1974.34,note:"Sultan of Pahang."},
+  {y:"federated-malay-states",ln:"sultans-of-pahang",n:"Abu Bakar",t:"Abu Bakar",b:1904.407,d:1974.34,rf:1932.473,rt:1946.25,note:"Reigned on until 1974. Sultan of Pahang."},
 // negeri-sembilan
   {y:"negeri-sembilan",n:"Melewar (Raja Mahmud)",t:"Melewar (Raja Mahmud)",d:1795,rf:1773,rt:1795,note:"First ruler, from the house of Pagaruyung."},
   {y:"negeri-sembilan",n:"Raja Hitam",t:"Raja Hitam",rf:1795,rt:1808},
@@ -245,7 +245,7 @@ EMPERORS.push(
   {y:"negeri-sembilan",n:"Tuanku Muhammad",t:"Tuanku Muhammad",b:1865.312,d:1933.581,rf:1888.325,rt:1896.5,note:"Ruler until 1933."},
 // federated-malay-states, rulers-of-negeri-sembilan
   {y:"federated-malay-states",ln:"rulers-of-negeri-sembilan",n:"Tuanku Muhammad",t:"Tuanku Muhammad",b:1865.312,d:1933.581,rf:1888.325,rt:1933.581,pre:1,note:"Ruler of Negeri Sembilan."},
-  {y:"federated-malay-states",ln:"rulers-of-negeri-sembilan",n:"Tuanku Abdul Rahman",t:"Tuanku Abdul Rahman",b:1895.644,d:1960.249,rf:1933.586,rt:1960.249,note:"Ruler of Negeri Sembilan."},
+  {y:"federated-malay-states",ln:"rulers-of-negeri-sembilan",n:"Tuanku Abdul Rahman",t:"Tuanku Abdul Rahman",b:1895.644,d:1960.249,rf:1933.586,rt:1946.25,note:"Reigned on until 1960. Ruler of Negeri Sembilan."},
 // sultanate-of-johor
   {y:"sultanate-of-johor",n:"Abdul Jalil Muazzam Shah",t:"Abdul Jalil Muazzam Shah",rf:1760,rt:1761},
   {y:"sultanate-of-johor",n:"Ahmad Riayat Shah",t:"Ahmad Riayat Shah",rf:1761,rt:1770},
@@ -255,7 +255,7 @@ EMPERORS.push(
   {y:"sultanate-of-johor",n:"Ali Iskandar Shah",t:"Ali Iskandar Shah",b:1824,d:1877,rf:1835.677,rt:1855},
   {y:"sultanate-of-johor",n:"Daeng Ibrahim",t:"Daeng Ibrahim",rf:1855,rt:1862.088,note:"Temenggong of Johor."},
   {y:"sultanate-of-johor",n:"Abu Bakar",t:"Abu Bakar",b:1833.09,d:1895.422,rf:1862.088,rt:1895.422,note:"Temenggong from 1862, maharaja from 1868, sultan from 13 February 1886."},
-  {y:"sultanate-of-johor",n:"Ibrahim",t:"Ibrahim",b:1873.71,d:1959.348,rf:1895.682,rt:1959.348},
+  {y:"sultanate-of-johor",n:"Ibrahim",t:"Ibrahim",b:1873.71,d:1959.348,rf:1895.682,rt:1946.25,note:"Reigned on until 1959."},
 // riau-lingga-sultanate
   {y:"riau-lingga-sultanate",n:"Abdul Rahman Muazzam Shah",t:"Abdul Rahman Muazzam Shah",b:1780,d:1832.604,rf:1818,rt:1832.604,pre:1,note:"Half-brother of Hussein Shah of Johor."},
   {y:"riau-lingga-sultanate",n:"Muhammad II Muazzam Shah",t:"Muhammad II Muazzam Shah",rf:1832.604,rt:1842},

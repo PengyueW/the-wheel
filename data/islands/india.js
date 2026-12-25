@@ -48,3 +48,6 @@ if(window.BASEMAP&&BASEMAP.islands&&REGION.id==='india') [['andaman',10.3,14.3],
 // islands of data/islands.js that are in dispute today get the dashed outline on this map; the China map loads neither this file nor the flag
 if(REGION.id==='india') ['xisha_e','xisha_w','nansha','huangyan'].forEach(function(k){
   ISLANDS[k].held.forEach(function(h){ if(h.ov) h.dis=1; }); });
+// the State of Vietnam has its own entry on this map until the republic of 26 October 1955
+if(REGION.id==='india') ['xisha_e','xisha_w'].forEach(function(k){ var l=ISLANDS[k].held;
+  l.filter(function(h){ return h.y==='nanyuerv'&&h.f<1955.816; }).forEach(function(h){ l.push(Object.assign({},h,{y:'state-of-vietnam',t:1955.816})); h.f=1955.816; }); });
