@@ -691,10 +691,10 @@ function refineItems(items, cellsOnly){
         var cr2=x1*y2-x2*y1; a2+=cr2; cx2+=(x1+x2)*cr2; cy2+=(y1+y2)*cr2;
       }
       if(Math.abs(a2)<1e-9) return;
-      var ar=Math.abs(a2/2);
-      if(!best||ar>best[2]) best=[cx2/(3*a2), cy2/(3*a2), ar];
+      var ar=Math.abs(a2/2), bx=cx2/(3*a2), by=cy2/(3*a2), on=bx>0&&bx<W&&by>0&&by<H;
+      if(!best||(on===best[3]?ar>best[2]:on)) best=[bx, by, ar, on];      // 形心在图内的一块优先 (美国占领区, 不取本土)
     });
-    if(!best) return;
+    if(!best||(!it.cells.length&&(!best[3]||best[2]>4*cellA[0]))) return;  // 图外, 或土地全让与他国者不标 (小于格子的小国仍标点)
     it.lab=[best[0],best[1]]; it.labA=best[2]; it.labR=Math.sqrt(best[2])/1.7;
   });
   items.forEach(function(it){ var l=it.lab; it.dot=!it.fr.ov&&l&&l[0]>0&&l[0]<W&&l[1]>0&&l[1]<H&&it.land<DOT&&!it.isles.length; });

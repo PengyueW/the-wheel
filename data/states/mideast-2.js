@@ -2115,7 +2115,7 @@ P({id:"qajar-dynasty"},[25,195,169],[
  {t:1797,u:"~IranEast -sisb"},
  {t:1805,u:"~c105 c272"},
  {t:1822,u:"~-c105"},
- {t:1827.75,u:"~-c271 -c272",g:"B",srcs:[25,169,195]},
+ {t:1828,u:"~-c271 -c272",g:"B",srcs:[25,169,195]},
  {t:1925.95,u:"~-yere",g:"B",srcs:[25,169,195]}]);
 P({id:"sallarids",n:"Sallarids",abbr:"Sallarids",c:"#3f8c8c",f:941,t:1042,cap:"Tarom, Ardabil",fdr:"Muhammad ibn Musafir, lord of Tarom from 919; his son Marzuban took Azerbaijan in 941",lr:"Azerbaijan was lost to the Rawadids in the 980s, Tarom about 1062",note:"A Daylamite family, also called Musafirids. Under Marzuban they held Azerbaijan and Arran and drove off a Rus' raid on Barda.",srcs:[155, 195]},[195,155],[
  {f:941,t:971,u:"Tabriz artc arts gank mugh nakh zanj",g:"D",note:"Reconstructed: today's provinces around the towns it held. Searched: the encyclopedia articles named here and Cliopatria, which lacks this state"},
