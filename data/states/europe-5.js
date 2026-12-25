@@ -257,7 +257,8 @@ A({id:'first-french-empire',n:'First French Empire',abbr:'France',c:FR,f:1804.38
 A({id:'bourbon-kingdom-of-france',n:'Kingdom of France (1814-1848)',abbr:'France',c:FR,f:1814.28,t:1848.15,cap:'Paris',srcs:[362],
  fdr:'Louis XVIII, king after the fall of Napoleon',lr:'The February Revolution proclaimed the republic on 24 February 1848',
  note:'The restored Bourbons, Louis XVIII and Charles X, ruled until the July Revolution of 1830. Louis Philippe then swore his oath to the revised Charter on 9 August; his reign is called the July Monarchy.',
- frames:R(1814.28,[[1815.22,'bourbon-kingdom-of-france@1815','Borders as fixed in 1815; those of 1814 were slightly wider']]).concat(R(1815.52,[[1848.15,'bourbon-kingdom-of-france@1815','']]))});
+ frames:R(1814.28,[[1815.22,'bourbon-kingdom-of-france@1815','Borders as fixed in 1815; those of 1814 were slightly wider']]).concat([{f:1815.22,t:1815.52,srcs:[362],u:['none']}])      // the Hundred Days: off the map (no outline of this name)
+  .concat(R(1815.52,[[1848.15,'bourbon-kingdom-of-france@1815','']]))});
 A({id:'french-second-republic',n:'French Second Republic',abbr:'France',c:FR,f:1848.15,t:1852.92,cap:'Paris',srcs:[362],
  fdr:'A provisional government after the revolution of 24 February 1848',lr:'Became the Second Empire on 2 December 1852',
  note:'Slavery was abolished on 27 April 1848. Louis-Napoléon Bonaparte became president in 1848, took full power by a coup on 2 December 1851 and made himself emperor a year later.'});
