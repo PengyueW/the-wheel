@@ -225,6 +225,10 @@ function renderMap(){
     el('path',{d:s.isle?s.isle.d:pathOf(s.rings),fill:'url(#'+pid+')','fill-opacity':0.96,'class':'noptr'},s.isle?gStripe.isle:gStripe.land);
     if(R.id!=='china'&&isDispute(s,items)) outline(s,who);
   });
+  // 争议地之内的停火线、控制线 (疆界帧上的 line): 同色细虚线
+  if(R.id!=='china') items.forEach(function(it){ (it.fr.line||[]).forEach(function(l){
+    el('path',{d:'M'+l.map(function(q){ return PX(q[0]).toFixed(2)+' '+PY(q[1]).toFixed(2); }).join('L'),'class':'dispute','stroke-dasharray':'1.2 0.9'},gDispute.land);
+  }); });
   // 标签: 落在疆域"最深处"(见 refineItems 第12步), 大者在前; 字号与避让见 layoutLabels
   items.forEach(function(it){ stay(it,items); });
   labels=items.filter(function(it){ return it.lab; }).sort(function(a,b){ return (b.labA||0)-(a.labA||0); }).map(function(it){
