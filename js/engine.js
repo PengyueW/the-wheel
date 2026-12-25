@@ -337,15 +337,27 @@ function chord(it){
   for(var i=0;i+1<xs.length;i+=2) if(xs[i]<=x&&xs[i+1]>=x) return [xs[i],xs[i+1]];
   return [l,r];
 }
+function inside(it,x,y){                                    // 投影点是否在该国境内
+  return it.rings.reduce(function(c,g){
+    for(var i=0,j=g.length-1;i<g.length;j=i++){
+      var ay=PY(g[j][1]), by=PY(g[i][1]);
+      if((ay>y)!==(by>y)&&x<PX(g[j][0])+(y-ay)/(by-ay)*(PX(g[i][0])-PX(g[j][0]))) c=!c;
+    }
+    return c;
+  },false);
+}
+// 新五图: 落点被占的字在本国境内另找位置, 依次试上下左右 (以字高计); 华夏图只上下挪小字
+var SHIFT=[[0,-1],[0,1],[0,-2],[0,2],[-1.5,0],[1.5,0],[0,-3],[0,3],[-3,0],[3,0],[-1.5,-2],[1.5,-2],[-1.5,2],[1.5,2]];
 // 字号受面积、内切半径与名称宽度约束, 在屏幕上不小于10、不大于46 (字母文字30); 与更大的标签相碰者隐去, 国号先于全称, 放大地图后再现
 var labels=[];
 function layoutLabels(){
   var k=perPx()*Math.max(1,1/fit), placed=[];            // 大屏上字随图放大
   // on: 前一幅图中可见。隐去的字要多出一成余地才再现, 免得忽隐忽现
-  function put(node,lines,x,y,fs,gap,on){
+  function put(node,lines,x,y,fs,gap,on,x0){                 // x0: 节点自带的横坐标
     var w=Math.max.apply(0,lines.map(function(s){ return em(s)*fs+(CJK.test(s)?s.length*gap*k:0); }))/2, h=fs*0.55*lines.length;
-    var dx=Math.min(W-w-3*k,Math.max(w+3*k,x))-x, dy=Math.min(H-h,Math.max(h,y))-y;      // 图边的字挪进图框
-    x+=dx; y+=dy; node.setAttribute('transform','translate('+dx+' '+dy+')');
+    if(x0===undefined) x0=x;
+    var dx=Math.min(W-w-3*k,Math.max(w+3*k,x))-x0, dy=Math.min(H-h,Math.max(h,y))-y;      // 图边的字挪进图框
+    x=x0+dx; y+=dy; node.setAttribute('transform','translate('+dx+' '+dy+')');
     var u=on===false?1.1:1, hit=placed.some(function(b){ return Math.abs(b.x-x)<(b.w+w)*u&&Math.abs(b.y-y)<(b.h+h)*u; });
     node.setAttribute('visibility',hit?'hidden':'visible'); node.setAttribute('y',y-dy); node.setAttribute('font-size',fs);
     if(!hit) placed.push({x:x,y:y,w:w,h:h});
@@ -367,15 +379,17 @@ function layoutLabels(){
       lines.forEach(function(s,i){ el('tspan',lines.length>1?{x:L.x,dy:i?'1.1em':'-.55em'}:{},L.t).textContent=s; });
     }
     L.was.n=lines.length;
-    var y=it.lab[1]-(it.dot?9*k:0), at=L.was.on&&best<=12*k?[L.was.dy||0,0,-1,1]:[0];      // 已在图上的小字被挤时, 先上下挪一个字的距离, 挪不开才隐去
-    L.fs=at.some(function(d){ L.was.dy=d; return put(L.t,lines,L.x,y+d*best,best,1,L.was.on); })?best:0;
+    var y=it.lab[1]-(it.dot?9*k:0), old=L.was.d||[0,0], at=[[0,0]];
+    if(R.id!=='china') at=[old,[0,0]].concat(SHIFT).filter(function(d){ return !d[0]&&!d[1]||inside(it,L.x+d[0]*best,y+d[1]*best); });
+    else if(L.was.on&&best<=12*k) at=[old,[0,0],[0,-1],[0,1]];                 // 已在图上的小字被挤时, 先上下挪一个字的距离, 挪不开才隐去
+    L.fs=at.some(function(d){ L.was.d=d; return put(L.t,lines,L.x+d[0]*best,y+d[1]*best,best,1,L.was.on,L.x); })?best:0;
     L.was.on=!!L.fs;
   });
   labels.forEach(function(L){                                                  // 全称后排, 不挤掉别国的国号
     var it=L.it, fs=L.fs, s=L.sub.textContent, size=Math.max(9*k,fs*0.3);
     var fits=fs>(L.was.sub?15:17)*k&&L.full&&em(s)*size<=L.room;
     if(!fits) L.sub.setAttribute('visibility','hidden');
-    L.was.sub=fits&&put(L.sub,[s],L.x,it.lab[1]+fs*(0.23+0.55*L.now.length),size,2,L.was.sub);
+    L.was.sub=fits&&put(L.sub,[s],L.x+L.was.d[0]*fs,it.lab[1]+fs*(L.was.d[1]+0.23+0.55*L.now.length),size,2,L.was.sub,L.x);
   });
 }
 
