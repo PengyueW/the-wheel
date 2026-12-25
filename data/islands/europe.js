@@ -7,10 +7,11 @@ if(!/^(europe|mideast|africa)$/.test(REGION.id)) return;
 var RR='roman-republic', RE='roman-empire', WR='western-roman-empire', BY='byzantine-empire', GC='greek-city-states', MA='macedonian-empire', AN='antigonid-macedonia', PT='ptolemaic-kingdom',
     VE='republic-of-venice', GE='republic-of-genoa', OT='ottoman-empire', KG='kingdom-of-greece', G3='third-hellenic-republic', NZ='nazi-germany', LA='latin-empire', NI='nicaean-empire',
     NO='old-kingdom-of-norway', KA='kalmar-union', DN='denmark-norway', DE='denmark', SW='kingdom-of-sweden', SC='kingdom-of-scotland', EN='kingdom-of-england', GB='kingdom-of-great-britain', UK='united-kingdom',
+    HO='hospitaller-rhodes', GA='house-of-gattilusio',
     AR='crown-of-aragon', MJ='kingdom-of-majorca', SP='kingdom-of-spain';
 function add(id,n,box,src,recs){
   var main=recs.filter(function(r){ return !r[4]; }), also=recs.filter(function(r){ return r[4]; }), held=[];
-  function rec(f,t,r,ov){ held.push(Object.assign({y:r[2],f:f,t:t,g:'C',srcs:[src],note:r[3]||''},ov?{ov:1}:{})); }
+  function rec(f,t,r,ov){ held.push(Object.assign({y:r[2],f:f,t:t,g:'C',srcs:[].concat(src),note:r[3]||''},ov?{ov:1}:{})); }
   main.forEach(function(r,i){   // a holder is cut where a rival comes or goes: both are marked contested as long as they overlap
     var f=r[0], t=r[1]||(main[i+1]?main[i+1][0]:2026.5), cuts=[f,t];
     also.forEach(function(o){ [o[0],o[1]].forEach(function(x){ if(x>f&&x<t) cuts.push(x); }); });
@@ -27,11 +28,11 @@ var greece=function(from,note){
 var UNION=1707.3288, KIEL=1814.04;
 
 // ---- Mediterranean
-add('crete','Crete',[23.4,34.75,26.4,35.75],259,[
+add('crete','Crete',[23.4,34.75,26.4,35.75],[259,350],[
   [-3100,0,'minoan-civilization','Palaces of Knossos, Phaistos and Malia from about 1900 BCE'],[-1450,0,'mycenaean-greece','Greek rulers at Knossos; tablets in Linear B'],
   [-1100,0,'greek-dark-ages',''],[-800,0,GC,'Dozens of small cities at war with one another'],[-66.5,0,RR,'Conquered by Metellus in three years of war, 69-67 BCE'],[-26.96,0,RE,''],[395.05,0,BY,''],
   [824,828,'emirate-of-crete','Muslims from Andalusia under Abu Hafs land in the 820s; the exact year is not known',1],[828,0,'emirate-of-crete','Base of a feared fleet'],
-  [961.2,0,BY,'Nikephoros Phokas takes Chandax in 961'],[1205,0,VE,'Given to Venice after the Fourth Crusade'],[1645.5,1669.74,OT,'War for Candia, 1645-1669',1],[1669.74,0,OT,'Candia surrenders in September 1669'],
+  [961.2,0,BY,'Nikephoros Phokas takes Chandax in 961'],[1205,0,VE,'Given to Venice after the Fourth Crusade'],[1207,1212,GE,'The Genoese corsair Enrico Pescatore holds most of the island and is driven out by 1212',1],[1645.5,1669.74,OT,'War for Candia, 1645-1669',1],[1669.74,0,OT,'Candia surrenders in September 1669'],
   [1898.94,0,'cretan-state','Self-government under a high commissioner, the Sultan still sovereign in name'],[1908.76,0,KG,'Union declared in 1908, recognised in 1913'],[1941.42,1945.35,NZ,'German occupation after the landing by parachute in May 1941',1]].concat(greece(1924.23,'Republic from 1924 to 1935')));
 add('malta','Malta',[14.1,35.75,14.65,36.15],260,[
   [-800,0,'phoenician-colonies','Phoenician settlers'],[-540,0,'carthage','Under Carthage; the date is approximate'],[-217.5,0,RR,'Taken in 218 BCE'],[-26.96,0,RE,''],[395.05,0,WR,''],[455.5,0,'vandal-kingdom','Probably under the Vandals'],
@@ -50,22 +51,24 @@ add('ibiza','Ibiza and Formentera',[1.1,38.6,1.7,39.15],260,[
   [1116,0,'almoravid-dynasty',''],[1147.25,0,'banu-ghaniya',''],[1203.7,0,'almohad-caliphate',''],[1235.6,0,AR,'Conquered in 1235'],[1276.6,0,MJ,''],[1344,0,AR,''],[1516.1,0,SP,'']]);
 
 // ---- Aegean. Antiquity up to 146 BCE stays with the mainland districts (coast:1), because leagues and kings changed often
-var aegean=function(id,n,box,recs){ add(id,n,box,261,recs); ISLANDS[id].coast=1; };
-aegean('lesbos','Lesbos',[25.8,38.9,26.65,39.45],[[395.05,0,BY,''],[1204.3,0,LA,'After the Fourth Crusade'],[1225,0,NI,''],[1261.6,0,BY,''],[1355.5,1462.7,GE,'Fief of the Genoese family Gattilusio'],[1462.7,0,OT,''],[1912.9,0,KG,'Taken in the First Balkan War']].concat(greece(1924.23,'')));
-aegean('chios','Chios',[25.8,38.1,26.3,38.65],[[395.05,0,BY,''],[1204.3,0,LA,''],[1225,0,NI,''],[1261.6,0,BY,''],[1304.5,0,GE,'The Genoese Zaccaria family'],[1329.8,0,BY,''],[1346.7,0,GE,'A company of Genoese merchants, the Maona'],[1566.3,0,OT,'The massacre of 1822 followed a rising'],[1912.88,0,KG,'']].concat(greece(1924.23,'')));
-aegean('rhodes','Rhodes',[27.65,35.85,28.27,36.5],[[395.05,0,BY,'The Knights of Saint John ruled from about 1310 to 1522'],[1523.0,0,OT,'The knights leave after a siege of six months'],[1912.35,1943.7,'kingdom-of-italy','Seized by Italy in the war with the Ottomans'],[1943.7,1945.35,NZ,'German occupation'],[1947.2,0,KG,'United with Greece in 1947']].concat(greece(1967.5,'Military rule, 1967 to 1974')));
-ISLANDS.rhodes.held.forEach(function(h){ if(h.y===BY) h.t=1306.5; });
+var aegean=function(id,n,box,recs,src){ add(id,n,box,src||261,recs); ISLANDS[id].coast=1; };
+aegean('lesbos','Lesbos',[25.8,38.9,26.65,39.45],[[395.05,0,BY,''],[1204.3,0,LA,'After the Fourth Crusade'],[1225,0,NI,''],[1261.6,0,BY,''],[1355.5,0,GA,'Given to the Genoese Francesco Gattilusio, who had married the emperor\'s sister'],[1462.7,0,OT,''],[1912.9,0,KG,'Taken in the First Balkan War']].concat(greece(1924.23,'')),[261,350]);
+aegean('chios','Chios',[25.8,38.1,26.3,38.65],[[395.05,0,BY,''],[1204.3,0,LA,''],[1225,0,NI,''],[1261.6,0,BY,''],[1304.5,0,'lordship-of-chios','The Genoese Zaccaria family, vassals of Byzantium in name'],[1329.5,0,BY,'Taken back with the help of the islanders'],[1346.7,0,GE,'A company of Genoese merchants, the Maona'],[1566.3,0,OT,'The massacre of 1822 followed a rising'],[1912.88,0,KG,'']].concat(greece(1924.23,'')),[261,350]);
+aegean('rhodes','Rhodes',[27.65,35.85,28.27,36.5],[[395.05,1204.3,BY,''],[1205,0,NI,'In practice a domain of its own under Leo Gabalas and his brother John; Genoese from 1248 to 1250'],[1261.6,1310.62,BY,''],[1306.5,1310.62,HO,'The Knights of Saint John fight for the island for four years',1],[1310.62,0,HO,'The city surrenders to the Knights of Saint John on 15 August 1310'],[1522.98,0,OT,'The knights leave after a siege of six months'],[1912.35,1943.7,'kingdom-of-italy','Seized by Italy in the war with the Ottomans'],[1943.7,1945.35,NZ,'German occupation'],[1947.2,0,KG,'United with Greece in 1947']].concat(greece(1967.5,'Military rule, 1967 to 1974')),[261,350]);
 aegean('naxos','Naxos',[25.3,36.9,25.65,37.25],[[395.05,0,BY,''],[1206.5,0,'duchy-of-the-archipelago','Conquered by the Venetian Marco Sanudo'],[1566.5,0,OT,''],[1830.1,0,KG,'In the first Greek state']].concat(greece(1924.23,'')));
-aegean('lemnos','Lemnos',[25.0,39.75,25.5,40.05],[[395.05,0,BY,''],[1912.8,0,KG,'']].concat(greece(1924.23,'')));
-ISLANDS.lemnos.held[0].t=1204.3;
-aegean('thasos','Thasos',[24.45,40.55,24.85,40.83],[[395.05,1204.3,BY,''],[1455.5,0,OT,'Surrendered by the Gattilusi'],[1912.8,0,KG,'Taken by the Greek navy on 20 October 1912']].concat(greece(1924.23,'')));
+aegean('lemnos','Lemnos',[25.0,39.75,25.5,40.05],[[395.05,1204.3,BY,''],[1204.3,1261.56,LA,'Fief of the Navigajoso family, who held out until 1278'],[1278.5,0,BY,'Surrendered by the Navigajoso family in 1278'],[1453.3,0,GA,'Fief of Dorino Gattilusio, lord of Lesbos'],[1456.5,0,OT,'The islanders rise against Niccolò Gattilusio and submit to the Sultan'],[1464.5,0,VE,'Taken in the war between Venice and the Ottomans'],[1479.1,0,OT,'By the treaty of Constantinople'],[1912.8,0,KG,'']].concat(greece(1924.23,'')),[261,350]);
+aegean('thasos','Thasos',[24.45,40.55,24.85,40.83],[[395.05,1204.3,BY,''],[1261.6,0,BY,'Under the Genoese Tedisio Zaccaria from 1307 to 1313'],[1434.5,0,GA,'Taken about 1434'],[1455.5,0,OT,'Surrendered by the Gattilusi'],[1912.8,0,KG,'Taken by the Greek navy on 20 October 1912']].concat(greece(1924.23,'')),[261,350]);
+// Euboea and Corfu before 1204, Saaremaa before 1227: with the coast opposite
+aegean('euboea','Euboea',[22.8,37.9,24.65,39.1],[[1205.5,0,'negroponte','Three barons from Verona; under the overlordship of Venice from 1209'],[1390,0,VE,'Left to Venice by the last triarchs'],[1470.53,0,OT,'The city of Negroponte falls on 12 July 1470'],[1830.1,0,KG,'In the first Greek state']].concat(greece(1924.23,'')),350);
+aegean('corfu','Corfu',[19.6,39.33,20.15,39.85],[[1207,0,VE,'Genoese corsairs driven out'],[1214,0,'despotate-of-epirus',''],[1259,0,'kingdom-of-sicily','Dowry of the bride of Manfred of Sicily; to the house of Anjou in 1267'],[1282.3,0,'kingdom-of-naples','Under the house of Anjou'],[1386.5,0,VE,'Formal sovereignty from 1401'],
+  [1797.5,1799,'french-first-republic','French for two years'],[1800,1807.5,'septinsular-republic','Republic of the Seven Islands under Ottoman suzerainty'],[1807.5,1814.5,'first-french-empire','French again after the peace of Tilsit'],[1815.84,0,UK,'British protectorate by the treaty of Paris of 5 November 1815'],[1864.24,0,KG,'Ceded by the treaty of London of 29 March 1864']].concat(greece(1924.23,'')),350);
 
 // ---- Atlantic. Kiel: the treaty of January 1814 that divided Denmark and Norway
 add('iceland','Iceland',[-25,63.2,-13.3,66.7],262,[
   [930,0,'icelandic-commonwealth','Settled from 874 by tradition; the Althing met from 930'],[1262.5,0,NO,'The chiefs swear loyalty to the king of Norway, 1262-1264'],[1397.45,0,KA,''],[1523.5,0,DN,''],[KIEL,0,DE,'Kept by Denmark when it lost Norway'],[1918.92,0,'kingdom-of-iceland','Sovereign state, same king as Denmark'],
   [1944.46,0,'republic-of-iceland','Republic on 17 June 1944']]);
 add('faroes','Faroe Islands',[-7.75,61.35,-6.2,62.45],262,[[1035,0,NO,'Norse settlers since the 9th century; under the Norwegian crown from 1035'],[1397.45,0,KA,''],[1523.5,0,DN,''],[KIEL,0,DE,'Home rule since 1948']]);
-var north=function(first,pawn){ return [[80,843,'picts',''],[875,0,NO,first],[pawn,0,SC,'Pledged for the dowry of Margaret of Denmark and annexed by Scotland on 20 February 1472'],[UNION,0,GB,'Great Britain after the union of 1707'],[1801,0,UK,'']]; };
+var north=function(first,pawn){ return [[80,843,'picts',''],[875,0,NO,first],[1397.45,0,KA,'Norse earldom under the crown of Norway, in the Kalmar Union'],[pawn,0,SC,'Pledged for the dowry of Margaret of Denmark and annexed by Scotland on 20 February 1472'],[UNION,0,GB,'Great Britain after the union of 1707'],[1801,0,UK,'']]; };
 add('orkney','Orkney',[-3.45,58.7,-2.35,59.42],262,north('Norse earldom of Orkney; the founding date is approximate',1468.7));
 add('shetland','Shetland',[-2.2,59.8,-0.7,60.9],262,north('Norse settlement; the date is approximate',1469.4));
 add('man','Isle of Man',[-4.85,54.03,-4.3,54.43],263,[[410.5,0,'brythons','Britons, then Gaels; dates unknown'],[850,0,'kingdom-of-the-isles','Norse rulers; who held the island before 1079 is uncertain'],[1079,0,'kingdom-of-the-isles','Godred Crovan takes the island'],[1266.5,0,'kingdom-of-alba','Sold by Norway in the treaty of Perth'],[1294,0,SC,''],[1333.5,0,EN,'Lords under the English crown; not part of the kingdom itself'],
@@ -80,4 +83,7 @@ add('gotland','Gotland',[18.0,56.85,19.4,58.02],263,[[-1750,0,'nordic-bronze-age
 add('oland','Öland',[16.3,56.18,17.2,57.4],263,[[-1750,0,'nordic-bronze-age',''],[-500,0,'nordic-iron-age',''],[50,0,'gotar',''],[600,0,'scandinavian-minor-kingdoms',''],[1000,0,SW,''],[1397.45,0,KA,''],[1523.45,0,SW,'']]);
 add('bornholm','Bornholm',[14.65,54.97,15.2,55.32],263,[[-1750,0,'nordic-bronze-age',''],[-500,0,'nordic-iron-age',''],[50,0,'danes',''],[600,0,'scandinavian-minor-kingdoms',''],[958,0,'kingdom-of-denmark',''],[1397.45,0,KA,''],[1523.5,0,DN,'Pawned to Lübeck for fifty years from 1525'],[1658.2,1660.4,SW,'Ceded to Sweden; the islanders rose and gave themselves back to Denmark'],[1660.4,0,DN,''],[KIEL,0,DE,'Soviet troops stayed from May 1945 to April 1946']]);
 add('aland','Åland',[19.3,59.85,21.1,60.5],263,[[-1750,0,'nordic-bronze-age',''],[-500,0,'nordic-iron-age',''],[50,0,'svear',''],[600,0,'scandinavian-minor-kingdoms',''],[1000,0,SW,''],[1397.45,0,KA,''],[1523.45,1809.7,SW,'Ceded to Russia with Finland in 1809'],[1917.93,0,'republic-of-finland','Self-government confirmed by the League of Nations in 1921']]);
+add('saaremaa','Saaremaa',[21.75,57.85,23.45,58.72],350,[[1227,0,'livonian-brothers-of-the-sword','Conquered by the Brothers of the Sword'],[1237.4,0,'livonian-conference','Shared by the bishop and the Order'],[1559.5,0,DN,'Sold with the bishopric; the whole island Danish from 1570'],[1645.6,0,'swedish-empire','Peace of Brömsebro'],[1721.7,0,'eguo','Ceded by the peace of Nystad'],
+  [1917.8,1918.88,'german-empire','Occupied from October 1917 to November 1918'],[1919,0,'estonia',''],[1940.5,0,'sulian','Occupied in June, annexed in August 1940'],[1941.76,1944.85,'nazi-germany','German occupation; the fighting ended in November 1944'],[1944.85,0,'sulian',''],[1991.65,0,'republic-of-estonia','Independent again in August 1991']]);
+ISLANDS.saaremaa.coast=1;
 })();

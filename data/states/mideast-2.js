@@ -1498,10 +1498,10 @@ P({id:"timurid-empire",n:"Timurid Empire",abbr:"Timurids",c:"#006659",f:1370.27,
  {t:1393.3,u:"~maza"},
  {t:1393.5,u:"~fars kerm khuz yazd"},
  {t:1395,u:"~kerh"},
- {t:1400.65,u:"~c206 c207 -c204"},
+ {t:1400.65,u:"~c207 -c204"},
  {t:1401.5,u:"~siva"},
  {t:1402,u:"~Iraq"},
- {t:1402.6,u:"~c208 c209 c210 -c206 -c207 -c205"},
+ {t:1402.6,u:"~c208 c209 c210 -c207 -c205"},
  {t:1405.1,u:"~-siva"},
  {t:1405.5,u:"~-maza"},
  {t:1406.9,u:"~erbi kirk nine sula -Iraq"},
@@ -2022,7 +2022,7 @@ P({id:"ankara-government",n:"Ankara Government",abbr:"Ankara",c:"#593123",f:1920
  {t:1923.83,u:"~ista"}]);
 P({id:"nicaean-empire",t:1261.56},[195],[
  {f:1205,t:1224.9,u:"aydn bile bith manis nico smyr"},
- {t:1228,u:"~mysia"},
+ {t:1246.95,u:"~mysia"},
  {t:1250,u:"~thra"},
  {t:1260,u:"~c16 c17 c270",srcs:[25,195]},
  {t:1261.56,u:"~c15 c71",srcs:[25,195]}]);
