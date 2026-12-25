@@ -747,6 +747,11 @@ var TILE=[
 [[[30.0,46.0],[30.0,46.9],[32.3,46.9],[32.3,46.57],[32.17,46.55],[32.03,46.74],[31.79,46.74],[31.61,46.61],[30.88,46.68],[30.33,46.0]]],
 [[[31.02,48.75],[31.4,48.79],[31.58,48.85],[31.69,49.05],[32.71,49.18],[32.73,49.21],[33.35,49.0],[33.35,48.75]]],
 [[[26.25,48.6],[26.25,48.7],[27.1,48.66],[27.1,48.52]]],
+[[[25.0,49.22],[24.96,49.25],[25.0,49.69]]],
+[[[25.0,49.22],[25.02,49.91],[25.1,49.98],[25.0,50.08],[25.0,50.25],[25.09,50.57],[25.01,50.58],[25.03,50.78],[25.29,50.85],[25.31,51.05],[25.5,51.25],[26.1,51.31],[26.46,51.58],[26.24,51.78],[25.73,51.78],[25.69,52.0],[30.0,52.0],[30.0,48.0],[28.57,48.0],[28.57,48.06],[28.42,48.19],[27.54,48.46],[27.39,48.65],[26.47,48.59],[25.98,48.65],[25.34,48.92]]],
+[[[25.68,52.05],[26.13,52.25],[26.73,52.25],[27.02,53.8],[27.1,53.8],[27.14,54.07],[27.35,54.34],[30.0,54.34],[30.0,52.0],[25.69,52.0]]],
+[[[30.0,48.0],[30.0,52.0],[30.67,52.0],[30.48,51.19],[30.57,51.18],[30.54,50.98],[30.69,50.85],[31.11,50.85],[31.21,50.98],[31.75,51.18],[32.26,51.18],[32.32,51.05],[32.81,50.91],[33.09,50.58],[33.41,50.45],[34.25,50.45],[34.47,50.25],[34.37,50.12],[34.44,50.11],[34.4,49.85],[34.08,49.45],[34.14,49.32],[33.96,49.18],[33.72,49.25],[33.61,49.12],[33.37,49.12],[33.43,48.99],[33.01,48.99],[32.48,48.79],[32.29,48.59],[31.85,48.46],[31.57,48.19],[31.22,48.06],[30.89,48.06],[30.77,48.0]]],
+[[[30.0,52.0],[30.0,54.34],[30.21,54.34],[30.26,54.14],[30.35,54.14],[30.25,53.54],[30.34,53.53],[30.28,52.65],[30.6,52.52],[30.58,52.38],[30.73,52.25],[30.67,52.0]]],
 [[[29.83,56.69],[29.98,56.59],[30.0,56.0],[29.87,56.0]]],
 [[[30.54,50.98],[30.58,51.85],[30.8,52.0],[35.0,52.0],[35.0,51.73],[34.25,51.45],[34.3,51.25],[34.1,51.05],[34.04,50.71],[34.16,50.45],[33.41,50.45],[33.09,50.58],[32.81,50.91],[32.32,51.05],[32.26,51.18],[31.75,51.18],[31.21,50.98],[31.11,50.85],[30.69,50.85]]],
 [[[30.0,55.98],[34.75,56.0],[34.22,55.77],[33.8,55.43],[32.88,55.16],[32.74,54.9],[33.15,54.75],[33.12,54.61],[33.5,54.34],[33.48,54.21],[33.7,54.0],[34.42,53.73],[34.71,53.87],[35.0,54.46],[35.0,52.0],[30.8,52.0],[30.87,52.05],[31.65,52.18],[31.5,52.79],[31.28,52.99],[31.31,53.19],[32.16,53.12],[32.63,53.33],[32.65,53.46],[32.42,53.6],[32.45,53.8],[32.95,54.14],[32.97,54.26],[32.88,54.27],[32.92,54.47],[32.84,54.48],[32.79,54.68],[32.45,54.75],[32.66,55.43],[32.08,55.57],[32.1,55.7],[31.62,55.91],[31.21,55.57],[31.18,55.43],[30.89,55.29],[30.93,55.5],[30.45,55.77],[30.4,55.98]]],
@@ -1053,44 +1058,45 @@ var OUT={
  ochak:[737],
  chyh:[738],
  kami2:[739,738],
- mosk_03:[740,741,742,743,744,745,746],
- 'pskov-republic@1505':[747],
- smol_09:[748,749,750,751],
- azov_ts:[752],
- don_98:[753,754,755,756,757],
- don_15:[758,754,755,756,757],
- don_19:[758,754,755,756,757],
- don_25:[758,754,755,756,757],
- don_45:[759,754,755,756,757],
- don_70:[760,761],
- don_73:[762,763],
- don_78:[764,763],
- slob_65:[765,766,767],
- kalm_71:[768,769,770,771,772],
- 'nogai-horde@1640':[773,774],
- don:[759,754,755,756,757],
- cherk:[775,776],
- azov:[777],
- 'sloboda-ukraine@1680':[778,779,767],
- 'crimean-khanate@1570':[780,781,782],
- crim_69:[783,784,785],
- crim_72:[786,787,785],
- kabar:[788,789,790],
- kab_74:[791,792,790],
- shamk:[793],
- tarki:[794],
- gazik:[795],
- avark:[796],
- 'kingdom-of-imereti@1570':[797],
- 'principality-of-mingrelia@1575':[798],
- ming_00:[799],
- ming_21:[800],
- 'principality-of-abkhazia@1575':[801],
- 'principality-of-abkhazia@1730':[802],
- 'principality-of-abkhazia@1780':[803]
+ 'nalyvaiko-uprising@1597':[740,643,741,742,647,743,744],
+ mosk_03:[745,746,747,748,749,750,751],
+ 'pskov-republic@1505':[752],
+ smol_09:[753,754,755,756],
+ azov_ts:[757],
+ don_98:[758,759,760,761,762],
+ don_15:[763,759,760,761,762],
+ don_19:[763,759,760,761,762],
+ don_25:[763,759,760,761,762],
+ don_45:[764,759,760,761,762],
+ don_70:[765,766],
+ don_73:[767,768],
+ don_78:[769,768],
+ slob_65:[770,771,772],
+ kalm_71:[773,774,775,776,777],
+ 'nogai-horde@1640':[778,779],
+ don:[764,759,760,761,762],
+ cherk:[780,781],
+ azov:[782],
+ 'sloboda-ukraine@1680':[783,784,772],
+ 'crimean-khanate@1570':[785,786,787],
+ crim_69:[788,789,790],
+ crim_72:[791,792,790],
+ kabar:[793,794,795],
+ kab_74:[796,797,795],
+ shamk:[798],
+ tarki:[799],
+ gazik:[800],
+ avark:[801],
+ 'kingdom-of-imereti@1570':[802],
+ 'principality-of-mingrelia@1575':[803],
+ ming_00:[804],
+ ming_21:[805],
+ 'principality-of-abkhazia@1575':[806],
+ 'principality-of-abkhazia@1730':[807],
+ 'principality-of-abkhazia@1780':[808]
 };
 var MADE={};
-"eng_irl=Ck eng_dunk=Ckn scot=Ck commonwealth-of-england@1645=Ck commonwealth-of-england@1650=Ck cw_scot=Ck cw_dunk=Ckn conf_1642=Dkn gael_1540=Ck gael_1547=Ck gael_1556=Ck gael_1564=Ck gael_1595=Ck gael_1600=Ck kingdom-of-france@1502=Ck kingdom-of-france@1507=Ck fr_1526=Ck kingdom-of-france@1516=Ck kingdom-of-france@1529=Ck fr_1529=Ck fr_1540=Ck fr_1552=Ck fr_1556=Ck fr_1572=Ck kingdom-of-france@1602=Ck kingdom-of-france@1640=Ck kingdom-of-france@1645=Ck kingdom-of-france@1650=Ck kingdom-of-france@1653=Ck kingdom-of-france@1662=Ck kingdom-of-france@1670=Ck fr_1677=Ck fr_1683=Ckn fr_1713=Ckn kingdom-of-france@1763=Ck kingdom-of-france@1780=Ck duchy-of-lorraine@1632=Ck duchy-of-lorraine@1700=Ck nav_north=Ck nav_bearn=Ck huguenots@1622=Ck sp_1516=Ck sp_1535=Ck sp_1556=Ckn sp_1557=Ckn sp_1620=Ckn sp_1641p=Ckn sp_1641=Ckn sp_1652=Ckn sp_1674=Ck sp_1707=Ck sp_1713=Ck sp_1717=Ck sp_1718=Ck sp_1778=Ck aus_1707=Ck aus_1711=Ck cat=Ck nap=Ck nap_bou=Ck por_un=Ck hn_1516=Ckn hn_1526=Ckn hn_1528=Ckn hn_1536=Ckn hn_1543=Ckn sn_1556=Ckn sn_1572=Ckn sn_1579=Ck sn_1581=Ck sn_1588=Ck sn_1595=Ck sn_1600=Ck sn_1609=Ck sn_1629=Ck sn_1632=Ck sn_1640=Ck sn_1648=Ck sn_1659=Ck sn_1668=Ck sn_1678=Ck sn_1684=Ck sn_1697=Ck an=Ck dutch-republic@1627=Ck nl_1629=Ck dutch-republic@1671=Ck hm_1529=Ck hm_1534=Ck hm_1540=Ck hm_1547=Ck sic=Ck swiss-confederation@1530=Ck swiss-confederation@1541=Ck kingdom-of-sweden@1530=Ck kingdom-of-sweden@1575=Ck kingdom-of-sweden@1570=Ck sw_1581=Ck kingdom-of-sweden@1600=Ck swedish-empire@1615=Ck swedish-empire@1625=Ck swedish-empire@1630=Ck swedish-empire@1634=Ck swedish-empire@1638=Ck swedish-empire@1641=Ck swedish-empire@1643=Ck sw_1645=Ck sw_1645b=Ck sw_1648=Ckn sw_1658=Ckn sw_1660=Ckn sw_1679=Ckn sw_1702=Ckn sw_1706=Ckn sw_1710=Ckn sw_1712=Ckn sw_1713=Ck sw_1714=Ck kingdom-of-sweden@1725=Ck kingdom-of-sweden@1750=Ck denmark-norway@1627=Ck denmark-norway@1640=Ck denmark-norway@1650=Ck denmark-norway@1660=Ck denmark-norway@1665=Ck denmark-norway@1690=Ck dn_1712=Ck denmark-norway@1730=Ck strip=Ckn bv=Ck baltic=Ck fin_occ=Ck hm_1618=Ck boh44=Ck boh57=Ck kingdom-of-prussia@1703=Ck kingdom-of-prussia@1743=Ck kingdom-of-prussia@1750=Ck duchy-of-bavaria@1770=Ck duchy-of-bavaria@1785=Ck electorate-of-saxony@1690=Ck pal_all=Dkn upal=Ck heid=Dkn heidb=Dkn electorate-of-hanover@1710=Ck duchy-of-prussia@1530=Ck sav_nice=Dk house-of-savoy@1575=Ck house-of-savoy@1590=Ck house-of-savoy@1600=Ck house-of-savoy@1605=Ck house-of-savoy@1698=Ck house-of-savoy@1710=Ck house-of-savoy@1715=Ck house-of-savoy@1720=Ck kingdom-of-sardinia@1725=Ck duchy-of-milan@1530=Ck gen_1512=Ck gen_1556=Ck republic-of-genoa@1565=Ck republic-of-genoa@1575=Ck gen_main=Ck monf=Dk mantu=Cn parma=Cn modena=Cn papal-states@1610=Ck republic-of-florence@1560=Ck grand-duchy-of-tuscany@1575=Ck grand-duchy-of-tuscany@1700=Ck parmod=Cn republic-of-venice@1565=Ck republic-of-venice@1575=Ck republic-of-venice@1646=Ck republic-of-venice@1660=Ck republic-of-venice@1680=Ck republic-of-venice@1695=Ck republic-of-venice@1705=Ck republic-of-venice@1720=Ck kingdom-of-hungary@1515=Ck zap_1526=Ck zap_1529=Ck zap_1534=Ck zap_1540=Ck eastern-hungarian-kingdom@1550=Ck eastern-hungarian-kingdom@1553=Ck principality-of-transylvania@1605=Ck principality-of-transylvania@1693=Ck principality-of-upper-hungary@1684=Ck hung_1686=Dk wal_mich=Ck wal_mich3=Ck principality-of-wallachia@1595=Ck principality-of-wallachia@1745=Ck principality-of-wallachia@1780=Ck principality-of-moldavia@1605=Ck principality-of-moldavia@1765=Ck habsburg-monarchy@1739=Ck hm_1739=Ck durr=Ck belg=Ck eger=D egerkan=D egerkanvar=Dn morkan=Dkn kanizsa=D morea=Ck srb_1739=Ck montenegro=D liv_62=Ck plc_69=Ck plc_72=Ck plc_79=Ck plc_82=Ck polish-lithuanian-commonwealth@1590=Ck polish-lithuanian-commonwealth@1650=Ck plc_54=Ck plc_55=Ck polish-lithuanian-commonwealth@1720=Ck polish-lithuanian-commonwealth@1770=Ck plc_80=Dk polish-lithuanian-commonwealth@1793.5=Ck smol=Ck smolit=Ck eg_polot=Dk cour=Ck duchy-of-courland@1790=Ck hetb=Dn hetl=Dn sichz=Dk crim_75=Dk kerch=D kefaz=D kefe=D kefpod=Dk kefpo=Dk ochak=Dk chyh=Ck kami2=Dk mosk_03=Ck pskov-republic@1505=Ck smol_09=Ck azov_ts=Dk don_98=Dk don_15=Dk don_19=Dk don_25=Dk don_45=Dk don_70=Dk don_73=Dk don_78=Dk slob_65=Ck kalm_71=Ck nogai-horde@1640=Ck don=Dk cherk=Dk azov=D sloboda-ukraine@1680=Ck crimean-khanate@1570=Ck crim_69=Dk crim_72=Dk kabar=D kab_74=Dk shamk=D tarki=D gazik=D avark=D kingdom-of-imereti@1570=Ck principality-of-mingrelia@1575=Ck ming_00=Ck ming_21=Ck principality-of-abkhazia@1575=Ck principality-of-abkhazia@1730=Ck principality-of-abkhazia@1780=Ck".split(' ').forEach(function(s){ var p=s.split('='); MADE[p[0]]=p[1]; });
+"eng_irl=Ck eng_dunk=Ckn scot=Ck commonwealth-of-england@1645=Ck commonwealth-of-england@1650=Ck cw_scot=Ck cw_dunk=Ckn conf_1642=Dkn gael_1540=Ck gael_1547=Ck gael_1556=Ck gael_1564=Ck gael_1595=Ck gael_1600=Ck kingdom-of-france@1502=Ck kingdom-of-france@1507=Ck fr_1526=Ck kingdom-of-france@1516=Ck kingdom-of-france@1529=Ck fr_1529=Ck fr_1540=Ck fr_1552=Ck fr_1556=Ck fr_1572=Ck kingdom-of-france@1602=Ck kingdom-of-france@1640=Ck kingdom-of-france@1645=Ck kingdom-of-france@1650=Ck kingdom-of-france@1653=Ck kingdom-of-france@1662=Ck kingdom-of-france@1670=Ck fr_1677=Ck fr_1683=Ckn fr_1713=Ckn kingdom-of-france@1763=Ck kingdom-of-france@1780=Ck duchy-of-lorraine@1632=Ck duchy-of-lorraine@1700=Ck nav_north=Ck nav_bearn=Ck huguenots@1622=Ck sp_1516=Ck sp_1535=Ck sp_1556=Ckn sp_1557=Ckn sp_1620=Ckn sp_1641p=Ckn sp_1641=Ckn sp_1652=Ckn sp_1674=Ck sp_1707=Ck sp_1713=Ck sp_1717=Ck sp_1718=Ck sp_1778=Ck aus_1707=Ck aus_1711=Ck cat=Ck nap=Ck nap_bou=Ck por_un=Ck hn_1516=Ckn hn_1526=Ckn hn_1528=Ckn hn_1536=Ckn hn_1543=Ckn sn_1556=Ckn sn_1572=Ckn sn_1579=Ck sn_1581=Ck sn_1588=Ck sn_1595=Ck sn_1600=Ck sn_1609=Ck sn_1629=Ck sn_1632=Ck sn_1640=Ck sn_1648=Ck sn_1659=Ck sn_1668=Ck sn_1678=Ck sn_1684=Ck sn_1697=Ck an=Ck dutch-republic@1627=Ck nl_1629=Ck dutch-republic@1671=Ck hm_1529=Ck hm_1534=Ck hm_1540=Ck hm_1547=Ck sic=Ck swiss-confederation@1530=Ck swiss-confederation@1541=Ck kingdom-of-sweden@1530=Ck kingdom-of-sweden@1575=Ck kingdom-of-sweden@1570=Ck sw_1581=Ck kingdom-of-sweden@1600=Ck swedish-empire@1615=Ck swedish-empire@1625=Ck swedish-empire@1630=Ck swedish-empire@1634=Ck swedish-empire@1638=Ck swedish-empire@1641=Ck swedish-empire@1643=Ck sw_1645=Ck sw_1645b=Ck sw_1648=Ckn sw_1658=Ckn sw_1660=Ckn sw_1679=Ckn sw_1702=Ckn sw_1706=Ckn sw_1710=Ckn sw_1712=Ckn sw_1713=Ck sw_1714=Ck kingdom-of-sweden@1725=Ck kingdom-of-sweden@1750=Ck denmark-norway@1627=Ck denmark-norway@1640=Ck denmark-norway@1650=Ck denmark-norway@1660=Ck denmark-norway@1665=Ck denmark-norway@1690=Ck dn_1712=Ck denmark-norway@1730=Ck strip=Ckn bv=Ck baltic=Ck fin_occ=Ck hm_1618=Ck boh44=Ck boh57=Ck kingdom-of-prussia@1703=Ck kingdom-of-prussia@1743=Ck kingdom-of-prussia@1750=Ck duchy-of-bavaria@1770=Ck duchy-of-bavaria@1785=Ck electorate-of-saxony@1690=Ck pal_all=Dkn upal=Ck heid=Dkn heidb=Dkn electorate-of-hanover@1710=Ck duchy-of-prussia@1530=Ck sav_nice=Dk house-of-savoy@1575=Ck house-of-savoy@1590=Ck house-of-savoy@1600=Ck house-of-savoy@1605=Ck house-of-savoy@1698=Ck house-of-savoy@1710=Ck house-of-savoy@1715=Ck house-of-savoy@1720=Ck kingdom-of-sardinia@1725=Ck duchy-of-milan@1530=Ck gen_1512=Ck gen_1556=Ck republic-of-genoa@1565=Ck republic-of-genoa@1575=Ck gen_main=Ck monf=Dk mantu=Cn parma=Cn modena=Cn papal-states@1610=Ck republic-of-florence@1560=Ck grand-duchy-of-tuscany@1575=Ck grand-duchy-of-tuscany@1700=Ck parmod=Cn republic-of-venice@1565=Ck republic-of-venice@1575=Ck republic-of-venice@1646=Ck republic-of-venice@1660=Ck republic-of-venice@1680=Ck republic-of-venice@1695=Ck republic-of-venice@1705=Ck republic-of-venice@1720=Ck kingdom-of-hungary@1515=Ck zap_1526=Ck zap_1529=Ck zap_1534=Ck zap_1540=Ck eastern-hungarian-kingdom@1550=Ck eastern-hungarian-kingdom@1553=Ck principality-of-transylvania@1605=Ck principality-of-transylvania@1693=Ck principality-of-upper-hungary@1684=Ck hung_1686=Dk wal_mich=Ck wal_mich3=Ck principality-of-wallachia@1595=Ck principality-of-wallachia@1745=Ck principality-of-wallachia@1780=Ck principality-of-moldavia@1605=Ck principality-of-moldavia@1765=Ck habsburg-monarchy@1739=Ck hm_1739=Ck durr=Ck belg=Ck eger=D egerkan=D egerkanvar=Dn morkan=Dkn kanizsa=D morea=Ck srb_1739=Ck montenegro=D liv_62=Ck plc_69=Ck plc_72=Ck plc_79=Ck plc_82=Ck polish-lithuanian-commonwealth@1590=Ck polish-lithuanian-commonwealth@1650=Ck plc_54=Ck plc_55=Ck polish-lithuanian-commonwealth@1720=Ck polish-lithuanian-commonwealth@1770=Ck plc_80=Dk polish-lithuanian-commonwealth@1793.5=Ck smol=Ck smolit=Ck eg_polot=Dk cour=Ck duchy-of-courland@1790=Ck hetb=Dn hetl=Dn sichz=Dk crim_75=Dk kerch=D kefaz=D kefe=D kefpod=Dk kefpo=Dk ochak=Dk chyh=Ck kami2=Dk nalyvaiko-uprising@1597=Ck mosk_03=Ck pskov-republic@1505=Ck smol_09=Ck azov_ts=Dk don_98=Dk don_15=Dk don_19=Dk don_25=Dk don_45=Dk don_70=Dk don_73=Dk don_78=Dk slob_65=Ck kalm_71=Ck nogai-horde@1640=Ck don=Dk cherk=Dk azov=D sloboda-ukraine@1680=Ck crimean-khanate@1570=Ck crim_69=Dk crim_72=Dk kabar=D kab_74=Dk shamk=D tarki=D gazik=D avark=D kingdom-of-imereti@1570=Ck principality-of-mingrelia@1575=Ck ming_00=Ck ming_21=Ck principality-of-abkhazia@1575=Ck principality-of-abkhazia@1730=Ck principality-of-abkhazia@1780=Ck".split(' ').forEach(function(s){ var p=s.split('='); MADE[p[0]]=p[1]; });
 for(var k in OUT) UNITS['e5_'+k]=OUT[k].reduce(function(a,n){ return a.concat(n.length?[n]:TILE[n]); },[]);
 function A(o){ STATES.push(o); }
 // a state's story as steps [until, outline, note, extra]; from, steps, and what hand-drawn (D) shapes rest on
@@ -1126,7 +1132,7 @@ A({id:'gaelic-ireland',t:1603.25,lr:'Lordship after lordship came under English 
 A({id:'english-colonial-empire',n:'English colonies',abbr:'England',t:1707.33,cap:'London',fdr:'Charters of Elizabeth I and James I; Jamestown 1607, Bermuda 1612, Barbados 1627',lr:'Became British with the union of England and Scotland on 1 May 1707',note:'Island planters turned from tobacco to sugar about 1640 and brought in enslaved Africans. In the Mediterranean the English held Tangier from 1661 to 1684.',srcs:[700]});
 A({id:'british-colonial-empire',n:'British Empire',abbr:'Britain',cap:'London',fdr:'Union of England and Scotland, 1 May 1707',lr:'Most colonies independent by 1983; the rest are called overseas territories since 2002',note:'Gibraltar was captured from Spain in 1704 and ceded in 1713; it became the lasting British base at the entrance to the Mediterranean.',srcs:[700]});
 // ---------- France ----------
-A({id:'kingdom-of-france',cut:['principality-of-orange','duchy-of-lorraine','kingdom-of-navarre','kingdom-of-spain','spanish-netherlands','habsburg-netherlands'],
+A({id:'kingdom-of-france',cut:['house-of-bourbon','principality-of-orange','duchy-of-lorraine','kingdom-of-navarre','kingdom-of-spain','spanish-netherlands','habsburg-netherlands'],
  frames:R(1502,[[1504.1,'kingdom-of-france@1502','With Milan and the northern half of the kingdom of Naples'],[1512.45,'kingdom-of-france@1507','With Milan, held since 1499'],[1515.75,'fr_1526','The Swiss drove the French from Milan in 1512 (month not confirmed)'],[1521.89,'kingdom-of-france@1516','With Milan, taken again after the battle of Marignano in September 1515'],[1523.6,'kingdom-of-france@1529','Milan lost in November 1521'],[1536.2,'fr_1529','With the lands of the duke of Bourbon, seized in August 1523'],
   [1552.35,'fr_1540','With Savoy and Piedmont, occupied in 1536 (month not confirmed)'],[1556,'fr_1552','With Metz, Toul and Verdun, taken between April and June 1552 (day not confirmed)'],[1559.25,'fr_1556','With Corsica, returned to Genoa in 1559, and Calais, taken in January 1558'],[1601.05,'fr_1572','Savoy and Corsica given back by the peace of Cateau-Cambrésis in April 1559'],
   [1639.5,'kingdom-of-france@1602','With Bresse and Bugey, gained from Savoy by the treaty of Lyon in January 1601'],[1642,'kingdom-of-france@1640','With land under French troops in the Thirty Years War, above all Alsace from 1639'],[1648.8,'kingdom-of-france@1645','With land under French troops: Alsace, Catalonia and Roussillon, as in Cliopatria'],[1652.8,'kingdom-of-france@1650','With most of Alsace, recognised in the peace of Westphalia'],[1659.85,'kingdom-of-france@1653','With most of Alsace, recognised in the peace of Westphalia'],[1668.33,'kingdom-of-france@1662','With Roussillon and Artois, gained by the peace of the Pyrenees in November 1659'],[1674.5,'kingdom-of-france@1670','With towns in Flanders, kept at the treaty of Aix-la-Chapelle on 2 May 1668'],
@@ -1326,7 +1332,7 @@ A({id:'principality-of-moldavia',srcs:[339,707],cut:['principality-of-wallachia'
  note:'The land between the eastern Carpathians and the Dniester, under Ottoman overlordship. Its capital moved from Suceava to Iași in 1564. The Ottomans ruled the fortress of Khotyn directly from 1713. The Habsburgs took the north-west, Bukovina, in October 1774.',
  frames:R(1600,[[1602,'principality-of-moldavia@1605','']]).concat(R(1769,[[1775,'principality-of-moldavia@1765','Occupied by Russia: Iași was taken on 7 October 1769, and the treaty of Küçük Kaynarca returned the land in July 1774']]))});
 A({id:'eguo',cut:['principality-of-wallachia','principality-of-moldavia']});
-A({id:'habsburg-monarchy',cut:['principality-of-transylvania','principality-of-wallachia'],
+A({id:'habsburg-monarchy',cut:['principality-of-upper-hungary','principality-of-transylvania','principality-of-wallachia'],
  frames:R(1738,[[1739.71,'habsburg-monarchy@1739',''],[1741,'hm_1739','Oltenia and northern Serbia with Belgrade were given up by the treaty of Belgrade of 18 September 1739']])});
 var HU='Drawn by hand round the town as a rough district; Cliopatria leaves it out';
 P('ottoman-empire',1501.63,[[1529,'durr','With Durrës, taken from Venice in 1501 (month not confirmed)']]);
@@ -1343,7 +1349,7 @@ A({id:'prince-bishopric-of-montenegro',n:'Prince-Bishopric of Montenegro',abbr:'
 A({id:'republic-of-ragusa',srcs:[339,707]});
 A({id:'hospitaller-malta',n:'Malta (Knights Hospitaller)',abbr:'Malta',c:'#b5544a',f:1530.2,t:1798.45,cap:'Birgu, from 1571 Valletta',srcs:[707],
  fdr:'The Order of Saint John, which received the islands from Charles V in 1530',lr:'French troops under Napoleon drove out the order in 1798',
- note:'The knights had lost Rhodes to the Ottomans in December 1522. For Malta, Gozo and Tripoli they owed the king of Sicily one falcon a year. They lost Tripoli in 1551, held out in the great siege of 1565 and then built Valletta.',frames:[]});
+ note:'The knights had lost Rhodes to the Ottomans in December 1522. For Malta, Gozo and Tripoli they owed the king of Sicily one falcon a year. They lost Tripoli in 1551, held out in the great siege of 1565 and then built Valletta.',frames:[{f:1530.2,t:1798.45,g:'C',srcs:[707]}]});
 // ---------- Poland-Lithuania, Livonia, Courland, the Cossacks, Crimea ----------
 A({id:'livonian-conference',srcs:[708]});
 P('grand-duchy-of-lithuania',1561.91,[[1569.5,'liv_62','With Livonia, which submitted by the treaty of Vilnius on 28 November 1561. Riga stayed a free city at first and is not shown apart']]);
@@ -1390,6 +1396,9 @@ P('ottoman-empire',1538.7,[[1673,'ochak','With Ochakiv, Ottoman after the campai
 // the right bank round Chyhyryn, which the generated outline gives to the Zaporozhians, and Kamianets, just beside the generated border
 P('polish-lithuanian-commonwealth',1667.11,[[1772.72,'chyh','With the right bank of the Dnieper, left to Poland by the truce of Andrusovo of 9 February 1667. Hetman Petro Doroshenko, who had put himself under the sultan, held it for some years, which is not shown']],'The southern edge is cut by hand');
 P('polish-lithuanian-commonwealth',1772.72,[[1791,'kami2','With Kamianets, and with the right bank of the Dnieper round Chyhyryn']],'Both corners are drawn by hand');
+A({id:'nalyvaiko-uprising',t:1596.51,srcs:[708],fdr:'Severyn Nalyvaiko, a Cossack who had left Polish service in 1594',lr:'Surrounded near Lubny in May 1596; the Cossacks handed over Nalyvaiko on 7 July 1596',
+ note:'A Cossack rising against the Commonwealth, begun in 1594. The land shown is where the rebels moved and fought, not a state with borders.',
+ frames:R(1595,[[1596.51,'nalyvaiko-uprising@1597','',{ov:1}]])});
 // ---------- Moscow, Russia, the khanates and the steppe ----------
 var DN='The land of the Don Cossacks: the northern part of what the generated map gives to the Nogais, cut along the 47th parallel';
 A({id:'grand-principality-of-moscow',srcs:[709]});
