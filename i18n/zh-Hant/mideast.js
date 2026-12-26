@@ -136,7 +136,7 @@ I18N.add({names:{
 "french-third-republic":["法蘭西第三共和國","法國"],
 "funj-sultanate":["森納爾豐吉蘇丹國","豐吉"],
 "galatia":["加拉太","加拉太"],
-"gaza-hamas":["哈馬斯治下的加沙","哈馬斯"],
+"gaza-hamas":["哈馬斯治下的加沙","加沙"],
 "georgia":["格魯吉亞","格魯吉亞"],
 "georgia-1918":["格魯吉亞民主共和國","格魯吉亞"],
 "german-empire":["德意志帝國","德國"],

@@ -136,7 +136,7 @@ I18N.add({names:{
 "french-third-republic":["Troisième République française","France"],
 "funj-sultanate":["Sultanat funj de Sennar","Funj"],
 "galatia":["Galatie","Galatie"],
-"gaza-hamas":["Gaza sous le Hamas","Hamas"],
+"gaza-hamas":["Gaza sous le Hamas","Gaza"],
 "georgia":["Géorgie","Géorgie"],
 "georgia-1918":["République démocratique de Géorgie","Géorgie"],
 "german-empire":["Empire allemand","Allemagne"],
@@ -838,8 +838,8 @@ I18N.add({names:{
 "kalachuris-of-mahishmati":["Premiers Kalachuri de Mahishmati","Kalachuri"],
 "aulikara":["Aulikara de Dashapura","Aulikara"],
 "rai-dynasty":["Dynastie Raï du Sind","Raï"],
-"mahameghavahana-dynasty":["Dynastie Mahameghavahana"],
-"nanda-empire":["Empire Nanda"]
+"mahameghavahana-dynasty":["Kalinga (dynastie Mahameghavahana)","Kalinga"],
+"nanda-empire":["Empire nanda","Nanda"]
 },text:{
 "First farmers":"Premiers agriculteurs",
 "Early Bronze Age":"Bronze ancien",
@@ -6808,7 +6808,7 @@ I18N.add({names:{
 "Funj Sultanate":"Sultanat funj",
 "Sultanate of Darfur; Wadai; Daju; Tunjur; Dar Masalit; Dar al Kuti; Shilluk Kingdom":"Sultanat du Darfour ; Ouaddaï ; Daju ; Toundjour ; Dar Masalit ; Dar al-Kouti ; royaume shilluk",
 "Mahdist State; Khedivate of Egypt; Anglo-Egyptian Sudan; Lado Enclave; Sultanate of Egypt":"État mahdiste ; khédivat d'Égypte ; Soudan anglo-égyptien ; enclave de Lado ; sultanat d'Égypte",
-"Senusiyya; Italian Libya; Tripolitanian Republic; Pacification of Libya; British Military Administration of Libya":"Sanoussiya ; Libye italienne ; République tripolitaine ; pacification de la Libye ; administration militaire britannique de la Libye",
+"Senusiyya; Italian Libya; Tripolitanian Republic; Pacification of Libya; British Military Administration of Libya":"Sanoussiya ; Libye italienne ; République de Tripolitaine ; pacification de la Libye ; administration militaire britannique de la Libye",
 "Emirate of Nekor; Fihrids; Midrarid dynasty; Barghawata; Rustamid dynasty; Idrisid dynasty; Aghlabids":"Émirat de Nekor ; Fihrides ; dynastie midraride ; Berghouata ; dynastie rostémide ; dynastie idrisside ; Aghlabides",
 "Zirid dynasty; Hammadid dynasty; Banu Khazrun; Kingdom of Africa":"Dynastie ziride ; dynastie hammadide ; Banou Khazroun ; royaume d'Afrique",
 "Almoravid dynasty; Almohad Caliphate; Banu Ghaniya; Taifa of Ceuta":"Dynastie almoravide ; Califat almohade ; Banou Ghaniya ; taïfa de Ceuta",
