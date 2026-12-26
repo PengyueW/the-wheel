@@ -532,4 +532,12 @@ A({id:'herzeg-bosnia',cap:'Mostar (claimed), in fact Grude'});
 // 4 October 1958
 A({id:'french-fourth-republic',t:1958.76});
 A({id:'french-fifth-republic',f:1958.76});
+// ---- 8 the last gaps (sources from 780)
+A({id:'french-zone-germany',cap:'Baden-Baden (headquarters)',srcs:[780]});
+A({id:'republika-srpska',cap:'Pale (nominal seat of government); Banja Luka (de facto)',srcs:[770,780]});
+A({id:'soviet-zone-austria',cap:'Baden bei Wien (headquarters)',srcs:[763,780]});
+A({id:'us-zone-austria',cap:'Salzburg (centre of the zone)',srcs:[763,780]});
+A({id:'british-zone-austria',cap:'Klagenfurt (headquarters of the troops)',srcs:[763,780]});
+A({id:'french-zone-austria',cap:'Innsbruck (headquarters)',srcs:[763,780]});
+A({id:'kingdom-of-iceland',srcs:[737,780],note:'An independent country that shared its king with Denmark, which looked after its foreign affairs and defence. British troops occupied it on 10 May 1940, a month after Germany had overrun Denmark; the United States took over its defence on 7 July 1941.'});
 })();

@@ -1349,6 +1349,36 @@ yields("spanish-empire",["dutch-gold-coast", "kaabu", "portuguese-africa", "span
 // Sweden gives way to these in data/states/europe-6.js
 yields("umayyad-caliphate",["altava", "aures-kingdom", "barghawata-conference", "emirate-of-nekor", "fihrids", "garamantes"]);
 yields("united-states-of-america",["liberia-colony", "republic-of-maryland"]);
+// Cards completed in December 2026: capital, beginning and end (source 582)
+[['great-socialist-people-s-libyan-arab-jamahiriya',567,'Tripoli','Proclaimed on 2 March 1977 in place of the Libyan Arab Republic','Rebels entered Tripoli in August 2011; Muammar Gaddafi was killed on 20 October 2011'],
+['libyan-arab-republic',567,'Tripoli','Officers under Muammar Gaddafi overthrew King Idris on 1 September 1969','Became the Jamahiriya on 2 March 1977'],
+['state-of-libya',567,'Tripoli','Followed the fall of Muammar Gaddafi in 2011','Exists today'],
+['kabylia',549,'None; a league of tribes in the Djurdjura mountains','Confederations of Kabyle tribes, older than the French landing of 1830','Conquered in 1857 by a French expedition under Marshal Randon'],
+['emirate-of-abdelkader',549,'Mascara (1832-1835), then Tagdemt','Abdelkader, 27 November 1832','Abdelkader surrendered to France on 23 December 1847'],
+['sultanate-of-egypt',544,'Cairo','Hussein Kamel, put in place of the khedive Abbas II on 19 December 1914','Fuad I became king on 15 March 1922'],
+['republic-of-the-rif',563,'Ajdir','Abd el-Krim, September 1921','Ended by Spain and France on 27 May 1926'],
+['tripolitanian-republic',545,'Al-Aziziya','Proclaimed on 16 November 1918','Collapsed in 1922 through quarrels among its leaders and the Italian reconquest'],
+['axis-occupied-tunisia',562,'','German and Italian troops sent after the Allied landings of 8 November 1942','Surrendered on 13 May 1943'],
+['republic-of-djibouti',568,'Djibouti City','Independence from France on 27 June 1977','Exists today'],
+['trust-somalia',556,'Mogadishu','United Nations trust territory under Italian administration from 1 April 1950','Independent on 1 July 1960 and joined with Somaliland'],
+['emirate-of-harar-2',535,'Harar','Abdullahi II, son of a former emir, to whom the British left the city','Conquered in 1887 by Menelik of Shewa, the later emperor of Ethiopia, after the Battle of Chelenqo'],
+['peace-and-unity',559,'Nyala','Declared by the Rapid Support Forces under Mohamed Hamdan Dagalo on 15 April 2025','Exists today'],
+['state-of-somaliland',536,'Hargeisa','Independence from the United Kingdom on 26 June 1960','United with the Trust Territory of Somaliland on 1 July 1960'],
+['xhosa-east',530,'Hohita (seat of King Sarhili)','Kings of the Gcaleka Xhosa, among them Sarhili, and of the Mpondo','Pondoland was annexed to the Cape Colony in 1894'],
+['freetown-colony',566,'Freetown','Settled in 1787 by formerly enslaved people sent from London; Freetown was founded on 11 March 1792','Crown colony from 1808'],
+['dutch-west-india-company',557,'Fort Aardenburgh (Luanda)','Capture of Luanda on 26 August 1641','The Portuguese took Luanda back on 21 August 1648'],
+['nieuwe-republiek',531,'Vryheid','Lucas Johannes Meyer, first president, 1884','Joined the South African Republic on 20 July 1888'],
+['natalia-republic',531,'Pietermaritzburg','Founded by the Voortrekkers on 12 October 1839','Annexed by Britain on 12 May 1843'],
+['stellaland',531,'Vryburg (Stellaland); Rooigrond (Goshen)','Stellaland on 26 July and Goshen on 24 October 1882; united in 1883','Abolished by the British in August 1885'],
+['biafra',561,'Enugu (1967), Umuahia (1967-1969), Owerri (1969-1970), Awka (1970)','Independence declared by Chukwuemeka Odumegwu Ojukwu on 30 May 1967','Rejoined Nigeria on 15 January 1970'],
+['katanga',561,'Élisabethville (now Lubumbashi)','Moïse Tshombe, 11 July 1960','Dissolved on 21 January 1963'],
+['south-kasai',561,'Bakwanga (now Mbuji-Mayi)','Albert Kalonji, 9 August 1960','Dissolved on 5 October 1962'],
+['stanleyville',561,'Stanleyville (now Kisangani)','Antoine Gizenga, 12 December 1960','Gizenga was arrested in January 1962'],
+['azawad',561,'Timbuktu (proclaimed); Gao (provisional)','Declared independent on 6 April 2012 by the National Movement for the Liberation of Azawad','Ended by the Ouagadougou Agreement of 18 June 2013'],
+['zimbabwe-rhodesia',572,'Salisbury (now Harare)','Government formed on 1 June 1979','British rule returned on 12 December 1979, before the independence of Zimbabwe on 18 April 1980'],
+['people-s-republic-of-zanzibar',533,'Zanzibar City','Revolution of 12 January 1964; Abeid Karume was president','Merged with Tanganyika on 26 April 1964'],
+['mali-federation',571,'Dakar','Founded on 4 April 1959 by Senegal and the Sudanese Republic','Broke up when Senegal left on 20 August 1960']
+].forEach(function(c){ STATES.push({id:c[0],srcs:[c[1],582],cap:c[2],fdr:c[3],lr:c[4]}); });
 // Grades. Outlines drawn by hand (ps) rest on towns, rivers and texts, not on a source that shows the line. So they count as D, except where
 // Cliopatria's shape of the same state agrees by 65% or more (area in common by area of both; measured in December 2026): these are C,
 // with Cliopatria as the source. Listed: the years in which such frames begin.
