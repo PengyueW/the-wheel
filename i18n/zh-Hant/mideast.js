@@ -838,7 +838,7 @@ I18N.add({names:{
 "kalachuris-of-mahishmati":["摩醯溼摩底早期迦羅珠利王朝","迦羅珠利"],
 "aulikara":["十城奧利卡拉王朝","奧利卡拉"],
 "rai-dynasty":["信德羅伊王朝","羅伊"],
-"nanda-empire":["難陀王朝"]
+"nanda-empire":["難陀帝國","難陀"]
 },text:{
 "First farmers":"最早的農民",
 "Early Bronze Age":"青銅時代早期",

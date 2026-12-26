@@ -10,7 +10,7 @@ I18N.add({names:{
 "batavian-republic":["Batavische Republik","Batavia"],
 "belize":["Belize","Belize"],
 "bolivia":["Bolivien","Bolivien"],
-"bourbon-kingdom-of-france":["Königreich Frankreich (Bourbonen)","Frankreich"],
+"bourbon-kingdom-of-france":["Königreich Frankreich (Restauration)","Frankreich"],
 "brazilian-republic":["Brasilien","Brasilien"],
 "british-colonial-empire":["Britisches Kolonialreich","Brit. Kolonien"],
 "british-overseas-territories":["Britische Überseegebiete","Brit. Übersee"],
