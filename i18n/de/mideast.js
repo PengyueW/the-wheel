@@ -838,7 +838,7 @@ I18N.add({names:{
 "kalachuris-of-mahishmati":["Frühe Kalachuri von Mahishmati","Kalachuri"],
 "aulikara":["Aulikara von Dashapura","Aulikara"],
 "rai-dynasty":["Rai-Dynastie von Sindh","Rai"],
-"nanda-empire":["Nandareich"]
+"nanda-empire":["Nandareich","Nanda"]
 },text:{
 "First farmers":"Erste Bauern",
 "Early Bronze Age":"Frühe Bronzezeit",
