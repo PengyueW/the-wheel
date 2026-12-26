@@ -4,7 +4,7 @@
 if(REGION.id!=='latam') return;     // the states named here exist only on this map
 var SP='spanish-empire', EN='english-colonial-empire', GB='british-colonial-empire', UK='british-overseas-territories', NF='new-france', FF='first-french-colonial-empire',
     NL='dutch-republic', BAT='batavian-republic', NED='netherlands', NA='netherlands-antilles', US='united-states-of-america', KAL='kalinago', AR='argentine-republic';
-var UNION=1707.3288, PARIS=1763.1096, BOT=2002.1534, CHARTER=1954.9534, DISS=2010.7726, V=1783.674, AMIENS=1802.2329, P14=1814.4082, BATAVIA=1795.0493;
+var UNION=1707.3288, PARIS=1763.1096, BOT=2002.1534, CHARTER=1954.9534, DISS=2010.7726, V=1783.674, AMIENS=1802.2329, P14=1814.4082, BATAVIA=1795.0493, HOLLAND=1806.43;
 function add(id,n,place,recs){
   var main=recs.filter(function(r){ return !r[4]; }), also=recs.filter(function(r){ return r[4]; }), held=[];
   function rec(f,t,r,ov){ held.push(Object.assign({y:r[2],f:f,t:t,g:r[2]==='taino'||r[2]===KAL?'C':'B',srcs:[614],note:r[3]},ov?{ov:1}:{},ov===2?{dis:1}:{})); }
@@ -51,10 +51,10 @@ add('stcroix','Saint Croix',{box:[-64.95,17.6,-64.5,17.85]},[[1250,1590,KAL,'Ta�
 add('bvi','British Virgin Islands',{box:[-64.86,18.3,-64.2,18.8]},[[1250,1590,KAL,'Taíno and Kalinago'],[1648.5,0,NL,'Dutch settlers on Tortola']].concat(british(1672.5,'Taken by England'),[bot]));
 add('anguilla','Anguilla',{box:[-63.2,18.14,-62.9,18.32]},british(1650.5,'Settled from Saint Kitts').concat([bot]));
 add('saintmartin','Saint-Martin (north)',{box:[-63.2,17.99,-62.97,18.14],cut:[-63.2,18.06,-62.97,18.14]},[[1648.2247,0,NF,'Island divided between France and the Netherlands on 23 March 1648'],[PARIS,0,FF,'French'],[1810.13,0,GB,'Occupied by Britain in the Napoleonic wars']].concat(france(P14,'Returned; an overseas collectivity since 2007')));
-add('sintmaarten','Sint Maarten (south)',{box:[-63.2,17.99,-62.97,18.14],cut:[-63.2,17.99,-62.97,18.06]},[[1631.5,0,NL,'Dutch salt works'],[1633.5,0,SP,'Spanish garrison'],[1648.2247,0,NL,'Island divided between France and the Netherlands on 23 March 1648'],[BATAVIA,0,BAT,'Batavian Republic'],[1810.13,0,GB,'Occupied by Britain in the Napoleonic wars'],
+add('sintmaarten','Sint Maarten (south)',{box:[-63.2,17.99,-62.97,18.14],cut:[-63.2,17.99,-62.97,18.06]},[[1631.5,0,NL,'Dutch salt works'],[1633.5,0,SP,'Spanish garrison'],[1648.2247,0,NL,'Island divided between France and the Netherlands on 23 March 1648'],[BATAVIA,0,BAT,'Batavian Republic'],[HOLLAND,0,'kingdom-of-holland','The Batavian Republic becomes the Kingdom of Holland'],[1810.13,0,GB,'Occupied by Britain in the Napoleonic wars'],
   [1816.13,0,NED,'Returned'],[CHARTER,0,NA,'Part of the Netherlands Antilles'],[DISS,0,'sint-maarten','Country within the Kingdom of the Netherlands']]);
 add('stbarth','Saint-Barthélemy',{box:[-62.95,17.85,-62.75,17.97]},[[1648.5,0,NF,'French settlers from Saint Kitts'],[PARIS,0,FF,'French'],[1785.18,0,'kingdom-of-sweden','Ceded in 1784, taken over in March 1785']].concat(france(1878.2027,'Bought back by France')));
-add('bes','Saba and Sint Eustatius',{box:[-63.3,17.45,-62.9,17.7]},[[1636.3,0,NL,'Dutch settlers'],[1781.0918,0,GB,'Taken by Admiral Rodney on 3 February 1781'],[1781.9,0,FF,'Taken by France'],[1784.1,0,NL,'Returned'],[BATAVIA,0,BAT,'Batavian Republic'],[1810.13,0,GB,'Occupied by Britain in the Napoleonic wars'],
+add('bes','Saba and Sint Eustatius',{box:[-63.3,17.45,-62.9,17.7]},[[1636.3,0,NL,'Dutch settlers'],[1781.0918,0,GB,'Taken by Admiral Rodney on 3 February 1781'],[1781.9,0,FF,'Taken by France'],[1784.1,0,NL,'Returned'],[BATAVIA,0,BAT,'Batavian Republic'],[HOLLAND,0,'kingdom-of-holland','The Batavian Republic becomes the Kingdom of Holland'],[1810.13,0,GB,'Occupied by Britain in the Napoleonic wars'],
   [1816.13,0,NED,'Returned'],[CHARTER,0,NA,'Part of the Netherlands Antilles'],[DISS,0,NED,'Special municipalities of the Netherlands']]);
 add('stkitts','Saint Kitts and Nevis',{box:[-62.9,17.05,-62.5,17.45]},[[1250,0,KAL,'Kalinago']].concat(british(1624.07,'First lasting English colony in the Caribbean, 28 January 1624'),
   [[1625.5,1713.2767,NF,'Shared with the French until the Peace of Utrecht',1],[1782.1151,0,FF,'Taken by France on 12 February 1782'],[V,0,GB,'Returned by the Peace of Paris'],[1983.7151,0,'saint-kitts','Independent on 19 September 1983']]));
@@ -81,7 +81,7 @@ add('tobago','Tobago',{box:[-60.9,11.1,-60.5,11.4]},[[1250,0,KAL,'Kalinago'],[16
 add('trinidad','Trinidad',{box:[-62,10.0,-60.85,10.9]},[[1250,0,KAL,'Arawak and Carib peoples'],[1592.38,0,SP,'San José de Oruña founded'],[1797.1315,0,GB,'Taken by Britain on 18 February 1797; ceded in 1802'],[1962.6658,0,'republic-of-trinidad-and-tobago','Independent on 31 August 1962']]);
 
 // ---- off Venezuela and Central America
-var south=function(taken){ return [[1527.5,0,SP,'Spanish; the native Caquetio, an Arawak people, stay'],[taken,0,NL,'Taken by the Dutch West India Company'],[BATAVIA,0,BAT,'Batavian Republic'],[1807.0027,0,GB,'Taken by Britain at New Year 1807'],[1816.17,0,NED,'Returned'],[CHARTER,0,NA,'Part of the Netherlands Antilles']]; };
+var south=function(taken){ return [[1527.5,0,SP,'Spanish; the native Caquetio, an Arawak people, stay'],[taken,0,NL,'Taken by the Dutch West India Company'],[BATAVIA,0,BAT,'Batavian Republic'],[HOLLAND,0,'kingdom-of-holland','The Batavian Republic becomes the Kingdom of Holland'],[1807.0027,0,GB,'Taken by Britain at New Year 1807'],[1816.17,0,NED,'Returned'],[CHARTER,0,NA,'Part of the Netherlands Antilles']]; };
 add('curacao','Curaçao',{box:[-69.2,12.0,-68.7,12.42]},south(1634.64).concat([[DISS,0,'curacao','Country within the Kingdom of the Netherlands']]));
 add('bonaire','Bonaire',{box:[-68.45,11.98,-68.15,12.35]},south(1636.2).concat([[DISS,0,NED,'Special municipality of the Netherlands']]));
 add('aruba','Aruba',{box:[-70.1,12.38,-69.85,12.66]},south(1636.5).concat([[1986,0,'aruba','Separate status from 1 January 1986']]));

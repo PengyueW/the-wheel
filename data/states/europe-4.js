@@ -321,7 +321,7 @@ A({id:'tyrconnell',n:'Tyrconnell (Tír Conaill)',abbr:'Tyrconnell',c:'#4f7fa8',f
 A({id:'ailech',frames:R(1250,[[1607.7,'tyrone','Tír Eoghain under the O\'Neill family']])});
 A({id:'connacht',frames:R(1250,[[1474,'connacht_r','What was left to the O\'Connor kings; the family split in two branches in the 14th century']])});
 P('kingdom-of-england',1272,[[1333.9,'burke','Lordship of the de Burgh family']]);
-A({id:'clanricarde',n:'Burke lordships (Mac William)',abbr:'Burkes',c:'#b9853c',f:1333.9,t:1543.5,cap:'Several castles', fdr:'Two lines of the de Burgh family, who dividedits land after the earl of Ulster was murdered in 1333',lr:'The upper Mac William became earl of Clanricarde in 1543',
+A({id:'clanricarde',n:'Burke lordships (Mac William)',abbr:'Burkes',c:'#b9853c',f:1333.9,t:1543.5,cap:'Several castles', fdr:'Two lines of the de Burgh family, who divided its land after the earl of Ulster was murdered in 1333',lr:'The upper Mac William became earl of Clanricarde in 1543',
  note:'Lords of Norman descent who took up the Irish language and customs. The upper Mac William held Galway, the lower Mac William held Mayo.',srcs:[334],frames:R(1333.9,[[1543.5,'burke','']])});
 A({id:'thomond',frames:R(1250,[[1543,'clare','The O\'Briens kept the land north of the Shannon mouth']])});
 A({id:'desmond',frames:R(1250,[[1583.9,'desmond_g','The MacCarthys kept the south-west after their victory at Callann in 1261']],IRE)});

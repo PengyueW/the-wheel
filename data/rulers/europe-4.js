@@ -185,10 +185,10 @@ EMPERORS.push(
   {y:"emirate-of-granada",n:"Isma'il IV",t:"Isma'il IV",d:1463,rf:1462,rt:1463},
   {y:"emirate-of-granada",n:"Abu Nasr Sa'd",t:"Abu Nasr Sa'd",d:1465,rf:1463,rt:1464,note:"Restored."},
   {y:"emirate-of-granada",n:"Abu al-Hasan Ali",t:"Abu al-Hasan Ali",d:1485,rf:1464,rt:1482,note:"The war that ended the state began in his reign."},
-  {y:"emirate-of-granada",n:"Muhammad XI (Boabdil)",t:"Muhammad XI (Boabdil)",b:1460,d:1533,rf:1482,rt:1482.95,note:"Taken prisoner by the Castilians. Dates approximate."},
+  {y:"emirate-of-granada",n:"Muhammad XII (Boabdil)",t:"Muhammad XII (Boabdil)",b:1460,d:1533,rf:1482,rt:1482.95,note:"Taken prisoner by the Castilians. Dates approximate."},
   {y:"emirate-of-granada",n:"Abu al-Hasan Ali",t:"Abu al-Hasan Ali",d:1485,rf:1482.95,rt:1485,note:"Called back. Dates approximate."},
-  {y:"emirate-of-granada",n:"Muhammad XII al-Zaghal",t:"Muhammad XII al-Zaghal",b:1444,d:1494,rf:1485,rt:1486,note:"Uncle and rival of Boabdil. Dates approximate."},
-  {y:"emirate-of-granada",n:"Muhammad XI (Boabdil)",t:"Muhammad XI (Boabdil)",b:1460,d:1533,rf:1486,rt:1492.004,note:"Handed Granada over to Isabella and Ferdinand. Dates approximate."},
+  {y:"emirate-of-granada",n:"Muhammad XIII al-Zaghal",t:"Muhammad XIII al-Zaghal",b:1444,d:1494,rf:1485,rt:1486,note:"Uncle and rival of Boabdil. Dates approximate."},
+  {y:"emirate-of-granada",n:"Muhammad XII (Boabdil)",t:"Muhammad XII (Boabdil)",b:1460,d:1533,rf:1486,rt:1492.004,note:"Handed Granada over to Isabella and Ferdinand. Dates approximate."},
 // papal-states
   {y:"papal-states",n:"Honorius III",t:"Honorius III",b:1150,d:1227.21,rf:1216.544,rt:1227.21,note:"Approved the orders of the Dominicans and the Franciscans. Dates approximate."},
   {y:"papal-states",n:"Gregory IX",t:"Gregory IX",b:1145,d:1241.64,rf:1227.212,rt:1241.64,note:"Set up the papal inquisition; opponent of Emperor Frederick II. Dates approximate."},

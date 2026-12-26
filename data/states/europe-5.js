@@ -275,8 +275,8 @@ A({id:'french-third-republic',n:'French Third Republic',abbr:'France',c:FR,f:187
  fdr:'The Government of National Defence, set up on 4 September 1870',lr:'Replaced by the Vichy regime on 10 July 1940',
  note:'By the treaty of Frankfurt of 10 May 1871 France gave up Alsace, except Belfort, and part of Lorraine to the German Empire. The constitutional laws of 1875 gave the republic its form.',
  frames:R(1870.68,[[1871.36,'second-french-empire@1864','Borders before the treaty of Frankfurt'],[1873,'french-third-republic@1873','Without Alsace-Lorraine']])});
-A({id:'german-occupied-france-1870',n:'German armies in France (1870-1873)',abbr:'German armies',c:'#6d7f8f',f:1870.7,t:1873,srcs:[362],note:'Land shown by Cliopatria as held by the German armies during and after the war of 1870-1871. The month in which the last troops left is not confirmed.',
- frames:R(1870.7,[[1871,'de_1870','',{ov:1}],[1873,'de_1871','',{ov:1}]])});
+A({id:'german-occupied-france-1870',n:'German armies in France (1870-1873)',abbr:'German armies',c:'#6d7f8f',f:1870.7,t:1873.7,srcs:[362],note:'Land shown by Cliopatria as held by the German armies during and after the war of 1870-1871.',
+ frames:R(1870.7,[[1871,'de_1870','',{ov:1}],[1873.7,'de_1871','',{ov:1}]])});
 A({id:'french-occupied-lands',n:'Land held by French armies (1803-1812)',abbr:'French armies',c:'#7a68b8',f:1803.42,t:1812.95,srcs:[362,365],
  note:'Countries that French armies held without annexing them: Hanover, Prussia and Hesse-Kassel after the defeats of 1806, Portugal in 1807-1808, and the road to Moscow in 1812.',
  frames:[].concat(R(1803.42,[[1805.9,'hanover_occ','Electorate of Hanover (month not confirmed)',{ov:1}]]),R(1806.8,[[1807.52,'fro_1806','Prussia as Cliopatria shows it for 1807, with Hanover, Hesse-Kassel and Brunswick (months not confirmed)',{ov:1}]]),

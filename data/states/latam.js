@@ -613,7 +613,7 @@ LAND[5][1].push(
 var ISLES={'spanish-empire':[1494.0137,1899],'english-colonial-empire':[1612.5,1707.3288],'british-colonial-empire':[1707.3288,2002.1534],'british-overseas-territories':[2002.1534,2026.5],
 'new-france':[1612.6849,1763.1096],'first-french-colonial-empire':[1763.1096,1814.4082],'bourbon-kingdom-of-france':[1814.4082,1848.1479],'french-second-republic':[1848.1479,1852.9178],'second-french-empire':[1852.9178,1870.674],
 'french-third-republic':[1870.674,1940.5205],'vichy-france':[1940.5205,1943.2055],'free-french':[1943.2055,1946.8192],'french-fourth-republic':[1946.8192,1958.7589],'french-fifth-republic':[1958.7589,2026.5],
-'dutch-republic':[1616.0301,1795.0493],'batavian-republic':[1795.0493,1810.13],netherlands:[1815.6137,2026.5],'denmark-norway':[1672.4,1814.0356],denmark:[1814.0356,1917.2466],'kingdom-of-sweden':[1785.18,1878.2027],
+'dutch-republic':[1616.0301,1795.0493],'batavian-republic':[1795.0493,1806.43],'kingdom-of-holland':[1806.43,1810.13],netherlands:[1815.6137,2026.5],'denmark-norway':[1672.4,1814.0356],denmark:[1814.0356,1917.2466],'kingdom-of-sweden':[1785.18,1878.2027],
 'netherlands-antilles':[1954.9534,2010.7726],aruba:[1986,2026.5],curacao:[2010.7726,2026.5],'sint-maarten':[2010.7726,2026.5],taino:[1200.5,1520],kalinago:[1250,1796.82],rapanui:[1200,1888.6877],
 'cuban-nationalists':[1868.7753,1898.6137],'republic-of-cuba':[1902.3808,2026.5],jamaica:[1962.5945,2026.5],'republic-of-trinidad-and-tobago':[1962.6658,2026.5],
 barbados:[1966.9123,2026.5],'commonwealth-of-the-bahamas':[1973.5205,2026.5],grenada:[1974.1014,2026.5],'commonwealth-of-dominica':[1978.8384,2026.5],'saint-lucia':[1979.1425,2026.5],
@@ -709,7 +709,7 @@ WORLD_INDEX.states.forEach(function(b){
 // ---- colonial powers: their cards belong to the files of other regions; here only what they held on this map
 ['spanish-empire','portuguese-empire','english-colonial-empire','british-colonial-empire','british-overseas-territories','united-states-of-america','new-france','first-french-colonial-empire',
  'bourbon-kingdom-of-france','french-second-republic','second-french-empire','french-third-republic','vichy-france','free-french','french-fourth-republic','french-fifth-republic',
- 'dutch-republic','batavian-republic','netherlands','denmark-norway','denmark','kingdom-of-sweden'].forEach(function(id){
+ 'dutch-republic','batavian-republic','kingdom-of-holland','netherlands','denmark-norway','denmark','kingdom-of-sweden'].forEach(function(id){
   if(!frames[id]) throw Error('no land for '+id);
   A({id:id,frames:frames[id]});
   delete frames[id];
