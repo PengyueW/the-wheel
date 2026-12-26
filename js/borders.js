@@ -624,11 +624,11 @@ function refineItems(items, cellsOnly){
     it.rings=rings.length?rings
       :it.raw.map(function(r){ return r.map(function(p){ return [p[0],p[1]]; }); });
   });
-  // 每格上看得见谁的标注: 覆盖层自己的独占地不足其范围一成者 (占领区、起事区), 条纹处归它, 被压的一方标在别处
+  // 每格上看得见谁的标注: 覆盖层自己的独占地不足其范围四分之一者 (占领区、起事区; 中国图为一成), 条纹处归它, 被压的一方标在别处
   var solo=new Int32Array(n), seen=own2.slice();
   for(c=0;c<N;c++) if(own2[c]>=0&&landMask[c]) solo[own2[c]]++;
   items.map(function(it,ix){ return ix; })
-    .filter(function(ix){ return items[ix].fr.ov&&solo[ix]<items[ix].cells.filter(function(cc){ return landMask[cc]; }).length/10; })
+    .filter(function(ix){ return items[ix].fr.ov&&solo[ix]<items[ix].cells.filter(function(cc){ return landMask[cc]; }).length/(R.id==='china'?10:4); })
     .sort(function(x,y){ return items[y].cells.length-items[x].cells.length; })
     .forEach(function(ix){ items[ix].cells.forEach(function(cc){ seen[cc]=ix; }); });
   // 12. 标注锚点: 取各国"最深处"(到异属格距离最大的格)。形心在凹形或环形疆域中
