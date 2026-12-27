@@ -86,7 +86,7 @@ I18N.add({names:{
 "dayuan":["Давань","Давань"],
 "despotate-of-arta":["Артский деспотат","Арта"],
 "despotate-of-dobruja":["Добруджанское княжество","Добруджа"],
-"despotate-of-epirus":["Эпирское царство","Эпир"],
+"despotate-of-epirus":["Эпирский деспотат","Эпир"],
 "despotate-of-vidin":["Видинское царство","Видин"],
 "domain-of-rhodes":["Родос","Родос"],
 "duchy-of-athens":["Афинское герцогство","Афины"],
@@ -838,7 +838,7 @@ I18N.add({names:{
 "kalachuris-of-mahishmati":["Ранние Калачури из Махишмати","Калачури"],
 "aulikara":["Ауликары из Дашапуры","Ауликары"],
 "rai-dynasty":["Династия Рай в Синде","Рай"],
-"nanda-empire":["Империя Нанда"]
+"nanda-empire":["Империя Нанда","Нанда"]
 },text:{
 "First farmers":"Первые земледельцы",
 "Early Bronze Age":"Ранний бронзовый век",

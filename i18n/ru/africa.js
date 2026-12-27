@@ -343,7 +343,7 @@ I18N.add({names:{
 "cyrenaica":["Киренаика","Киренаика"],
 "dabuyid-dynasty":["Дабуиды","Дабуиды"],
 "danishmendids":["Данишмендиды","Данишмендиды"],
-"despotate-of-epirus":["Эпирское царство","Эпир"],
+"despotate-of-epirus":["Эпирский деспотат","Эпир"],
 "domain-of-rhodes":["Родос","Родос"],
 "duchy-of-athens":["Афинское герцогство","Афины"],
 "duchy-of-the-archipelago":["Наксосское герцогство","Архипелаг"],
