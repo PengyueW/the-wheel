@@ -231,7 +231,7 @@ A({id:'republic-of-lithuania',f:1918.86,cut:['central-lithuania','klaipeda-regio
 A({id:'republic-of-finland',frames:R(1918.9,[[1920.8,'republic-of-finland@1919',''],[1938.2,'republic-of-finland@1925','']])});
 A({id:'irish-free-state',f:1922.93});
 A({id:'united-kingdom',cut:['irish-free-state']});
-A({id:'georgia-1918',t:1921.2});
+A({id:'georgia-1918',f:1918.4,t:1921.2}); // independence 26 May 1918, as armenia and azerbaijan
 A({id:'russian-state',n:'Russian State (White governments)',abbr:'Whites',f:1918.4,t:1920,cap:'Ufa, from October 1918 Omsk',srcs:[731],fdr:'Proclaimed by the state conference at Ufa on 23 September 1918; local anti-Bolshevik governments came before it',cut:['republics-of-the-soviet-union']});
 A({id:'republics-of-the-soviet-union',t:1922.99,cap:'Moscow',srcs:[731],fdr:'The Bolsheviks took power in Petrograd on 7 November 1917',lr:'The republics formed the Soviet Union in December 1922',
  note:'Soviet Russia and the Soviet republics beside it, shown together. Their armies fought the White governments and the new states on the borders of the former Russian Empire.',
