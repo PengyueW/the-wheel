@@ -341,7 +341,7 @@ I18N.add({names:{
 "nogai-horde":["Horda de Nogái","Horda Nogái"],
 "odrysian-kingdom":["Reino odrisio","Odrisios"],
 "oghuz-turks":["Oğuz","Oguz"],
-"old-great-bulgaria":["Primitiva Gran Bulgaria","Gran Bulgaria"],
+"old-great-bulgaria":["Antigua Gran Bulgaria","Gran Bulgaria"],
 "old-kingdom-of-egypt":["Imperio Antiguo de Egipto","Egipto"],
 "omani-slave-coast":["Imperio omaní","Omán"],
 "ostrogothic-kingdom":["Reino ostrogodo de Italia","Ostrogodos"],
@@ -838,8 +838,8 @@ I18N.add({names:{
 "kalachuris-of-mahishmati":["Primeros Kalachuris de Mahishmati","Kalachuri"],
 "aulikara":["Aulikaras de Dashapura","Aulikara"],
 "rai-dynasty":["Dinastía Rai de Sind","Rai"],
-"mahameghavahana-dynasty":["Dinastía Mahameghavahana"],
-"nanda-empire":["Imperio Nanda"]
+"mahameghavahana-dynasty":["Kalinga (dinastía Mahameghavahana)","Kalinga"],
+"nanda-empire":["Imperio Nanda","Nanda"]
 },text:{
 "First farmers":"Primeros agricultores",
 "Early Bronze Age":"Edad del Bronce Antiguo",
@@ -4704,7 +4704,7 @@ I18N.add({names:{
 "King Gentius was taken by Rome in 168 BCE; Octavian beat the Dalmatae in 35-33 BCE":"El rey Gencio fue capturado por Roma en 168 a. C.; Octavio derrotó a los dálmatas en 35-33 a. C.",
 "Conquered by Rome in the wars of 75-28 BCE":"Conquistado por Roma en las guerras de 75-28 a. C.",
 "Conquered by Octavian from 35 BCE and by Tiberius in 12-9 BCE; a revolt followed in 6-9 CE":"Conquistados por Octavio desde 35 a. C. y por Tiberio en 12-9 a. C.; siguió una revuelta en 6-9 d. C.",
-"United by Kubrat as Old Great Bulgaria about 632":"Unidos por Kubrat como Primitiva Gran Bulgaria hacia 632",
+"United by Kubrat as Old Great Bulgaria about 632":"Unidos por Kubrat como Antigua Gran Bulgaria hacia 632",
 "Theoderic killed him at a banquet on 15 March 493 after a siege of three years":"Teodorico lo mató en un banquete el 15 de marzo de 493 tras un asedio de tres años",
 "Left when the rains failed, in the 4th millennium BCE":"Abandonado cuando faltaron las lluvias, en el IV milenio a. C.",
 "Conquered by the pharaohs of the New Kingdom about 1500 BCE":"Conquistado por los faraones del Imperio Nuevo hacia 1500 a. C.",
