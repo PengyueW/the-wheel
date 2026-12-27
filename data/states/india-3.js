@@ -276,13 +276,13 @@ STATES.push(
   {f:1815.17,t:1947.62,g:"C",srcs:[486,487],note:"The outline of the island (Natural Earth).",ps:[[[79.7,8.13],[79.7,8.22],[79.78,8.35],[79.73,8.01],[79.83,8],[79.79,8.07],[79.83,8.14],[79.8,8.24],[79.94,8.64],[79.92,8.94],[80.05,9.03],[80.11,9.19],[80.12,9.3],[80.05,9.39],[80.2,9.48],[80.05,9.6],[80.13,9.59],[79.96,9.69],[79.98,9.62],[79.9,9.62],[79.84,9.7],[79.9,9.76],[79.89,9.69],[79.95,9.68],[79.91,9.77],[79.99,9.82],[80.25,9.83],[80.41,9.62],[80.82,9.27],[80.96,9.02],[80.9,8.99],[80.96,8.94],[80.98,8.98],[81.23,8.65],[81.25,8.55],[81.2,8.48],[81.36,8.5],[81.45,8.12],[81.56,8],[81.59,7.86],[81.74,7.73],[81.81,7.6],[81.88,7.33],[81.89,7.02],[81.79,6.64],[81.68,6.46],[81.32,6.21],[80.6,5.93],[80.19,6.04],[80.03,6.27],[79.86,6.81],[79.8,7.66]]]}]},
 {id:"french-india",t:1947.62,lr:"the towns were handed over to India in 1950 and 1954",
  frames:[
-  {f:1757.5,t:1761.04,g:"D",note:"Drawn by hand, larger than the true towns: Pondichery, Karikal, Yanaon, Mahe and Chandernagore. The British held them in the wars of 1761, 1778 and 1793.",srcs:[486],u:["in3-french-india-1"]},
+  {f:1757.5,t:1761.04,g:"D",note:"Drawn by hand, larger than the true towns: Pondicherry, Karikal, Yanaon, Mahe and Chandernagore. The British held them in the wars of 1761, 1778 and 1793.",srcs:[486],u:["in3-french-india-1"]},
   {f:1761.04,t:1765,g:"D",ps:[],srcs:[],note:"No land of its own in these years."},
-  {f:1765,t:1778.7,g:"D",note:"Drawn by hand, larger than the true towns: Pondichery, Karikal, Yanaon, Mahe and Chandernagore. The British held them in the wars of 1761, 1778 and 1793.",srcs:[486],u:["in3-french-india-1"]},
+  {f:1765,t:1778.7,g:"D",note:"Drawn by hand, larger than the true towns: Pondicherry, Karikal, Yanaon, Mahe and Chandernagore. The British held them in the wars of 1761, 1778 and 1793.",srcs:[486],u:["in3-french-india-1"]},
   {f:1778.7,t:1783.7,g:"D",ps:[],srcs:[],note:"No land of its own in these years."},
-  {f:1783.7,t:1793.6,g:"D",note:"Drawn by hand, larger than the true towns: Pondichery, Karikal, Yanaon, Mahe and Chandernagore. The British held them in the wars of 1761, 1778 and 1793.",srcs:[486],u:["in3-french-india-1"]},
+  {f:1783.7,t:1793.6,g:"D",note:"Drawn by hand, larger than the true towns: Pondicherry, Karikal, Yanaon, Mahe and Chandernagore. The British held them in the wars of 1761, 1778 and 1793.",srcs:[486],u:["in3-french-india-1"]},
   {f:1793.6,t:1816,g:"D",ps:[],srcs:[],note:"No land of its own in these years."},
-  {f:1816,t:1947.62,g:"D",note:"Drawn by hand, larger than the true towns: Pondichery, Karikal, Yanaon, Mahe and Chandernagore. The British held them in the wars of 1761, 1778 and 1793.",srcs:[486],u:["in3-french-india-1"]}]},
+  {f:1816,t:1947.62,g:"D",note:"Drawn by hand, larger than the true towns: Pondicherry, Karikal, Yanaon, Mahe and Chandernagore. The British held them in the wars of 1761, 1778 and 1793.",srcs:[486],u:["in3-french-india-1"]}]},
 {id:"danish-india",t:1868.79,lr:"Tranquebar and Serampore were sold to the British in 1845, the claim to the Nicobar Islands in 1868",
  frames:[
   {f:1757.5,t:1845.86,g:"D",note:"Drawn by hand as for the years before.",ps:[[[79.7,10.97],[79.95,10.97],[79.95,11.2],[79.7,11.2]],[[88.25,22.66],[88.5,22.66],[88.5,22.79],[88.25,22.79]]],srcs:[486]},

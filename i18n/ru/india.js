@@ -419,7 +419,7 @@ I18N.add({names:{
 "kingdom-of-mysore":["Майсур","Майсур"],
 "kingdom-of-spain":["Испания","Испания"],
 "korean-jin":["Чингук"],
-"kuomintang":["Гоминьдан","Гоминьдан"],
+"kuomintang":["Китай в эпоху милитаристов","Китай"],
 "kushan-empire":["Кушанское царство","Кушаны"],
 "later-western-liang":["Поздняя Лян"],
 "linjiang":["Линьцзян"],

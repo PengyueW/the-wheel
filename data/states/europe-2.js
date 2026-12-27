@@ -459,7 +459,7 @@ T('taifa-of-albarracin',1012,1104,'Albarracín','The Berber family Banu Razin, 1
 T('taifa-of-algeciras',1035,1058,'Algeciras','A Hammudid prince, 1035','Taken by Seville in 1058','A port on the strait under a side line of the Hammudids of Málaga.');
 T('taifa-of-almeria',1012,1091.8,'Almería','Khayran, a former governor of the city, about 1012','Taken by the Almoravids in 1091','A rich harbour with silk weavers. Khayran built up the great fortress that still stands above the town.',R(1040,[[1046,'taifa-of-almeria@1050','']]));
 T('taifa-of-alpuente',1009,1106,'Alpuente','A Berber family, 1009','Taken by the Almoravids about 1106','A tiny hill state north of Valencia that lasted almost a century.');
-T('taifa-of-arcos',1011,1068,'Arcos de la Frontera','The Berber family of the Banu Jizrun, 1011',SEV+' in 1068','One of several small states that Berber soldiers of the caliphate made for themselves.');
+T('taifa-of-arcos',1011,1068,'Arcos de la Frontera','The Berber family of the Banu Khazrun, 1011',SEV+' in 1068','One of several small states that Berber soldiers of the caliphate made for themselves.');
 T('taifa-of-badajoz',1010,1094.5,'Badajoz','Sabur, a freed slave; from 1022 the Aftasid family','Taken by the Almoravids in 1094, who killed the ruler and two of his sons','One of the largest taifas, from Mérida and Badajoz to Lisbon. Its rulers were known as poets and patrons of learning.');
 T('taifa-of-carmona',1013,1066.9,'Carmona','Berbers of the Birzalid family, 1013',SEV+' in 1066','A small Berber state in the fertile land east of Seville.');
 T('taifa-of-ceuta',1061,1084);

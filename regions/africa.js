@@ -1,7 +1,6 @@
 // Map settings: Africa, with Arabia and the Mediterranean shore
 window.REGION = {
   id: 'africa',
-  status: 'preparation',                                  // shown on the home screen; take this line out when the map is finished
   time: [-7500, 2026.5],                                  // range of the timeline (negative: BCE; there is no year 0)
   start: 1850,                                            // opens here: the last decades before the colonial partition
   view: {lon:[-26,60], lat:[-36,38], proj:'equirect', lat0:0},
@@ -18,6 +17,6 @@ window.REGION = {
     'data/sources/africa.js','data/sources/mideast.js','data/sources/mideast-2.js','data/sources/europe.js','data/sources/europe-2.js','data/sources/europe-3.js','data/sources/europe-4.js','data/sources/europe-6.js','data/sources/europe-5.js','data/sources/europe-7.js','data/sources/europe-8.js',
     'data/islands/africa.js','data/islands/mideast.js','data/islands/europe.js',
     // africa last: its cut lists for European and Middle Eastern states hold those of the other files too
-    'data/states/mideast.js','data/states/mideast-2.js','data/states/europe.js','data/states/europe-2.js','data/states/europe-3.js','data/states/europe-4.js','data/states/europe-6.js','data/states/europe-5.js','data/states/europe-7.js','data/states/europe-8.js','data/states/africa.js',
+    'data/states/mideast.js','data/states/mideast-2.js','data/states/europe.js','data/states/europe-2.js','data/states/europe-3.js','data/states/europe-4.js','data/states/europe-6.js','data/states/europe-5.js','data/states/europe-7.js','data/states/europe-8.js','data/states/africa.js','data/colours.js',
     'data/rulers/africa.js','data/rulers/mideast.js','data/rulers/mideast-2.js','data/rulers/europe.js','data/rulers/europe-2.js','data/rulers/europe-3.js','data/rulers/europe-4.js','data/rulers/europe-6.js','data/rulers/europe-5.js']
 };

@@ -11,7 +11,7 @@ Six historical maps on one timeline. Drag it from the first farmers to today and
 | **Africa** | all of Africa, with Arabia | 7500 BCE |
 | **Latin America** | Mexico to Cape Horn | 3500 BCE |
 
-Together they hold about 2,400 states, peoples and cultures, 12,000 border shapes and 10,000 reigns, from more than 460 numbered sources. Maps marked "in preparation" on the home screen are still being written or translated.
+Together they hold about 2,400 states, peoples and cultures, 12,000 border shapes and 12,000 reigns, from more than 480 numbered sources.
 
 ## Run it
 
@@ -35,8 +35,14 @@ A link can open one map at one moment: `map.html?r=europe&lang=en&t=1360.5`, wit
 - The first draft of the five newer maps comes from the dataset [Cliopatria](https://github.com/Seshat-Global-History-Databank/cliopatria) v0.2.2. Corrections, missing states, rulers and texts were worked out mainly from Wikipedia articles.
 - The China map was drawn by hand after Tan Qixiang's *Historical Atlas of China* and revised in December 2026 against general histories, Cliopatria and Wikipedia, without a new page-by-page comparison with the atlas. Hainan is left blank from 46 BCE to about 540, following Tan. Xia, Shang and Zhou dates follow the Xia–Shang–Zhou Chronology Project; everything before 841 BCE is inferred.
 - `tools/facts/` holds more than 2,500 dated facts ("who held this city in this year", "who ruled then") that the maps are tested against.
-- No native speaker has reviewed the translations yet.
 - Known slip: the district of Iğdır is shown as Ottoman from 1795 to 1878; it belonged to Erivan and from 1828 to Russia.
+
+## Still to do
+
+- **Spanish, Russian and Arabic:** about 1,000 of the newest lines per language (mostly rulers and their notes) are not translated and appear in English.
+- **Review:** no native speaker has read the translations yet.
+- **Rulers:** none yet for Andorra, San Marino, Switzerland after 1814, Kutai, Buton, Pagaruyung, Lombok and a number of small states and colonies. Dates for Khiva before 1804, North Borneo, Banjar, Labuan and Wajo are approximate or exact only to the year. Many birth years are missing.
+- **Aral Sea:** only its present-day remnants are drawn, also for the centuries when it was whole.
 
 ## How the borders are made
 

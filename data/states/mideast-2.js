@@ -765,7 +765,7 @@ P({id:"bagratid-armenia",n:"Bagratid Armenia",abbr:"Armenia",c:"#e08479",f:885.6
  {t:979,u:"~-akhl"},
  {t:1045.5,u:"kars syun yere"}]);
 P({id:"samanid-empire",n:"Samanid Empire",abbr:"Samanids",c:"#00598a",f:875,t:999.8,cap:"Samarkand, from 892 Bukhara",fdr:"Nasr I, governor of Transoxiana from 875; his brother Isma'il took Khorasan in 900",lr:"The Karakhanids entered Bukhara in 999, and the Ghaznavids took Khorasan",note:"A Persian dynasty in Transoxiana and Khorasan. New Persian became a literary language at its courts, and its silver coins travelled as far as Scandinavia.",srcs:[25, 152, 195]},[25,195,152],[
- {f:875,t:896,u:"c114",srcs:[25,152],note:"Transoxiana, given to Nasr I by the caliph in 875. The outline is the earliest one in the dataset, for 886"},
+ {f:875,t:896,u:"c114",srcs:[25,152],note:"Transoxiana, given to Nasr I by the caliph in 875. The outline is that of 886, the earliest known here"},
  {t:898,u:"c115",srcs:[25,152],note:0},
  {t:900,u:"c116",srcs:[25,152],note:0},
  {t:900.3,u:"c117",srcs:[25,152],note:0},

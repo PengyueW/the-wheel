@@ -663,7 +663,7 @@ BK('duchy-of-saint-sava','Duchy of Saint Sava','Saint Sava',{f:1448.5,t:1482,cap
 BK('republic-of-ragusa','Republic of Ragusa','Ragusa',{f:1358.2,cap:'Dubrovnik',fdr:'City council, after Venice had given up its rule in 1358',lr:'Occupied by the French in 1806 and dissolved in 1808',
  note:'The city republic of Dubrovnik, a rival of Venice in the trade of the Adriatic. It paid Hungary and from 1458 the Ottomans for protection, and governed itself for four and a half centuries.',
  frames:R(1358.2,[[1500,'rag','']],'Drawn along the coast on both sides of Dubrovnik')});
-BK('despotate-of-vidin','Tsardom of Vidin','Vidin',{f:1369,t:1396.8,cap:'Vidin',fdr:'Ivan Stratsimir, a son of the Bulgarian tsar',lr:'Conquered by the Ottomans in 1396',
+BK('despotate-of-vidin','Tsardom of Vidin','Vidin',{f:1369,t:1396.8,cap:'Vidin',fdr:'Ivan Sratsimir, a son of the Bulgarian tsar',lr:'Conquered by the Ottomans in 1396',
  note:'A Bulgarian state in the north-west, centred on Vidin on the Danube, a region that had gone its own way since the middle of the 13th century.'});
 P('second-bulgarian-empire',1363,[[1369,'vid','With Vidin']]);
 P('ottoman-empire',1396.8,[[1402,'vid','Vidin was conquered in 1396']]);

@@ -26,7 +26,7 @@ andaman:{n:'Andaman Islands',pt:[[92.75,12.3]],held:[
  {y:'british-raj',f:1858.835,t:1947.62,g:'C',srcs:[486],note:'The penal colony of Port Blair, whose Cellular Jail was completed in 1910. The Japanese occupation of 1942 to 1945 is not shown.'},
  {y:'yindu',f:1947.62,t:2026.5,g:'C',srcs:[33],note:'Part of India since independence, governed from Port Blair (from general knowledge).'}]},
 nicobar:{n:'Nicobar Islands',pt:[[93.75,7.1]],held:[
- {y:'danish-india',f:1756,t:1784,g:'C',srcs:[486],note:'Claimed by Denmark as Frederiksoerne and governed from Tranquebar.'},
+ {y:'danish-india',f:1756,t:1784,g:'C',srcs:[486],note:'Claimed by Denmark as Frederiksøerne and governed from Tranquebar.'},
  {y:'danish-india',f:1809,t:1830,g:'C',srcs:[486],note:'The settlements were given up again and again because of malaria: 1784 to about 1809, 1830 to 1834, and from 1848.'},
  {y:'danish-india',f:1834,t:1868.79,g:'C',srcs:[486],note:'Hardly settled after 1848. Denmark sold its rights to Britain on 16 October 1868.'},
  {y:'british-raj',f:1868.79,t:1947.62,g:'C',srcs:[486],note:'Part of British India from 1869, under the chief commissioner at Port Blair.'},

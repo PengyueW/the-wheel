@@ -1,7 +1,6 @@
 // Map settings: Latin America: northern Mexico to Cape Horn
 window.REGION = {
   id: 'latam',
-  status: 'preparation',                                  // shown on the home screen; take this line out when the map is finished
   time: [-3500, 2026.5],                                  // range of the timeline (negative: BCE; there is no year 0)
   start: 1840,                                            // opens here: the young republics, with Texas, Los Altos and the Rio Grande
   view: {lon:[-118,-34], lat:[-56,33], proj:'mercator'},
@@ -17,6 +16,6 @@ window.REGION = {
   scripts: ['data/basemap/latam.js','data/islands.js','data/sources.js','data/world/index.js','data/units/latam.js','js/world.js',
     'data/sources/latam.js','data/sources/europe.js','data/sources/europe-2.js','data/sources/europe-3.js','data/sources/europe-4.js','data/sources/europe-6.js','data/sources/europe-5.js','data/sources/europe-7.js','data/sources/europe-8.js',
     'data/islands/latam.js','data/islands/europe.js',
-    'data/states/europe.js','data/states/europe-2.js','data/states/europe-3.js','data/states/europe-4.js','data/states/europe-6.js','data/states/europe-5.js','data/states/europe-7.js','data/states/europe-8.js','data/states/latam.js',
+    'data/states/europe.js','data/states/europe-2.js','data/states/europe-3.js','data/states/europe-4.js','data/states/europe-6.js','data/states/europe-5.js','data/states/europe-7.js','data/states/europe-8.js','data/states/latam.js','data/colours.js',
     'data/rulers/latam.js','data/rulers/europe.js','data/rulers/europe-2.js','data/rulers/europe-3.js','data/rulers/europe-4.js','data/rulers/europe-6.js','data/rulers/europe-5.js']
 };

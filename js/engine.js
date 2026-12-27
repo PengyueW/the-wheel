@@ -523,7 +523,7 @@ function renderPanel(force){
       var who=lineOf(e), age=e.b!=null?T('r.age',{n:Math.max(0,Math.floor(elapsed(e.b,state.t)))}):T('r.noBirth');
       var life=T('range',{a:e.b!=null?fmtY(yearOf(e.b)):'?', b:e.d!=null?fmtY(yearOf(e.d)):'?'});
       var reignYrs=elapsed(e.rf,state.t);
-      var reignTxt=reignYrs<1?T('r.day',{n:Math.max(1,Math.ceil(reignYrs*365))}):T('r.year',{n:Math.ceil(reignYrs)});
+      var reignTxt=R.id!=='china'?T('r.since',{y:fmtY(yearOf(e.rf)),n:Math.floor(reignYrs)+1}):reignYrs<1?T('r.day',{n:Math.max(1,Math.ceil(reignYrs*365))}):T('r.year',{n:Math.ceil(reignYrs)});
       // 名讳、庙号、谥号、年号, 有则写
       var called=[['name',e.n!==e.t&&e.t.indexOf(e.n+',')!==0&&e.n],['temple',e.tm],['posthumous',e.sh]].filter(function(x){ return x[1]; })
         .map(function(x){ return T('r.'+x[0],{x:esc(D(x[1],who))}); }).join(' · ');

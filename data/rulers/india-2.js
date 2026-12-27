@@ -185,7 +185,7 @@ EMPERORS.push(
 // sayyid-dynasty
   {y:"sayyid-dynasty",n:"Khizr Khan",t:"Khizr Khan",d:1421.381,rf:1414.403,rt:1421.381},
   {y:"sayyid-dynasty",n:"Mubarak Shah",t:"Mubarak Shah",rf:1421.381,rt:1434},
-  {y:"sayyid-dynasty",n:"Muhammad Shah",t:"Muhammad Shah",rf:1434,rt:1443,note:"The article also gives 1445 as the year of his death."},
+  {y:"sayyid-dynasty",n:"Muhammad Shah",t:"Muhammad Shah",rf:1434,rt:1443,note:"1445 is also given as the year of his death."},
   {y:"sayyid-dynasty",n:"Alam Shah",t:"Alam Shah",d:1478,rf:1443,rt:1451.296,note:"Gave up the throne to Bahlul Lodi."},
 // lodi-dynasty
   {y:"lodi-dynasty",n:"Bahlul Lodi",t:"Bahlul Lodi",d:1489.54,rf:1451.296,rt:1489.54},
@@ -842,7 +842,7 @@ EMPERORS.push(
   {y:"lan-xang",n:"Mon Keo",t:"Mon Keo",rf:1627,rt:1633},
   {y:"lan-xang",n:"Tone Kham",t:"Tone Kham",rf:1633,rt:1637},
   {y:"lan-xang",n:"Vichai",t:"Vichai",rf:1637,rt:1638},
-  {y:"lan-xang",n:"Sourigna Vongsa",t:"Sourigna Vongsa",b:1618,d:1694,rf:1638,rt:1694,note:"The article on Lan Xang begins his reign in 1637, the list in 1638."},
+  {y:"lan-xang",n:"Sourigna Vongsa",t:"Sourigna Vongsa",b:1618,d:1694,rf:1638,rt:1694,note:"His reign is also dated from 1637."},
   {y:"lan-xang",n:"Tian Thala",t:"Tian Thala",d:1696,rf:1694,rt:1695,note:"A minister who usurped the throne."},
   {y:"lan-xang",n:"Nan Tharat",t:"Nan Tharat",d:1698,rf:1695,rt:1698},
   {y:"lan-xang",n:"Setthathirath II",t:"Setthathirath II",b:1685,d:1730,rf:1698,rt:1707.5,note:"Then king of Vientiane."},
@@ -1052,7 +1052,7 @@ EMPERORS.push(
   {y:"demak-sultanate",n:"Sunan Prawata (Mukmin)",t:"Sunan Prawata (Mukmin)",rf:1546,rt:1549,note:"Another article has him killed by Arya Penangsang in 1547."},
   {y:"demak-sultanate",n:"Arya Penangsang",t:"Arya Penangsang",rf:1549,rt:1568},
 // kingdom-of-pajang
-  {y:"kingdom-of-pajang",n:"Adiwijaya (Jaka Tingkir)",t:"Adiwijaya (Jaka Tingkir)",rf:1568,rt:1583,note:"The end of his reign is an estimate of the article."},
+  {y:"kingdom-of-pajang",n:"Adiwijaya (Jaka Tingkir)",t:"Adiwijaya (Jaka Tingkir)",rf:1568,rt:1583,note:"The end of his reign is an estimate."},
   {y:"kingdom-of-pajang",n:"Arya Pangiri",t:"Arya Pangiri",rf:1583,rt:1586,note:"Overthrown with the help of Sutawijaya of Mataram."},
 // mataram-sultanate
   {y:"mataram-sultanate",n:"Panembahan Senopati (Sutawijaya)",t:"Panembahan Senopati (Sutawijaya)",rf:1586,rt:1601,note:"Founder."},
