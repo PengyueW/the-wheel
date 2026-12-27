@@ -5,11 +5,11 @@ Six historical maps on one timeline. Drag it from the first farmers to today and
 | Map | Area | From |
 |---|---|---|
 | **Five Thousand Years of China** (华夏五千年) | China, Japan, Korea, Mongolia | 8000 BCE |
-| **Middle East** | Greece to the Indus, Sudan to the Caspian | 9500 BCE |
-| **Europe** | Iceland to the Urals, with the Mediterranean | 7000 BCE |
-| **India and South-East Asia** | the Indus to New Guinea | 7000 BCE |
-| **Africa** | all of Africa, with Arabia | 7500 BCE |
-| **Latin America** | Mexico to Cape Horn | 3500 BCE |
+| **The Roots of the Middle East** | Greece to the Indus, Sudan to the Caspian | 9500 BCE |
+| **Ancient and Modern Europe** | Iceland to the Urals, with the Mediterranean | 7000 BCE |
+| **Historical India and South-East Asia** | the Indus to New Guinea | 7000 BCE |
+| **Where it all started: Africa** | all of Africa, with Arabia | 7500 BCE |
+| **Jungles and Mountains of Latin America** | Mexico to Cape Horn | 3500 BCE |
 
 Together they hold about 2,400 states, peoples and cultures, 12,000 border shapes and 12,000 reigns, from more than 480 numbered sources.
 
