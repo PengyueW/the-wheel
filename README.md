@@ -87,4 +87,4 @@ Architected and directed by Pengyue Wang, with Claude as an implementation assis
 - Coasts, rivers, lakes, islands and modern provinces: [Natural Earth](https://www.naturalearthdata.com) (public domain). Chinese districts from [geoBoundaries](https://www.geoboundaries.org).
 - Some state names: Wikidata (CC0). Traditional Chinese was converted with the OpenCC dictionaries and corrected by hand.
 - Every other source is listed under "Sources" on the maps.
-- Licence of this repository: CC BY-NC-SA 4.0, see `LICENSE`.
+- Licence of this repository: [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0), see `LICENSE`. It does not replace the licences of the third-party data above.
